@@ -1406,6 +1406,30 @@
       .d-tone{ font-size:23px; } .d-mid{ font-size:21px; }
       .d-blank{ background:repeating-linear-gradient(45deg,var(--card2),var(--card2) 7px,var(--card) 7px,var(--card) 14px); }
       .blank-note{ font-size:14px; font-weight:600; color:var(--ink-soft); margin:7px 2px 0; }
+      /* Hai loại tiếng trong bảng: từ thật đậm có màu, tiếng luyện đọc
+         xám nhạt với viền đứt. Khác nhau ở cả màu, độ đậm và viền nên
+         bé phân biệt được ngay cả khi chưa đọc được chú giải. */
+      .d-tone:not(.d-prac){ font-weight:800; }
+      .dcell.d-prac{ color:var(--ink-soft); font-weight:600; background:var(--card2);
+        outline:2px dashed var(--line); outline-offset:-5px; }
+      .dcell.d-prac.playing, .dcell.d-prac.selrow, .dcell.d-prac.selcol{ outline-color:var(--brand); }
+      .d-mid .sy.prac{ color:var(--ink-soft); font-weight:600;
+        border:2px dashed var(--line); border-radius:9px; padding:0 7px; background:var(--card2); }
+      .table-legend{ display:flex; align-items:center; gap:8px 18px; flex-wrap:wrap;
+        background:var(--card); border:2px solid var(--line); border-radius:16px;
+        padding:7px 14px; margin-bottom:10px; box-shadow:var(--shadow);
+        font-weight:800; font-size:16.5px; line-height:1.3; }
+      .table-legend .lg{ display:inline-flex; align-items:center; gap:8px; }
+      .table-legend .sw{ display:inline-flex; align-items:center; justify-content:center;
+        min-width:52px; min-height:38px; padding:0 10px; border-radius:10px; font-size:20px; }
+      .table-legend .sw.real{ color:var(--tc-huyen); font-weight:800; background:var(--card);
+        border:2.5px solid var(--diag-line); }
+      .table-legend .sw.prac{ color:var(--ink-soft); font-weight:600; background:var(--card2);
+        border:2.5px dashed var(--line); }
+      .table-legend .lg small{ font-weight:700; color:var(--ink-soft); font-size:14.5px; }
+      .steppanel .syl-kind{ text-align:center; font-weight:800; font-size:17px; margin:2px 0 8px; }
+      .steppanel .syl-kind.prac{ color:var(--ink-soft); }
+      .steppanel .syl-kind.real{ color:var(--green); }
       .step-toggle{ display:flex; align-items:center; gap:10px; background:var(--card);
         border:2px solid var(--line); border-radius:16px; padding:8px 12px; box-shadow:var(--shadow);
         font-weight:800; min-height:58px; font-size:16px; line-height:1.2; }
@@ -3643,7 +3667,7 @@
        đó ở bên phải, mỗi tiếng đủ 6 dạng thanh (ngang + 5 thanh)
        ============================================================ */
     var RHYME_GROUPS = [
-      { name:"Vần -n",  rhymes:["an","ăn","ân","en","ên","in","on","ôn","ơn","un","ưn"] },
+      { name:"Vần -n",  rhymes:["an","ăn","ân","en","ên","in","on","ôn","ơn","un"]  /* không có vần ưn trong tiếng Việt, chỉ có ưng */ },
       { name:"Vần -m",  rhymes:["am","ăm","âm","em","êm","im","om","ôm","ơm","um"] },
       { name:"Vần -t",  rhymes:["at","ăt","ât","et","êt","it","ot","ôt","ơt","ut","ưt"] },
       { name:"Vần -p",  rhymes:["ap","ăp","âp","ep","êp","ip","op","ôp","ơp","up"] },
@@ -4052,6 +4076,11 @@
                        esc(a.full.slice(a.init.length)) + '</span>';
       var step1Formula, step1Speak, step2Speak, closed = isClosedRhyme(a.rhyme);
       var html = '<div class="target">' + targetHTML + '</div>';
+      if(typeof laTiengThat === "function" && typeof TIENG_THAT !== "undefined" && Object.keys(TIENG_THAT).length){
+        html += laTiengThat(a.full)
+          ? '<div class="syl-kind real">✔ Từ thật' + ((typeof TU_VI_DU !== "undefined" && TU_VI_DU[a.full]) ? " — " + esc(TU_VI_DU[a.full]) : "") + '</div>'
+          : '<div class="syl-kind prac">Tiếng luyện đọc thôi — bé đọc cho quen thanh, tiếng này không có nghĩa</div>';
+      }
       if(closed){
         /* một bước duy nhất: âm đầu + vần đã mang thanh sắc/nặng */
         var sayR = applyTone(a.rhyme, a.tone || 1);
@@ -4432,6 +4461,7 @@
     }
     function refreshPrac1Diagram(){
       var body = document.getElementById("pracBody"); body.innerHTML = "";
+      if(typeof tableLegend === "function") body.appendChild(tableLegend());
       body.appendChild(buildDiagram(tableCons, {
         compact: true,
         onSyllable: function(syl){ prac1Tap(syl); },
@@ -4461,7 +4491,9 @@
       } else {
         prac1.wrongs[syl] = true;
         fb.className = "feedback try";
-        fb.textContent = "Chưa đúng ô rồi. Bé nghe lại rồi chạm lại nhé!";
+        fb.textContent = (typeof laTiengThat === "function" && !laTiengThat(syl))
+          ? "“" + syl + "” là tiếng luyện đọc thôi, nó không có nghĩa. Tiếng Gấu đọc là một từ thật, bé tìm ô có màu nhé!"
+          : "Chưa đúng ô rồi. Bé nghe lại rồi chạm lại nhé!";
         refreshPrac1Diagram();
         speak("Chưa đúng. Bé nghe lại nhé: " + prac1.target, 0.85);
       }
@@ -7966,15 +7998,231 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
        Danh sách trắng thận trọng, không phải từ điển: ô trống chỉ
        nghĩa là app không dạy tiếng này cho bé.
        ============================================================ */
+    /* 1.080 tiếng thật bổ sung tối 2026-12-19, rà trên toàn bộ
+       4.733 tiếng đang thiếu của bảng đánh vần, bảng vần và 123 vần
+       ghép. Mỗi tiếng phải có một từ ví dụ thật mới được vào đây, nên
+       danh sách này tự mang theo bằng chứng của nó. */
+    var TIENG_THAT_BO_SUNG = {
+      "bõ":"bõ công", "mọ":"lọ mọ", "nà":"nõn nà",
+      "ải":"cửa ải", "am":"am hiểu", "ảm":"ảm đạm", "ào":"ào ào", "ảo":"ảo tưởng", "ăm":"ăm ắp",
+      "ậm":"ậm ừ", "ập":"ập đến", "ầu":"ầu ơ", "ẩu":"làm ẩu", "ấu":"ấu thơ", "bã":"bã mía",
+      "bạ":"học bạ", "bải":"bải hoải", "bái":"bái kiến", "bại":"thất bại", "bành":"bành trướng", "bạo":"bạo dạn",
+      "bằm":"thịt bằm", "bặm":"bặm môi", "bằn":"im bằn bặt", "bẳn":"cáu bẳn", "bặp":"bặp bẹ", "bặt":"im bặt",
+      "bân":"bân khuâng", "bần":"bần thần", "bấy":"bấy lâu", "bẽ":"bẽ bàng", "bẽn":"bẽn lẽn", "bẹo":"bẹo má",
+      "bép":"bép xép", "bệ":"bệ cửa", "bện":"bện tóc", "bềnh":"bồng bềnh", "bĩ":"bĩ cực", "biền":"biền biệt",
+      "biện":"biện pháp", "bỏn":"bỏn sẻn", "bòng":"bưởi bòng", "bỏng":"bỏng ngô", "bỗ":"bỗ bã", "bộc":"bộc lộ",
+      "bối":"bối rối", "bôn":"bôn ba", "bổn":"bổn phận", "bộn":"bộn bề", "bớ":"bớ làng nước", "bợ":"nịnh bợ",
+      "bợt":"bợt màu", "bu":"bu quanh", "bù":"bù đắp", "bú":"bú mẹ", "bụ":"bụ bẫm", "bủa":"bủa vây",
+      "bủn":"bủn rủn", "bủng":"bủng beo", "buột":"buột miệng", "bự":"to bự", "bừa":"bừa bộn", "bửa":"bửa củi",
+      "bứa":"quả bứa", "bựa":"bựa răng", "bửng":"bửng sáng", "bứng":"bứng gốc", "bươm":"bươm bướm", "cạch":"cọc cạch",
+      "càm":"càm ràm", "cáng":"cáng cứu thương", "cảo":"bản cảo", "càu":"càu nhàu", "cáy":"con cáy", "cạy":"cạy cửa",
+      "căm":"căm ghét", "cật":"cật lực", "cầy":"cầy hương", "chái":"chái nhà", "chàm":"vết chàm", "cháng":"cháng váng",
+      "chạng":"chạng vạng", "chảnh":"làm chảnh", "chánh":"chánh án", "chạnh":"chạnh lòng", "chạo":"chạo tôm", "chau":"chau mày",
+      "chằm":"nhìn chằm chằm", "chẵn":"số chẵn", "chằng":"chằng chịt", "chặp":"một chặp", "chầm":"chầm chậm", "chần":"chần chừ",
+      "chẩn":"chẩn đoán", "chầu":"chầu chực", "chẫu":"chẫu chàng", "chẹn":"chẹn họng", "chẹp":"chẹp miệng", "chểnh":"chểnh mảng",
+      "chếnh":"chếnh choáng", "chĩa":"chĩa đèn pin", "chỉn":"chỉn chu", "chình":"chình ình", "chíu":"chíu chít", "chò":"cây chò",
+      "chõ":"chõ xôi", "choạng":"loạng choạng", "chóc":"chóc ngóc", "chóe":"chóe sứ", "chọe":"chành chọe", "choi":"loi choi",
+      "chỏm":"ba chỏm tóc", "chỏng":"chỏng gọng", "chỗi":"chỗi dậy", "chồm":"chồm lên", "chôn":"chôn vùi", "chốn":"nơi chốn",
+      "chộn":"chộn rộn", "chổng":"chổng vó", "chột":"chột dạ", "chơ":"chơ vơ", "chới":"chới với", "chu":"chu đáo",
+      "chúi":"chúi đầu", "chụm":"chụm đầu", "chùn":"chùn bước", "chủng":"chủng loại", "chuộng":"yêu chuộng", "chừa":"chừa lại",
+      "chững":"chững chạc", "cõi":"cõi đời", "cỏn":"cỏn con", "cóng":"cóng tay", "cọng":"cọng rau", "cọt":"cọt kẹt",
+      "cồ":"gà cồ", "cỗi":"cằn cỗi", "côm":"lôm côm", "cộm":"cộm lên", "cơi":"cơi nới", "cời":"cời lửa",
+      "cù":"cù lao", "cùm":"cái cùm", "cun":"cun cút", "cùn":"dao cùn", "củn":"lủn củn", "cũn":"lũn cũn",
+      "cụng":"cụng đầu", "cuối":"cuối cùng", "cụp":"cụp đuôi", "cư":"cư trú", "cừ":"đóng cừ", "cự":"cự tuyệt",
+      "cưỡng":"cưỡng chế", "cựu":"cựu binh", "dã":"dã ngoại", "dạ":"dạ dày", "dãi":"nước dãi", "dái":"dái tai",
+      "dại":"dại dột", "dạn":"bạo dạn", "dàng":"dễ dàng", "dao":"con dao", "dào":"dào dạt", "dáo":"dáo dác",
+      "dằn":"dằn vặt", "dăng":"dung dăng dung dẻ", "dặt":"dặt dẹo", "dâm":"hoa dâm bụt", "dầm":"dầm mưa", "dậm":"dậm chân",
+      "dấn":"dấn thân", "dẩu":"dẩu mỏ", "dẫu":"dẫu sao", "dậu":"tuổi Dậu", "dấy":"dấy lên", "di":"di chuyển",
+      "dĩ":"dĩ nhiên", "dí":"dí sát", "dị":"dị ứng", "dích":"dích dắc", "diễm":"diễm lệ", "diễu":"diễu hành",
+      "diệu":"kỳ diệu", "díp":"díp mắt", "dìu":"dìu dắt", "do":"do đó", "dò":"dò xét", "dọ":"dọ hỏi",
+      "dóc":"nói dóc", "dỏng":"dỏng tai", "dõng":"dõng dạc", "dô":"hò dô", "dôi":"dôi dư", "dồi":"dồi dào",
+      "dốt":"dốt nát", "dơ":"dơ bẩn", "dở":"dở dang", "dớ":"dớ dẩn", "dụ":"dụ dỗ", "dúi":"dúi vào tay",
+      "dụi":"dụi mắt", "dứ":"dứ miếng thịt", "dựa":"dựa vào", "dửng":"dửng dưng", "dường":"dường như", "dượng":"ông dượng",
+      "đả":"đả đảo", "đạm":"đạm bạc", "đảng":"đảng viên", "đãng":"lơ đãng", "đanh":"đanh đá", "đao":"đao kiếm",
+      "đạo":"đạo đức", "đay":"đay nghiến", "đày":"đày ải", "đăm":"đăm chiêu", "đằm":"đằm thắm", "đắn":"đắn đo",
+      "đẵng":"đằng đẵng", "đặng":"đặng cho", "đẫm":"ướt đẫm", "đẫy":"đẫy đà", "đậy":"đậy nắp", "đe":"đe dọa",
+      "đẽo":"đẽo gọt", "đế":"đế giày", "đệ":"đệ tử", "đểu":"đểu cáng", "địch":"địch thủ", "điềm":"điềm đạm",
+      "đìu":"đìu hiu", "đọ":"đọ sức", "đọa":"đày đọa", "đoản":"đoản mệnh", "đon":"đon đả", "đòng":"lúa làm đòng",
+      "đỏng":"đỏng đảnh", "đố":"câu đố", "đôm":"đôm đốp", "đôn":"đôn đốc", "đốn":"đốn cây", "độn":"cơm độn khoai",
+      "đờ":"đờ đẫn", "đớn":"đau đớn", "đui":"giả đui", "đùn":"đùn đẩy", "đụn":"đụn rơm", "đủng":"đủng đỉnh",
+      "đũng":"đũng quần", "đực":"con đực", "đước":"cây đước", "ẹ":"ọ ẹ", "ém":"ém nhẹm", "ề":"ề à",
+      "ếm":"ếm bùa", "gả":"gả chồng", "gã":"gã đàn ông", "gá":"gá nghĩa", "gạ":"gạ gẫm", "gạc":"gạc nai",
+      "gành":"gành đá", "gào":"gào thét", "gảy":"gảy đàn", "găm":"gai găm vào chân", "gằm":"gằm mặt", "gằn":"gằn giọng",
+      "gặn":"gặn hỏi", "gặng":"gặng hỏi", "gắp":"gắp thức ăn", "gắt":"gắt gỏng", "gầm":"gầm giường", "gân":"gân cốt",
+      "gây":"gây ra", "gẫy":"gẫy xương", "ghè":"gầm ghè", "ghẻ":"ghẻ lở", "ghề":"gồ ghề", "ghìm":"ghìm cương",
+      "gỉ":"gỉ sắt", "giãi":"giãi bày", "giàn":"giàn mướp", "giãn":"thư giãn", "giạng":"giạng chân", "giảo":"giảo hoạt",
+      "giãy":"giãy giụa", "giêng":"tháng giêng", "giềng":"láng giềng", "giòi":"giòi bọ", "giong":"giong buồm", "giơ":"giơ tay",
+      "giở":"giở sách", "giời":"ông giời", "gỏi":"gỏi cuốn", "gỏng":"gắt gỏng", "gồ":"gồ ghề", "gộc":"gậy gộc",
+      "gồm":"bao gồm", "gờ":"gờ đá", "gở":"nói gở", "gù":"lưng gù", "hách":"hách dịch", "hãi":"sợ hãi",
+      "hám":"hám lợi", "hạm":"hạm đội", "hãn":"hãn hữu", "háng":"bẹn háng", "hanh":"hanh khô", "hãnh":"hãnh diện",
+      "hằm":"mặt hằm hằm", "hằn":"hằn học", "hẵng":"hẵng còn", "hắng":"hắng giọng", "hẩm":"hẩm hiu", "hậm":"hậm hực",
+      "hận":"hối hận", "hẩy":"hây hẩy", "hễ":"hễ rảnh", "hên":"hên xui", "hi":"cười hi hi", "hì":"hì hục",
+      "hỉ":"hỉ mũi", "hí":"hí hửng", "hịch":"hịch tướng sĩ", "hiềm":"hiềm khích", "hỉnh":"hóm hỉnh", "hó":"hó hé",
+      "họ":"họ hàng", "hoại":"hủy hoại", "hoạn":"hoạn nạn", "hoăng":"hoăng hoắc", "hoằng":"hoằng pháp", "họe":"hoạnh họe",
+      "hói":"hói đầu", "hóm":"hóm hỉnh", "hỏn":"đỏ hon hỏn", "hỗ":"hỗ trợ", "hổn":"hổn hển", "hơ":"hơ lửa",
+      "hờ":"hờ hững", "hớ":"hớ hênh", "hợt":"hời hợt", "hu":"khóc hu hu", "hù":"hù dọa", "hủ":"hủ tục",
+      "hũ":"hũ gạo", "hú":"hú gọi", "hủi":"bệnh hủi", "hụp":"lặn hụp", "húy":"húy kỵ", "huyễn":"huyễn hoặc",
+      "hư":"hư hỏng", "hừ":"rên hừ hừ", "hứ":"hứ một tiếng", "hự":"ứ hự", "hững":"hững hờ", "í":"í ới",
+      "ị":"đi ị", "ỉm":"im ỉm", "ình":"chình ình", "ké":"ăn ké", "kẻo":"kẻo ngã", "kẽo":"kẽo kẹt",
+      "kềnh":"kềnh càng", "khà":"cười khà khà", "khả":"khả năng", "khạc":"khạc nhổ", "khải":"khải hoàn", "khái":"khái niệm",
+      "kham":"kham khổ", "khảm":"khảm trai", "khàn":"khàn tiếng", "khản":"khản cổ", "khấu":"khấu trừ", "khè":"thở khè khè",
+      "khèn":"thổi khèn", "khê":"cơm khê", "khề":"khề khà", "khệ":"khệ nệ", "khệnh":"khệnh khạng", "khiếm":"khiếm khuyết",
+      "khỏa":"khỏa lấp", "khoải":"khắc khoải", "khòm":"khòm lưng", "khố":"cái khố", "khờ":"khờ dại", "khởi":"khởi đầu",
+      "khù":"khù khờ", "khủ":"lủ khủ lù khù", "khụ":"ho khụ khụ", "khuẩn":"vi khuẩn", "khục":"khùng khục", "khuyển":"khuyển mã",
+      "khư":"giữ khư khư", "khử":"khử trùng", "kiềm":"kiềm chế", "kiểm":"kiểm tra", "kiệm":"tiết kiệm", "kiễng":"kiễng chân",
+      "kiệu":"củ kiệu", "kình":"kình địch", "kíp":"kíp nổ", "kỵ":"kiêng kỵ", "lả":"lả lướt", "lã":"lã chã",
+      "lác":"lác mắt", "lảm":"lảm nhảm", "lãm":"triển lãm", "lạm":"lạm dụng", "lãn":"lãn công", "lảng":"lảng tránh",
+      "lảnh":"lảnh lót", "lãnh":"lãnh đạo", "lào":"lào xào", "lảo":"lảo đảo", "lão":"ông lão", "láo":"nói láo",
+      "lạo":"lạo xạo", "làu":"làu làu", "láy":"luyến láy", "lạy":"quỳ lạy", "lăm":"mười lăm", "lằng":"lằng nhằng",
+      "lẵng":"lẵng hoa", "lắt":"lắt léo", "lâm":"lâm sàng", "lẩm":"lẩm bẩm", "lấm":"lấm lem", "lẩn":"lẩn tránh",
+      "lận":"lận đận", "lất":"mưa lất phất", "lậu":"hàng lậu", "lẫy":"lẫy lừng", "lẽ":"lẽ phải", "lé":"mắt lé",
+      "lém":"lém lỉnh", "lèn":"lèn chặt", "lẽn":"bẽn lẽn", "lẻo":"lắt lẻo", "lẹo":"lẹo mắt", "lệ":"lệ phí",
+      "lếch":"lếch thếch", "lếu":"lếu láo", "li":"li bì", "lì":"lì lợm", "lia":"lia lịa", "lịa":"lia lịa",
+      "liệm":"khâm liệm", "lình":"thình lình", "lĩnh":"thủ lĩnh", "lõa":"lõa lồ", "loàng":"loàng xoàng", "loảng":"loảng xoảng",
+      "loãng":"pha loãng", "loành":"loành xoành", "loăng":"loăng quăng", "loi":"loi choi", "lỏi":"len lỏi", "lỏn":"lỏn lẻn",
+      "lọng":"cái lọng", "lồ":"lồ lộ", "lố":"lố bịch", "lộ":"lộ ra", "lổn":"lổn nhổn", "lộp":"lộp độp",
+      "lở":"lở loét", "lợ":"nước lợ", "lởi":"xởi lởi", "lờn":"lờn mặt", "lởn":"lởn vởn", "lủ":"lủ khủ lù khù",
+      "lú":"lú lẫn", "lụ":"lụ khụ", "luấn":"luấn quấn", "lụi":"tàn lụi", "lụm":"lụm cụm", "lủn":"lủn củn",
+      "lũn":"lũn cũn", "lụn":"lụn bại", "lủng":"lủng lẳng", "luông":"luông tuồng", "lụp":"lụp xụp", "luyên":"luyên thuyên",
+      "lư":"lư hương", "lừ":"lừ lừ", "lữ":"lữ khách", "lự":"tư lự", "lưa":"lưa thưa", "lườm":"lườm nguýt",
+      "lườn":"lườn cá hồi", "ly":"ly nước", "lỵ":"kiết lỵ", "ma":"con ma", "mả":"mồ mả", "mã":"mã số",
+      "mạ":"mạ non", "mác":"giáo mác", "mại":"thương mại", "man":"man rợ", "mãn":"mãn nguyện", "mạn":"mạn thuyền",
+      "mãng":"mãng cầu", "mành":"rèm mành", "mãnh":"mãnh liệt", "mão":"tuổi Mão", "mạo":"mạo hiểm", "mạt":"mạt vận",
+      "máu":"mạch máu", "mày":"lông mày", "mảy":"mảy may", "mân":"mân mê", "mẩn":"nổi mẩn", "mận":"quả mận",
+      "mẫu":"mẫu mực", "mậu":"mậu dịch", "mẹt":"cái mẹt", "mề":"mề đay", "mền":"chăn mền", "mí":"mí mắt",
+      "mị":"mị dân", "mỉa":"mỉa mai", "mích":"mích lòng", "miêu":"miêu tả", "mím":"mím môi", "mo":"mo cau",
+      "mó":"mó máy", "mọn":"nhỏ mọn", "mô":"mô hình", "mồ":"mồ hôi", "mỗ":"lỗ mỗ", "mố":"mố cầu",
+      "mộ":"hâm mộ", "mớ":"mớ rau", "mủ":"mưng mủ", "mụ":"bà mụ", "mủi":"mủi lòng", "mùn":"mùn cưa",
+      "mủn":"tủn mủn", "mủng":"thúng mủng", "muỗi":"con muỗi", "muông":"chim muông", "muồng":"muồng hoàng yến", "muỗng":"cái muỗng",
+      "mửa":"nôn mửa", "mưng":"mưng mủ", "mướn":"thuê mướn", "mướt":"xanh mướt", "nã":"truy nã", "ná":"cây ná",
+      "nải":"nải chuối", "nái":"lợn nái", "nại":"nhẫn nại", "nám":"vết nám", "nạm":"nạm vàng", "nán":"nán lại",
+      "nạng":"đôi nạng", "nạo":"nạo vét", "nạt":"nạt nộ", "năn":"năn nỉ", "nằng":"nằng nặc", "nè":"đây nè",
+      "né":"né tránh", "nẹt":"bọ nẹt", "nể":"nể mặt", "nệ":"khệ nệ", "nệp":"nệp tre", "nếu":"nếu như",
+      "ngạch":"ngạch cửa", "ngai":"ngai vàng", "ngài":"thưa ngài", "ngái":"ngái ngủ", "ngại":"e ngại", "ngàn":"hàng ngàn",
+      "ngán":"ngán ngẩm", "ngạn":"ngạn ngữ", "ngáng":"ngáng đường", "ngạt":"ngạt thở", "ngáy":"ngủ ngáy", "ngặt":"ngặt nghèo",
+      "ngấn":"ngấn lệ", "ngấp":"ngấp nghé", "nghiên":"nghiên cứu", "ngò":"ngò gai", "ngỏ":"ngỏ lời", "ngọ":"giờ ngọ",
+      "ngoái":"ngoái lại", "ngoãn":"ngoan ngoãn", "ngóc":"ngóc đầu", "ngóe":"con ngóe", "ngoi":"ngoi lên", "ngòi":"ngòi bút",
+      "ngón":"ngón tay", "ngót":"ngót nghét", "ngổ":"ngổ ngáo", "ngỗ":"ngỗ nghịch", "ngồn":"ngồn ngộn", "ngốn":"ngốn tiền",
+      "ngộn":"ngồn ngộn", "ngớ":"ngớ ngẩn", "ngợ":"ngờ ngợ", "ngời":"sáng ngời", "ngu":"ngu ngốc", "ngũ":"ngũ hành",
+      "ngụ":"cư ngụ", "ngụy":"ngụy trang", "nguyền":"nguyền rủa", "ngư":"ngư dân", "ngự":"ngự trị", "ngừa":"ngăn ngừa",
+      "ngươi":"ta với ngươi", "nhả":"nhả ra", "nhã":"nhã nhặn", "nhá":"nhá nhem", "nhác":"nhác thấy", "nhài":"hoa nhài",
+      "nhải":"lải nhải", "nhãi":"nhãi ranh", "nhại":"nhại tiếng", "nhản":"nhan nhản", "nhãng":"sao nhãng", "nhánh":"nhánh cây",
+      "nhão":"cơm nhão", "nhạo":"nhạo báng", "nhát":"nhát gan", "nhạy":"nhạy cảm", "nhằn":"cằn nhằn", "nhắn":"nhắn tin",
+      "nhặn":"nhã nhặn", "nhằng":"lằng nhằng", "nhắt":"lắt nhắt", "nhâm":"nhâm nhi", "nhẩm":"nhẩm tính", "nhấm":"nhấm nháp",
+      "nhậm":"nhậm chức", "nhẩn":"nhẩn nha", "nhe":"nhe răng", "nhé":"đi nhé", "nhễ":"nhễ nhại", "nhĩ":"màng nhĩ",
+      "nhiễu":"quấy nhiễu", "nhíp":"cái nhíp", "nhoe":"nhoe nhoét", "nhóe":"nhoe nhóe", "nhom":"nhom nhem", "nhỏm":"nhỏm dậy",
+      "nhon":"nhon nhón", "nhón":"nhón chân", "nhọt":"mụn nhọt", "nhồm":"nhồm nhoàm", "nhổm":"nhổm dậy", "nhơ":"nhơ nhuốc",
+      "nhở":"nham nhở", "nhỡ":"nhỡ tàu", "nhủ":"khuyên nhủ", "nhũ":"nhũ tương", "nhuần":"nhuần nhuyễn", "nhục":"nhục nhã",
+      "nhùng":"lùng nhùng", "nhũng":"tham nhũng", "nhụt":"nhụt chí", "nhừ":"nấu nhừ", "nhử":"nhử mồi", "nhướng":"nhướng mày",
+      "nhượng":"chuyển nhượng", "ni":"ni sư", "nì":"nằn nì", "niềm":"niềm vui", "niệu":"niệu đạo", "nỏ":"cây nỏ",
+      "nọ":"nọ kia", "nọc":"nọc độc", "nõn":"nõn nà", "nòng":"nòng súng", "nọng":"nọng cằm", "nổ":"nổ tung",
+      "nỗ":"nỗ lực", "nộ":"phẫn nộ", "nu":"gỗ nu", "nùi":"nùi giẻ", "núng":"nao núng", "nự":"cự nự",
+      "nực":"nực cười", "oai":"oai vệ", "oải":"uể oải", "oại":"oằn oại", "oản":"bánh oản", "ọc":"ọc sữa",
+      "ọe":"nôn ọe", "ói":"nôn ói", "óng":"óng ánh", "ối":"ối trời", "ồm":"giọng ồm ồm", "ồn":"ồn ào",
+      "ồng":"ồng ộc", "ổng":"ổng đi rồi", "ời":"gọi ời ời", "ới":"gọi ới", "ớn":"ớn lạnh", "phả":"gia phả",
+      "phạch":"phì phạch", "phai":"phai màu", "phào":"thở phào", "phạt":"xử phạt", "phẫn":"phẫn nộ", "phận":"số phận",
+      "phe":"phe cánh", "phè":"phè phỡn", "phế":"phế thải", "phệ":"bụng phệ", "phỉ":"phỉ báng", "phím":"bàn phím",
+      "phổ":"phổ biến", "phơ":"phất phơ", "phờ":"phờ phạc", "phu":"phu nhân", "phũ":"phũ phàng", "quan":"quan tâm",
+      "quản":"quản lý", "quàng":"quàng khăn", "quãng":"quãng đường", "quánh":"quánh đặc", "quạnh":"quạnh hiu", "quằn":"quằn quại",
+      "quặn":"đau quặn", "quẳng":"quẳng đi", "quặng":"quặng sắt", "quẩn":"quẩn quanh", "quẫn":"túng quẫn", "quận":"quận huyện",
+      "quật":"quật ngã", "quẫy":"cá quẫy", "quấy":"quấy rối", "quậy":"quậy phá", "què":"què chân", "quờ":"quờ quạng",
+      "quở":"quở trách", "quy":"quy định", "quỷ":"ma quỷ", "quỹ":"quỹ đạo", "quỵ":"ngã quỵ", "quyên":"quyên góp",
+      "quyền":"quyền lợi", "quyến":"quyến luyến", "quyện":"hòa quyện", "rà":"rà soát", "rã":"rã rời", "ran":"râm ran",
+      "ràn":"nước mắt ràn rụa", "rạn":"rạn nứt", "ràng":"rõ ràng", "rãnh":"rãnh nước", "rảo":"rảo bước", "rạo":"rạo rực",
+      "răm":"răm rắp", "răn":"răn dạy", "rặng":"rặng cây", "rấm":"khóc rấm rứt", "rậm":"rậm rạp", "rây":"rây bột",
+      "rầy":"rầy la", "rẩy":"run rẩy", "rè":"tiếng rè", "rẻ":"rẻ tiền", "rẽ":"rẽ phải", "ré":"ré lên",
+      "rề":"rề rà", "rế":"cái rế", "rệu":"rệu rã", "rỉ":"rỉ nước", "rỉa":"rỉa lông", "rin":"rin rít",
+      "rịt":"buộc rịt", "riu":"riu riu", "rò":"rò rỉ", "rỏ":"rỏ thuốc", "rọ":"cái rọ", "rồ":"rồ máy",
+      "rỗ":"mặt rỗ", "rộ":"nở rộ", "rốn":"lỗ rốn", "rỗng":"trống rỗng", "rốp":"rôm rốp", "rơ":"rơ lưỡi",
+      "rờ":"rờ rẫm", "rời":"xa rời", "rũ":"rũ rượi", "rú":"rú lên", "rục":"rục rịch", "rủn":"bủn rủn",
+      "rủng":"rủng rỉnh", "ruỗng":"gỗ ruỗng", "rựa":"dao rựa", "rường":"rường cột", "sà":"sà xuống", "sá":"sá gì",
+      "sài":"sài đất", "sải":"sải cánh", "sãi":"ông sãi", "sái":"sái cổ", "sạn":"khách sạn", "sạp":"sạp hàng",
+      "sặc":"sặc sụa", "sẵn":"sẵn sàng", "sặt":"măng sặt", "sầm":"tối sầm", "sẩm":"sẩm tối", "sẫm":"sẫm màu",
+      "sậm":"sậm màu", "sần":"sần sùi", "sẩn":"sẩn ngứa", "sậy":"cây sậy", "se":"se lạnh", "sẻn":"dè sẻn",
+      "sề":"sồ sề", "sền":"sền sệt", "sến":"cây sến", "si":"cây si", "sì":"đen sì", "sỉ":"sỉ nhục",
+      "sình":"sình lầy", "soạt":"sột soạt", "sõi":"sành sõi", "sòng":"sòng phẳng", "sồ":"sồ sề", "sỗ":"sỗ sàng",
+      "sồi":"cây sồi", "sột":"sột soạt", "sờ":"sờ mó", "sớ":"tờ sớ", "sởi":"bệnh sởi", "sờn":"sờn vai",
+      "sởn":"sởn gai ốc", "sú":"sú vẹt", "sụ":"giàu sụ", "sũng":"ướt sũng", "sực":"sực nhớ", "sửng":"sửng sốt",
+      "sững":"sững sờ", "sượng":"sượng sùng", "sượt":"sượt qua", "tà":"tà áo", "tả":"mô tả", "tã":"tã lót",
+      "tàm":"tàm tạm", "táng":"mai táng", "tạng":"nội tạng", "tánh":"Phật tánh", "tạnh":"tạnh mưa", "tao":"tao nhã",
+      "tảo":"tảo biển", "tày":"tày trời", "tặc":"tặc lưỡi", "tậm":"tậm tịt", "tẩn":"tẩn mẩn", "tâu":"tâu bẩm",
+      "tẩu":"tẩu thoát", "tấy":"sưng tấy", "tè":"đi tè", "tẻ":"tẻ nhạt", "té":"té ngã", "tèm":"tèm nhèm",
+      "tẻo":"tẻo teo", "tề":"tề chỉnh", "tệ":"tệ hại", "thà":"thà rằng", "thạc":"thạc sĩ", "thai":"thai nhi",
+      "thải":"chất thải", "thãi":"thừa thãi", "thám":"thám tử", "thảng":"thảng thốt", "thảnh":"thảnh thơi", "thánh":"thánh thiện",
+      "thào":"thì thào", "thạo":"thành thạo", "tháu":"tháu cáy", "thày":"thày lay", "thảy":"tất thảy", "thẳm":"sâu thẳm",
+      "thặng":"thặng dư", "thẩm":"thẩm phán", "thậm":"thậm chí", "thẩn":"thẩn thơ", "thẫn":"thẫn thờ", "thây":"thây ma",
+      "thè":"thè lưỡi", "thẻ":"thẻ học sinh", "thẹo":"vết thẹo", "thệ":"tuyên thệ", "thí":"thí nghiệm", "thịch":"thình thịch",
+      "thiển":"thiển cận", "thiểu":"thiểu số", "thình":"thình lình", "thỉnh":"thỉnh thoảng", "thịnh":"thịnh vượng", "thít":"thít chặt",
+      "thọ":"tuổi thọ", "thoái":"thoái lui", "thọc":"thọc tay", "thói":"thói quen", "thỏng":"buông thỏng", "thô":"thô sơ",
+      "thổ":"thổ lộ", "thối":"hôi thối", "thốn":"đau thốn", "thớ":"thớ gỗ", "thơi":"thảnh thơi", "thù":"kẻ thù",
+      "thụ":"thụ động", "thũng":"phù thũng", "thừ":"ngồi thừ ra", "thửa":"thửa ruộng", "thược":"hoa thược dược", "thượng":"thượng nguồn",
+      "ti":"ti hí", "tì":"tì tay", "tí":"tí hon", "tị":"ghen tị", "tiếm":"tiếm quyền", "tiệt":"tiệt trùng",
+      "tiếu":"tiếu lâm", "tịnh":"thanh tịnh", "tọa":"tọa độ", "toàng":"hoang toàng", "tọc":"tọc mạch", "tõm":"rơi tõm",
+      "tồ":"gà tồ", "tố":"tố cáo", "tồi":"tồi tàn", "tồng":"tồng ngồng", "tời":"cần tời", "trá":"trá hình",
+      "tràm":"dầu tràm", "trám":"trám răng", "trảng":"trảng cỏ", "trành":"tròng trành", "trào":"trào lưu", "trạo":"hò bá trạo",
+      "trân":"trân trọng", "trẹo":"trẹo chân", "trề":"trề môi", "tri":"tri thức", "trì":"duy trì", "trĩ":"bệnh trĩ",
+      "trị":"giá trị", "triệu":"một triệu", "trịnh":"trịnh trọng", "trìu":"trìu mến", "tro":"tro bụi", "trò":"trò chơi",
+      "trọn":"trọn vẹn", "trô":"mắt mở trô trố", "trố":"trố mắt", "trộ":"trộ trẻ con", "trồi":"trồi lên", "trỗi":"trỗi dậy",
+      "trối":"lời trối", "trôn":"xoáy trôn ốc", "trơ":"trơ trọi", "trớ":"trớ trêu", "trợ":"trợ giúp", "trợn":"trợn mắt",
+      "tru":"chó tru", "trù":"dự trù", "trú":"trú ẩn", "trùi":"trùi trụi", "trụi":"trụi lá", "trũng":"vùng trũng",
+      "trụng":"trụng mì", "trụy":"trụy mạch", "truyện":"truyện tranh", "trứ":"trứ danh", "trướng":"màn trướng", "trượng":"cây trượng",
+      "tù":"tù túng", "tủa":"tủa ra", "túc":"túc trực", "tủm":"cười tủm tỉm", "tụng":"tụng kinh", "tuồn":"tuồn ra ngoài",
+      "túy":"tinh túy", "tụy":"tuyến tụy", "tuyền":"đen tuyền", "tược":"vườn tược", "ty":"công ty", "tỳ":"tỳ vết",
+      "tỷ":"tỷ lệ", "úa":"lá úa vàng", "úi":"úi chà", "um":"um tùm", "ung":"ung thư", "ủng":"ủng hộ",
+      "úng":"úng nước", "uổng":"uổng công", "úy":"đại úy", "uyển":"uyển chuyển", "ứa":"ứa nước mắt", "ựa":"ựa sữa",
+      "ực":"uống ực một hơi", "ừng":"ừng ực", "ửng":"ửng hồng", "vạ":"vạ lây", "vái":"vái lạy", "vại":"vại nước",
+      "vảnh":"vảnh tai", "vạnh":"vành vạnh", "vát":"vát góc", "vạy":"vạy trâu", "vắn":"vắn tắt", "vẩn":"vẩn vơ",
+      "vập":"vồ vập", "vấy":"vấy bẩn", "vè":"bài vè", "vẻn":"vẻn vẹn", "véo":"véo tai", "vẹo":"vặn vẹo",
+      "vê":"vê tròn", "vế":"vế câu", "vểnh":"vểnh môi", "vỉ":"vỉ ruồi", "vĩ":"vĩ đại", "vía":"vía lành",
+      "viền":"đường viền", "viển":"viển vông", "viễn":"vĩnh viễn", "vĩnh":"vĩnh viễn", "vịnh":"vịnh biển", "vọc":"vọc nước",
+      "vong":"vong linh", "vối":"lá vối", "vớ":"vớ vẩn", "vời":"vời vợi", "vợi":"vời vợi", "vởn":"lởn vởn",
+      "vu":"vu vơ", "vù":"vù vù", "vữa":"vữa xi măng", "vựa":"vựa lúa", "vượng":"thịnh vượng", "xạ":"phóng xạ",
+      "xảo":"xảo trá", "xạo":"nói xạo", "xảy":"xảy ra", "xằng":"xằng bậy", "xầm":"xầm xì", "xém":"cháy xém",
+      "xeng":"leng xeng", "xẻo":"xẻo thịt", "xép":"bép xép", "xê":"xê dịch", "xế":"xế chiều", "xệ":"xệ xuống",
+      "xì":"xì hơi", "xỉ":"xỉ than", "xí":"xí phần", "xiển":"xiển dương", "xịn":"hàng xịn", "xính":"xúng xính",
+      "xỉu":"ngất xỉu", "xỏ":"xỏ kim", "xó":"xó nhà", "xõa":"tóc xõa", "xoải":"xoải tay", "xoàng":"xoàng xĩnh",
+      "xoảng":"loảng xoảng", "xộc":"xộc vào", "xổi":"ăn xổi", "xơ":"xơ dừa", "xở":"xoay xở", "xơi":"xơi cơm",
+      "xởi":"xởi lởi", "xú":"xú uế", "xuẩn":"ngu xuẩn", "xục":"xì xục", "xùng":"xùng xình", "xủng":"xủng xoảng",
+      "xúng":"xúng xính", "xử":"xử lý", "xược":"hỗn xược"
+    };
     var TIENG_THAT = {};
     TIENG_THAT_STR.split(" ").forEach(function(s){ if(s) TIENG_THAT[s] = 1; });
+    /* Lượt soát 2026-12-19 (tối): danh sách trên từng loại cả từ thật
+       vì "chưa quen thuộc cho bé" (bệ, bã, do, bú, gạ, gả...), làm
+       bảng đánh vần thủng lỗ chỗ. TIENG_THAT_BO_SUNG ở dưới bổ sung
+       những tiếng có từ thật trong tiếng Việt phổ thông, mỗi tiếng
+       kèm một từ ví dụ chứng minh nó có thật. Bé có cần học từ đó
+       ngay hay không là chuyện của thứ tự bài, không phải lý do để
+       giấu nó khỏi bảng. Tiếng thật nhưng không hợp tuổi (tục, rượu
+       bia, cờ bạc) cố ý KHÔNG vào đây: chúng ở dạng tiếng luyện đọc
+       xám, không được tô màu như từ bé nên học. */
+    Object.keys(TIENG_THAT_BO_SUNG).forEach(function(s){ TIENG_THAT[s] = 1; });
     function laTiengThat(s){ return !!TIENG_THAT[String(s).toLowerCase()]; }
     var GHEP = GHEP_RAW.map(function(v){
       return { van:v[0], bai:v[1], troDo:!!v[2], toHop:v[3].map(function(t){
+        /* Thanh của một tổ hợp là hợp của dữ liệu chọn tay và danh sách
+           tiếng thật: trước đây hai nguồn lệch nhau nên "bá" có trong
+           bảng mà ghép vần b + a lại không cho bé chọn thanh sắc. Chỉ
+           thanh nào có từ thật mới vào, kỷ luật ghép vần không đổi. */
+        var co = {};
+        t[2].forEach(function(x){ co[x[0]] = x[1]; });
+        allowedTones(v[0]).forEach(function(tt){
+          var syl = applyTone(t[1], tt);
+          if(!co[tt] && laTiengThat(syl)) co[tt] = syl;
+        });
         return { amDau:t[0], goc:t[1], van:v[0], bai:v[1],
-          thanh:t[2].map(function(x){ return { thanh:x[0], tieng:x[1] }; }),
+          thanh:Object.keys(co).map(Number).sort(function(a,b){ return a-b; })
+            .map(function(tt){ return { thanh:tt, tieng:co[tt] }; }),
           viDu:{ tieng:t[3], tu:t[4], emoji:t[5] } };
       }) };
+    });
+    /* Từ ví dụ cho tiếng thật, để panel đánh vần nói được "bệ — bệ cửa" */
+    var TU_VI_DU = {};
+    GHEP.forEach(function(g){ g.toHop.forEach(function(t){
+      if(!TU_VI_DU[t.viDu.tieng]) TU_VI_DU[t.viDu.tieng] = t.viDu.tu;
+    }); });
+    Object.keys(TIENG_THAT_BO_SUNG).forEach(function(s){
+      if(!TU_VI_DU[s]) TU_VI_DU[s] = TIENG_THAT_BO_SUNG[s];
     });
     var GHEP_THEO_VAN = {};
     GHEP.forEach(function(g){ GHEP_THEO_VAN[g.van] = g; });
@@ -7989,7 +8237,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
       });
       return THAT_THEO_VAN;
     }
-    var BLANK_NOTE = "Ô gạch chéo là chỗ app <b>không dạy tiếng nào</b>: tiếng ở ô đó hoặc không có từ thật quen thuộc cho bé, hoặc hiếm đến mức không nên học bây giờ. Ô trống không có nghĩa tiếng ấy tuyệt đối không tồn tại trong tiếng Việt.";
+    var BLANK_NOTE = "Ô xám viền đứt là <b>tiếng luyện đọc</b>: bé đọc được và nên đọc cho quen thanh, nhưng tiếng đó không phải một từ có nghĩa. Ghép vần có hình thưởng và các bài kiểm tra vẫn chỉ dùng từ thật.";
+    /* Chú giải bằng lời của bé, nằm ngay trên bảng kèm ô mẫu thật,
+       để bé không phải đọc một dòng dài ở chân trang mới hiểu. */
+    function tableLegend(){
+      var d = document.createElement("div");
+      d.className = "table-legend";
+      d.innerHTML = '<span class="lg"><span class="sw real">gà</span> Từ thật</span>' +
+        '<span class="lg"><span class="sw prac">gọ</span> Luyện đọc thôi <small>— bé đọc cho quen thanh, tiếng này không có nghĩa</small></span>';
+      return d;
+    }
     function gauFaceHTML(mood){ return '<div class="bearface" aria-hidden="true">' + gauMat(mood || "thuong") + "</div>"; }
     function gauPoseHTML(pose, cls){ return '<div class="gau-pose ' + (cls||"") + '" aria-hidden="true">' + gauSVG(pose) + "</div>"; }
     /* Gấu Mật đổi mặt theo trạng thái; sai thì gấu nghĩ cùng bé */
@@ -8076,19 +8333,45 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
     function reviewTodaySession(){ return reviewDueList().slice(0, 8); }
 
     /* ============================================================
-       BẢNG ĐÁNH VẦN — chỉ ô tiếng thật, ô còn lại gạch chéo.
-       Hàng nào không có tiếng thật nào (gi+u, r+y) thì bỏ hẳn hàng.
-       Cột giữa chỉ in tiếng ngang khi tiếng ngang ấy là tiếng thật.
+       BẢNG ĐÁNH VẦN — đủ sáu thanh, tách rõ hai loại tiếng.
+
+       Lượt trước giấu mọi tiếng không có từ thật sau ô gạch chéo, và
+       Linh bắt được hậu quả ngay: bảng g chỉ còn gà, gò, gõ, gỗ, gỡ,
+       gụ. Bảng đánh vần sinh ra để bé luyện đủ sáu thanh theo hàng,
+       nên một bảng thủng lỗ chỗ làm mất đúng nhịp luyện đó cùng cảm
+       giác hệ thống của thanh điệu. Chuyện "niếng" và "khướn" khác
+       hẳn: ở đó app trình bày một tiếng không có thật như một từ,
+       gắn hình của từ khác và cộng sai thanh trong công thức.
+
+       Ranh giới nay đặt như sau, và nó áp cho cả bảng vần:
+       1. App không sinh tổ hợp âm đầu + vần mới. Bảng đánh vần giữ
+          đúng các hàng của bảng gốc, tức những cặp âm đầu + nguyên
+          âm mà chính tả cho phép (c, g, ng không đi với e, ê, i; k,
+          gh, ngh chỉ đi với e, ê, i; qu chỉ với a, ơ, e, ê, y).
+          Bảng vần chỉ có hàng cho âm đầu đã được chứng thực với vần
+          đó ở ít nhất một thanh, nên n + iêng không thành một hàng
+          và "niếng" vẫn không có đường nào xuất hiện.
+       2. Trong một hàng đã có, app điền đủ các thanh mà vần cho
+          phép. Thanh là nét chồng lên cả tiếng, nên hàng đọc được ở
+          một thanh thì đọc được ở mọi thanh còn lại, trừ vần kết
+          thúc c, ch, p, t chỉ có sắc và nặng. Bốn thanh kia của vần
+          đóng không phải ô trống chờ điền, chúng không tồn tại.
+       3. Tiếng có từ thật thì đậm, có màu. Tiếng còn lại là tiếng
+          luyện đọc: xám nhạt, viền đứt, vẫn chạm nghe và đánh vần
+          từng bước được, nhưng chú giải trên bảng và panel từng bước
+          nói rõ nó không có nghĩa. Ghép vần có hình thưởng, kiểm
+          tra, hộp ôn và đọc hiểu không đổi: chúng vẫn chỉ dùng từ
+          thật, và bé không bao giờ bị chấm điểm trên tiếng vô nghĩa.
        ============================================================ */
+    /* Tên cũ giữ lại cho các chỗ lấy nguồn tiếng thật (pracPool):
+       "blank" nay nghĩa là "không phải tiếng có từ thật", chứ bảng
+       không còn ô trống nữa. */
     function isBlankCell(cons, v, t){
       if(t === 0) return !laTiengThat(cons + v);
       return !laTiengThat(applyTone(cons + v, t));
     }
     function tableRowsFor(cons){
-      return (TABLE_VOWELS[cons] || []).filter(function(v){
-        for(var t = 0; t <= 5; t++) if(!isBlankCell(cons, v, t)) return true;
-        return false;
-      });
+      return (TABLE_VOWELS[cons] || []).slice();
     }
     function buildDiagram(cons, opts){
       opts = opts || {};
@@ -8121,16 +8404,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
         var rowCells = opts.rowListen ? [] : null;
         var mid = document.createElement("div");
         mid.className = "dcell d-mid" + (opts.rowListen ? " hasrow" : "") + (rowSel ? " selrow" : "") +
-          (baseReal && opts.cellClass ? " " + (opts.cellClass(base, v, 0) || "") : "");
-        var midHTML = '<span class="vw">' + esc(v) + "</span>" +
-          (baseReal ? '<span class="arrw">→</span><span class="sy">' + esc(base) + "</span>" : "");
+          (opts.cellClass ? " " + (opts.cellClass(base, v, 0) || "") : "");
+        var midHTML = '<span class="vw">' + esc(v) + '</span><span class="arrw">→</span>' +
+          '<span class="sy' + (baseReal ? "" : " prac") + '">' + esc(base) + "</span>";
         var mainBtn = document.createElement("button");
         mainBtn.className = "d-mid-main";
         mainBtn.innerHTML = midHTML;
-        mainBtn.setAttribute("aria-label", baseReal ? "Tiếng " + base : "Vần " + v + " — app không dạy tiếng ngang ở hàng này");
+        mainBtn.setAttribute("aria-label", baseReal ? "Tiếng " + base
+          : "Tiếng luyện đọc " + base + " — không có nghĩa");
         mainBtn.addEventListener("click", function(){
-          if(baseReal && opts.onSyllable) opts.onSyllable(base, { vowel:v, tone:0 });
-          else if(!baseReal && opts.onRowPick) opts.onRowPick(v);
+          if(opts.onSyllable) opts.onSyllable(base, { vowel:v, tone:0 });
           else speak(spokenRhyme(v), 0.75);
         });
         mid.appendChild(mainBtn);
@@ -8141,7 +8424,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
           var bs = document.createElement("button"); bs.className = "rowbtn"; bs.textContent = "🗣️";
           bs.setAttribute("aria-label", "Nghe đánh vần cả dòng " + v);
           btns.appendChild(bw); btns.appendChild(bs); mid.appendChild(btns);
-          if(baseReal) rowCells.push({ syl:base, el:mid });
+          rowCells.push({ syl:base, el:mid });
           (function(cells){
             bw.addEventListener("click", function(){ playRow("words", cells); });
             bs.addEventListener("click", function(){ playRow("spell", cells); });
@@ -8150,23 +8433,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
         g.appendChild(mid);
         for(var t = 1; t <= 5; t++){
           var extra = (rowSel ? " selrow" : "") + (opts.selCol === t ? " selcol" : "");
-          if(isBlankCell(cons, v, t)){
-            var bc = document.createElement("div");
-            bc.className = "dcell d-blank" + extra;
-            bc.setAttribute("aria-hidden","true");
-            g.appendChild(bc);
-          } else {
-            var syl = applyTone(base, t);
-            var cell = document.createElement(opts.onSyllable ? "button" : "div");
-            cell.className = "dcell d-tone t" + t + extra + (opts.cellClass ? " " + (opts.cellClass(syl, v, t) || "") : "");
-            cell.textContent = syl;
-            cell.setAttribute("aria-label", "Tiếng " + syl);
-            if(opts.onSyllable)(function(s2, vv, tt, el){
-              el.addEventListener("click", function(){ opts.onSyllable(s2, { vowel:vv, tone:tt }); });
-            })(syl, v, t, cell);
-            if(rowCells) rowCells.push({ syl:syl, el:cell });
-            g.appendChild(cell);
-          }
+          var syl = applyTone(base, t);
+          var real = laTiengThat(syl);
+          var cell = document.createElement(opts.onSyllable ? "button" : "div");
+          cell.className = "dcell d-tone t" + t + (real ? "" : " d-prac") + extra +
+            (opts.cellClass ? " " + (opts.cellClass(syl, v, t) || "") : "");
+          cell.textContent = syl;
+          cell.setAttribute("aria-label", real ? "Tiếng " + syl
+            : "Tiếng luyện đọc " + syl + " — không có nghĩa");
+          if(opts.onSyllable)(function(s2, vv, tt, el){
+            el.addEventListener("click", function(){ opts.onSyllable(s2, { vowel:vv, tone:tt }); });
+          })(syl, v, t, cell);
+          if(rowCells) rowCells.push({ syl:syl, el:cell });
+          g.appendChild(cell);
         }
       });
       return g;
@@ -8174,6 +8453,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
     function renderTable(){
       stopRowPlay();
       var body = document.getElementById("tableBody"); body.innerHTML = "";
+      body.appendChild(tableLegend());
       body.appendChild(buildDiagram(tableCons, {
         rowListen:true,
         onLeft:function(){ speak(spokenInitName(tableCons) + ". " + ((TABLE_PICS[tableCons]||[])[1]||""), 0.8); },
@@ -8202,11 +8482,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
     function prac2Finish(tone){
       var built = tone ? applyTone(prac2.selCons + prac2.selVowel, tone) : prac2.selCons + prac2.selVowel;
       if(!laTiengThat(built)){
-        /* ô này trống trong bảng nên không chấm bé trên một tiếng không có thật */
+        /* Tiếng xám đọc được nhưng không có nghĩa, nên Gấu không chấm
+           bé trên nó. Tiếng mẫu luôn là một từ thật có màu. */
         var fb0 = document.getElementById("pracFeedback");
         fb0.className = "feedback try";
-        fb0.textContent = "Ô đó trống vì app không dạy tiếng nào ở đó. Bé chọn một ô có chữ nhé!";
-        speak("Ô đó trống. Bé chọn một ô có chữ nhé!", 0.85);
+        fb0.textContent = "“" + built + "” là tiếng luyện đọc thôi, nó không có nghĩa đâu. Tiếng mẫu là một từ thật, bé tìm ô có màu nhé!";
+        speakSpell(built);
         return;
       }
       prac2.selTone = tone; prac2.built = built; prac2.done = true;
@@ -8231,8 +8512,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
 
     /* ============================================================
        BẢNG VẦN — âm đầu lấy từ dữ liệu thật của từng vần (không
-       còn 11 âm cố định, nên gửi/ngửi không bị mất), sáu cột thanh
-       hiện rõ, ô không có tiếng thật thì gạch chéo.
+       còn 11 âm cố định, nên gửi/ngửi không bị mất). Hàng chỉ có
+       khi âm đầu đó đã ghép được từ thật với vần ở ít nhất một
+       thanh; trong hàng thì đủ các thanh vần cho phép, từ thật có
+       màu, còn lại là tiếng luyện đọc xám viền đứt. Vần đóng chỉ
+       có hai cột sắc và nặng, vì bốn thanh kia không tồn tại.
        ============================================================ */
     function rhymeRows(rhyme){
       var rows = [], seen = {};
@@ -8241,7 +8525,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
         seen[t.amDau] = 1;
         var cells = {};
         t.thanh.forEach(function(x){ cells[x.thanh] = x.tieng; });
-        rows.push({ onset:t.amDau, cells:cells, viDu:t.viDu });
+        rows.push({ onset:t.amDau, cells:cells, viDu:t.viDu, goc:t.goc });
       });
       /* hàng không âm đầu và các âm đầu thật còn lại từ danh sách trắng */
       (thatTheoVan()[rhyme] || []).forEach(function(s){
@@ -8253,7 +8537,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
           var a2 = analyze(s2);
           if(a2.init === a.init && a2.plain === a.plain) cells[a2.tone] = s2;
         });
-        if(Object.keys(cells).length) rows.push({ onset:a.init, cells:cells, viDu:null });
+        if(Object.keys(cells).length) rows.push({ onset:a.init, cells:cells, viDu:null, goc:a.plain });
       });
       rows.sort(function(x,y){ return (x.onset===""?-1:0) - (y.onset===""?-1:0); });
       return rows;
@@ -8277,17 +8561,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
         o.setAttribute("aria-label", r.onset ? "Âm đầu " + r.onset : "Không có âm đầu");
         g.appendChild(o);
         tones.forEach(function(t){
-          var s = r.cells[t];
-          if(!s){
-            var bc = document.createElement("div"); bc.className = "dcell d-blank";
-            bc.setAttribute("aria-hidden","true"); g.appendChild(bc);
-          } else {
-            var b = document.createElement("button");
-            b.className = "dcell d-tone" + (t ? " t" + t : "");
-            b.textContent = s; b.setAttribute("aria-label", "Tiếng " + s);
-            b.addEventListener("click", function(){ speakSpell(s); });
-            g.appendChild(b);
-          }
+          var s = r.cells[t], real = !!s;
+          if(!s) s = applyTone(r.goc, t);   /* tiếng luyện đọc của hàng đã có từ thật */
+          var b = document.createElement("button");
+          b.className = "dcell d-tone" + (t ? " t" + t : "") + (real ? "" : " d-prac");
+          b.textContent = s;
+          b.setAttribute("aria-label", real ? "Tiếng " + s
+            : "Tiếng luyện đọc " + s + " — không có nghĩa");
+          b.addEventListener("click", function(){ speakSpell(s); });
+          g.appendChild(b);
         });
       });
       return g;
@@ -8337,10 +8619,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
         wrap.className = "tone-tables one";
         wrap.appendChild(toneTable(rows, rhymeSel));
       }
+      body.appendChild(tableLegend());
       body.appendChild(wrap);
+      var nThat = rows.reduce(function(a,r){ return a + Object.keys(r.cells).length; }, 0);
+      var nO = rows.length * allowedTones(rhymeSel).length;
       var n = document.createElement("p"); n.className = "blank-note";
-      n.innerHTML = "Bảng có <b>" + rows.reduce(function(a,r){ return a + Object.keys(r.cells).length; }, 0) +
-        " tiếng thật</b> cho vần " + esc(rhymeSel) + ". " + BLANK_NOTE;
+      n.innerHTML = "Vần " + esc(rhymeSel) + " có <b>" + nThat + " từ thật</b> và " + (nO - nThat) +
+        " tiếng luyện đọc trong " + rows.length + " hàng âm đầu đã ghép được từ thật với vần này. " + BLANK_NOTE;
       body.appendChild(n);
     }
 

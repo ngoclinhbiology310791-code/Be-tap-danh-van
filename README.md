@@ -11,14 +11,15 @@ App học đánh vần cho bé, chạy thẳng trên trình duyệt và dùng đ
   <img src="docs/chu-hoa.png" width="360" alt="Nối chữ hoa với chữ thường">
 </p>
 
-## Mọi tiếng trong app đều là tiếng thật
+## Từ thật và tiếng luyện đọc, tách rõ
 
 Bản trước sinh tiếng bằng cách ghép máy móc âm đầu với vần rồi tự thêm dấu sắc, nên bé có thể gặp những tiếng không có từ nào như "niếng" hay "khướn", kèm hình mượn của từ khác. Bản này bỏ hẳn cơ chế đó.
 
 - **Ghép vần** chỉ dùng 1.267 tổ hợp âm đầu + vần đã chọn tay trên 123 vần theo thứ tự bài học. Âm đầu nào không ghép được tiếng thật với vần đang chọn thì không xuất hiện. Luật c/k/qu, g/gh, ng/ngh và gi đã áp sẵn, nên c, g, gh, gi, k, ngh, qu trở lại đúng chỗ của chúng.
 - **Thanh là bước bé tự chọn** và hiện rõ trong công thức: `c + a = ca`, rồi `ca + thanh sắc = cá`. Thanh ngang được nói rõ là không thêm dấu. Chỉ thanh nào thật sự có từ mới hiện ra.
 - **Hình thưởng là của chính từ ví dụ** của tổ hợp đó. Nếu bé chọn một thanh khác thanh trong từ ví dụ, thẻ hình ghi rõ tiếng nào cùng tổ hợp mới có từ ấy.
-- Bảng vần, bảng đánh vần, hàng tiếng của bài, trò tập đánh vần và kiểm tra cuối chặng đều lấy tiếng từ cùng một danh sách 3.079 tiếng thật. Ô gạch chéo trong bảng nghĩa là app không dạy tiếng nào ở đó — tiếng ấy hoặc không có từ quen cho bé, hoặc hiếm đến mức chưa nên học. Ô trống không có nghĩa tiếng ấy tuyệt đối không tồn tại trong tiếng Việt.
+- **Bảng đánh vần và bảng vần hiện đủ các thanh mà vần cho phép**, vì bảng sinh ra để bé luyện thanh theo hàng. Từ thật đậm và có màu; tiếng còn lại là **tiếng luyện đọc** xám nhạt, viền đứt, kèm chú giải bằng lời của bé ngay trên bảng. Bé chạm ô xám vẫn nghe và đánh vần từng bước được, nhưng app nói rõ tiếng đó không có nghĩa. Vần kết thúc c, ch, p, t vẫn chỉ có hai cột sắc và nặng, và app không sinh tổ hợp âm đầu + vần mới: bảng vần chỉ có hàng cho âm đầu đã ghép được từ thật với vần đó, nên "niếng" vẫn không xuất hiện.
+- Danh sách tiếng thật nay có 4.159 tiếng. Lượt soát tối 19/12 bổ sung 1.080 tiếng từng bị loại vì "chưa quen thuộc cho bé" dù là từ thật như *bệ cửa, học bạ, do đó, bú mẹ, kiểm tra, truyện tranh*; mỗi tiếng bổ sung đều kèm một từ ví dụ trong dữ liệu. Tiếng thật nhưng không hợp tuổi ở dạng tiếng luyện đọc. Kiểm tra, hộp ôn, đọc hiểu và hình thưởng ghép vần vẫn chỉ dùng từ thật.
 
 ## Bé học những gì
 

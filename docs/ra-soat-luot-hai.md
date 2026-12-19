@@ -75,3 +75,19 @@ Gói Id đã làm trước (dựng tiếng, hộp ôn, đọc hiểu, chữ hoa/
 ## Chỗ cần Linh xem trên máy thật
 
 Giọng tiếng Việt thật trên máy của bé là điều Id không kiểm chứng được từ đây. Nhiều máy Huawei không phơi bày giọng tiếng Việt cho trình duyệt, nên app nhận ra tình trạng đó và nói thẳng kèm đường đi trong Cài đặt, thay vì đọc sai âm bằng giọng khác; tên mục có thể khác nhau theo HarmonyOS/EMUI nên Linh đối chiếu trên máy nhà mình giúp Id. README và góc bố mẹ có đường cài vào màn hình chính cho Huawei và Android. Zoom 125% chưa đo riêng. Một vài emoji lệch nghĩa nhẹ như cò hay chôm chôm vẫn còn vì emoji không có hình đúng; các ca nặng đã bỏ.
+
+
+## Đính chính tối 19/12: bảng đủ sáu thanh
+
+Linh test bản trên và bắt được lỗi ngược lại: bảng g chỉ còn gà, gò, gõ, gỗ, gỡ, gụ, còn bảng b thiếu bã, bạ, bõ, bỗ, bớ, bợ, bẽ, bệ, bĩ. Giấu mọi tiếng không có từ thật sau ô gạch chéo là sửa quá tay, vì bảng đánh vần sinh ra để bé luyện đủ sáu thanh theo hàng. Một phần ô trống còn không phải tiếng vô nghĩa mà là từ thật bị loại vì tiêu chí "quen thuộc cho bé" quá hẹp.
+
+Ranh giới nay đặt như sau. App không sinh tổ hợp âm đầu + vần mới: bảng đánh vần giữ đúng các hàng chính tả của bảng gốc, bảng vần chỉ có hàng cho âm đầu đã ghép được từ thật với vần đó ở ít nhất một thanh, nên n + iêng không thành một hàng. Trong một hàng đã có, app điền đủ các thanh vần cho phép, trừ vần kết thúc c, ch, p, t chỉ có sắc và nặng. Từ thật đậm có màu, tiếng còn lại là tiếng luyện đọc xám viền đứt kèm chú giải ngay trên bảng; ghép vần có hình thưởng, kiểm tra, hộp ôn và đọc hiểu vẫn chỉ dùng từ thật.
+
+| Nơi | Trước | Nay |
+|---|---|---|
+| Bảng đánh vần | 180 hàng hiện, 550 ô gạch chéo, 57 tiếng ngang bị giấu, 29 hàng bị bỏ hẳn | 209 hàng, 1.254 ô, 767 từ thật, 487 tiếng luyện, 0 ô trống |
+| Bảng vần | 3.886 ô, 2.368 ô trống, 1.518 từ thật | 3.886 ô, 2.138 từ thật, 1.748 tiếng luyện, 0 ô trống |
+
+Dữ liệu được rà trên toàn bộ 4.733 tiếng đang thiếu của hai bảng và 123 vần ghép. 1.080 tiếng có từ thật được bổ sung, mỗi tiếng kèm một từ ví dụ; danh sách tiếng thật lên 4.159. 35 tiếng thật nhưng không hợp tuổi (tục, rượu bia, cờ bạc, bạo lực nặng, chuyện người lớn) cố ý ở dạng tiếng luyện đọc. Vần ưn cũng bị bỏ khỏi bảng vần vì tiếng Việt không có vần đó, chip cũ mở ra một bảng trống.
+
+Ô trống còn lại bằng không ở cả hai bảng. Thứ không hiện là những thứ không tồn tại: bốn thanh kia của vần đóng, và các tổ hợp âm đầu + vần chưa từng có từ thật nào.
