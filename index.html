@@ -2284,6 +2284,7 @@
         <h2 class="secttl">Âm – vần khó: cách đọc mẫu</h2>
         <p style="font-weight:500;color:var(--ink-soft);margin:0 0 12px">Bố mẹ bấm nút Nghe để máy đọc mẫu, hoặc đọc theo dòng hướng dẫn cho bé nghe.</p>
         <div id="hardList"></div>
+        <p style="font-weight:500;color:var(--ink-soft);font-size:14px;margin:14px 0 0">Nghe thấy tiếng nào đọc chưa đúng? Bố mẹ chạm 5 lần vào dòng “Giọng đọc” ở trên để mở trang kiểm tra phát âm, nghe thử từng tiếng đáng ngờ rồi xuất danh sách còn sai.</p>
         <button class="resetbtn" id="resetBtn2">Đặt lại tiến độ (cho bố mẹ)</button>
         <div class="voicewarn" role="alert"><span class="vw-ic">🔇</span><span>
           <b>Máy này chưa có giọng đọc tiếng Việt</b>
@@ -2292,6 +2293,45 @@
           <li>iPad: Cài đặt → Trợ năng → Nội dung đọc → Giọng nói → Tiếng Việt.</li></ol>
           Cài xong, mở lại app là Gấu đọc được ngay. Nếu tiếng Việt không xuất hiện trong danh sách thì máy hoặc trình duyệt hiện tại chưa có giọng dùng được cho app web — nhiều máy Huawei gặp đúng chỗ này. Khi đó bố mẹ thử trình duyệt khác hoặc máy Android, và trong lúc chờ thì đọc mẫu cho bé; đừng cài APK không rõ nguồn.</span></div>
 <div class="authorline">Tác giả: <a href="https://t.me/congtuoc317" target="_blank" rel="noopener">Telegram @congtuoc317</a></div>
+      </section>
+
+      <!-- ============ KIỂM TRA PHÁT ÂM (ẩn, cho bố mẹ) ============
+           Mở bằng ?kiemtra=phat-am, hoặc chạm 5 lần vào dòng "Giọng đọc"
+           trong Góc bố mẹ. Không có nút nào trên màn của bé dẫn vào đây. -->
+      <section class="screen" id="scr-kiemtra">
+        <div class="topbar">
+          <button class="backbtn" data-go="parents" aria-label="Quay lại Góc bố mẹ">‹</button>
+          <div class="ttl">Kiểm tra phát âm</div>
+        </div>
+        <style>
+          #scr-kiemtra .qa-intro{font-weight:500;line-height:1.55;margin:6px 0 14px}
+          #scr-kiemtra .qa-h{margin:22px 0 4px;font-size:19px}
+          #scr-kiemtra .qa-sub{font-weight:500;color:var(--ink-soft);margin:0 0 10px;line-height:1.5}
+          #scr-kiemtra .qa-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;
+            border:1.5px solid var(--line,#ddd);border-radius:14px;margin-bottom:8px;background:var(--card,#fff)}
+          #scr-kiemtra .qa-row.wrong{border-color:#d9534f;background:#fff3f2}
+          #scr-kiemtra .qa-w{font-size:26px;font-weight:800;min-width:92px}
+          #scr-kiemtra .qa-sent{flex:1 1 220px;font-size:14px;font-weight:500;color:var(--ink-soft);line-height:1.45}
+          #scr-kiemtra .qa-sent b{color:inherit}
+          #scr-kiemtra .qa-btn{border:1.5px solid var(--line,#ccc);background:#fff;border-radius:999px;
+            padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+          #scr-kiemtra .qa-btn:active{transform:scale(.97)}
+          #scr-kiemtra .qa-mark{display:flex;align-items:center;gap:6px;font-weight:700;min-height:44px;cursor:pointer}
+          #scr-kiemtra .qa-mark input{width:22px;height:22px}
+          #scr-kiemtra #qaOut{width:100%;min-height:150px;font:inherit;font-size:14px;padding:12px;
+            border-radius:14px;border:1.5px solid var(--line,#ccc);box-sizing:border-box}
+        </style>
+        <p class="qa-intro">Trang này để bố mẹ nghe thử chính giọng máy của nhà mình, vì mỗi máy một giọng và app không tự nghe được máy đang đọc thế nào. Mỗi dòng có chữ bé nhìn, chuỗi app thật sự gửi cho bộ đọc, và các nút nghe: <b>Tiếng</b> là một tiếng đứng một mình như lúc bé chạm vào ô, <b>Công thức</b> là cách app đánh vần từng bước, <b>Một hơi</b> đọc cả công thức trong một câu để so xem giọng máy có khá hơn không, <b>Trong từ</b> đặt tiếng vào một từ quen. Nghe thấy sai thì đánh dấu <b>Còn sai</b>; nghe xong bấm xuất danh sách ở cuối trang rồi gửi lại.</p>
+        <div class="note" id="qaVoice">🔊 Đang hỏi máy xem giọng nào đang đọc…</div>
+        <div id="qaBody"></div>
+        <h2 class="qa-h">Danh sách còn sai</h2>
+        <p class="qa-sub" id="qaCount"></p>
+        <textarea id="qaOut" readonly aria-label="Danh sách tiếng còn sai để gửi lại"></textarea>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn" id="qaCopy">📋 Chép danh sách</button>
+          <button class="btn alt" id="qaDownload">⬇️ Tải file .txt</button>
+          <button class="btn ghost" id="qaClear">Xóa hết dấu</button>
+        </div>
       </section>
 
     </div>
@@ -2338,9 +2378,12 @@
        truyện xin 0.85, khen xin 0.9): trước đây speak() bỏ qua tham số
        rate nên chỗ nào cũng đọc 1.1 như nhau. */
     var SPEED_LEVELS = [
-      { name:"Chậm",      word:0.88, spell:0.85, mult:0.80, spellGap:520, storyGap:380 },
-      { name:"Nhanh",     word:1.1,  spell:1.05, mult:1.00, spellGap:350, storyGap:250 },
-      { name:"Rất nhanh", word:1.3,  spell:1.25, mult:1.18, spellGap:250, storyGap:180 }
+      /* spell/solo chậm hơn từ-câu một bậc: một tiếng đứng một mình là chỗ
+         bộ đọc dễ nuốt thanh nhất (sắc nghe thành ngã), nên nó cần thời
+         gian hơn một tiếng nằm trong câu. Tốc độ từ/câu/truyện không đổi. */
+      { name:"Chậm",      word:0.88, spell:0.82, solo:0.82, mult:0.80, spellGap:520, storyGap:380 },
+      { name:"Nhanh",     word:1.1,  spell:0.95, solo:0.95, mult:1.00, spellGap:350, storyGap:250 },
+      { name:"Rất nhanh", word:1.3,  spell:1.10, solo:1.08, mult:1.18, spellGap:250, storyGap:180 }
     ];
     var speedLevel = 1;
     try{
@@ -2419,6 +2462,21 @@
       });
     })();
 
+    /* ---------- Lớp phát âm: mọi chuỗi đi vào bộ đọc đều qua đây ----------
+       Chữ bé nhìn và chuỗi gửi bộ đọc là HAI thứ khác nhau. Mặt chữ không
+       bao giờ bị sửa cho vừa tai máy (vần iên vẫn hiện iên); chỉ chuỗi nói
+       mới đổi sang dạng bộ đọc phát âm chắc tay (yên), ở spokenRhyme() và
+       spokenSpellParts() bên dưới. Ở tầng này chỉ làm ba việc an toàn:
+       chuẩn hóa NFC (dữ liệu app vốn đã NFC, đây là lưới chắn cho chữ đến
+       từ nơi khác), cho tiếng đứng một mình đọc chậm hơn tiếng trong câu,
+       và KHÔNG tự thêm dấu chấm vào tiếng rời — dấu chấm rủ giọng máy hạ
+       giọng cuối câu, đúng thứ làm thanh sắc/hỏi mờ thêm; trang kiểm tra
+       phát âm có nút nghe thử biến thể đó để bố mẹ so trên máy thật. */
+    function nfc(t){ try{ return String(t).normalize("NFC"); }catch(e){ return String(t); } }
+    function isSoloSyllable(t){
+      var x = String(t).trim();
+      return x.length > 0 && x.length <= 7 && !/[\s.,!?;:]/.test(x);
+    }
     var speakTimer = null;
     function speak(text, rate){
       if(voiceBlocked()) return;
@@ -2428,12 +2486,14 @@
         speechSynthesis.cancel();
         if(speakTimer) clearTimeout(speakTimer);
         speakTimer = setTimeout(function(){
-          var u = new SpeechSynthesisUtterance(text);
+          var u = new SpeechSynthesisUtterance(nfc(text));
           u.lang = "vi-VN";
           if(viVoice) u.voice = viVoice;
           /* tốc độ đọc từ / câu / truyện theo mức đã chọn trên màn hình chính
-             (mặc định mức Nhanh = 1.1) */
+             (mặc định mức Nhanh = 1.1); riêng MỘT tiếng đứng một mình thì
+             trần là tốc độ solo của mức đó, kể cả khi chỗ gọi xin nhanh hơn */
           u.rate = rate ? Math.max(0.5, rate * curSpeed().mult) : curSpeed().word;
+          if(isSoloSyllable(text)) u.rate = Math.min(u.rate, curSpeed().solo);
           u.pitch = 1.0;
           /* âm lượng ở mức TỐI ĐA (1.0 là mức lớn nhất trình duyệt cho phép):
              trước đây app không đặt volume nên nhiều máy đọc nhỏ tiếng */
@@ -2459,10 +2519,13 @@
       var i = 0;
       function next(){
         if(my !== chainId || i >= parts.length) return;
-        var u = new SpeechSynthesisUtterance(parts[i]);
+        var u = new SpeechSynthesisUtterance(nfc(parts[i]));
         u.lang = "vi-VN";
         if(viVoice) u.voice = viVoice;
-        u.rate = r;
+        /* tiếng chốt của công thức đọc chậm hơn các bước một chút: đó là
+           tiếng bé phải nghe ra thanh, và cũng là chỗ giọng máy hay vội */
+        u.rate = (!isStory && i === parts.length - 1 && isSoloSyllable(parts[i]))
+          ? Math.max(0.5, r * 0.92) : r;
         u.pitch = 1.0;
         u.volume = 1; /* tối đa, đồng bộ với speak() */
         var advanced = false;
@@ -2602,39 +2665,86 @@
       if(init === "gi" && rhyme === "") rhyme = "i";
       return { init:init, rhyme:rhyme, tone:tone, plain:plain, full:low };
     }
+    /* Tên âm hiển thị cho bé, theo cách các bộ sách lớp 1 hiện hành gọi
+       (Kết nối tri thức, Cánh diều): gi đọc "di", k đọc "ca", q đọc "cu",
+       qu đọc "quờ". Bản cũ gọi gi là "giờ" và c/k/q/qu đều "cờ" — với giọng
+       Bắc, "giờ" và "dờ" là MỘT âm nên bé không tài nào phân biệt bằng tai,
+       còn "cờ – a – qua" thì nuốt mất âm đệm u của qu. "di" (ngang, vần i)
+       khác hẳn "dờ" khi nghe, và đó cũng là tên bé gặp ở lớp. */
     var INIT_NAMES = {
       "b":"bờ","c":"cờ","ch":"chờ","d":"dờ","đ":"đờ","g":"gờ","gh":"gờ kép",
-      "gi":"giờ","h":"hờ","k":"cờ","kh":"khờ","l":"lờ","m":"mờ","n":"nờ",
-      "ng":"ngờ","ngh":"ngờ kép","nh":"nhờ","p":"pờ","ph":"phờ","q":"cờ","qu":"cờ",
+      "gi":"di","h":"hờ","k":"ca","kh":"khờ","l":"lờ","m":"mờ","n":"nờ",
+      "ng":"ngờ","ngh":"ngờ kép","nh":"nhờ","p":"pờ","ph":"phờ","q":"cu","qu":"quờ",
       "r":"rờ","s":"sờ","t":"tờ","th":"thờ","tr":"trờ","v":"vờ","x":"xờ","":""
     };
-    /* Tên âm dùng cho GIỌNG ĐỌC của âm đầu: với chữ ghép, giọng đọc chỉ đọc
-       tên âm đơn (GH đọc "ghờ", NGH đọc "nghờ"), KHÔNG đọc phần tên gọi trong
-       ngoặc đơn ("gờ kép" / "ngờ kép") — phần ngoặc đơn chỉ hiển thị trên màn
-       hình cho bố mẹ tham khảo, đọc lên lúc đánh vần sẽ làm bé rối. INIT_NAMES
-       ở trên giữ nguyên để hiển thị (vd ô trái bảng đánh vần "(gờ kép)"). */
-    var INIT_SPEAK_NAMES = { "gh":"ghờ", "ngh":"nghờ" };
+    /* Tên âm trong CÔNG THỨC đánh vần: ngắn để giữ nhịp, nhưng không bao giờ
+       là một tiếng không có thật trong chính tả. Bản cũ gửi "ghờ"/"nghờ"
+       cho bộ đọc — gh và ngh chỉ đứng trước e, ê, i, nên hai chuỗi đó không
+       tồn tại và máy phải đoán; "gờ kép"/"ngờ kép" vừa là tên cô giáo gọi
+       vừa phân biệt được g/gh và ng/ngh bằng tai. Các cặp giọng Bắc đọc
+       trùng hẳn (ch/tr, s/x, d/r) giữ tên ngắn ở đây vì bé đang nhìn mặt
+       chữ và công thức cần gọn; phần phân biệt bằng tai nằm ở tên đọc rời
+       bên dưới, nơi bé chạm vào chính âm đó. */
     function spokenInitName(init){
-      return INIT_SPEAK_NAMES[init] || INIT_NAMES[init] || init;
+      return INIT_NAMES[init] || init;
+    }
+    /* Tên âm khi ĐỌC RỜI (thẻ chữ cái, chip bảng, thẻ âm trong bài): mỗi
+       cặp trùng âm miền Bắc phải phân biệt được chỉ bằng tai.
+       · gi/d/r: "di, viết bằng gờ và i" / "dờ" / "rờ", kèm từ ví dụ
+         (gió / con dê / con rùa) — từ quen là mỏ neo chắc nhất cho bé.
+       · c/k/q/qu: cờ / ca / cu, luôn đi với u / quờ.
+       · g/gh, ng/ngh: gờ / gờ kép, ngờ / ngờ kép.
+       · s/x: cách gọi truyền thống khi đọc chính tả, s là "sờ nặng",
+         x là "xờ nhẹ" — không hứa rằng giọng máy đọc khác nhau ở phụ âm,
+         chính hai chữ nặng/nhẹ mới là thứ bé nghe ra.
+       · ch/tr: không có tên gọi ngắn nào trung thực, nên mỏ neo là từ ví
+         dụ: chờ như trong con chó, trờ như trong con trâu. */
+    var INIT_ALONE = {
+      "gi":"di, viết bằng gờ và i", "q":"cu, luôn đi với u thành quờ",
+      "s":"sờ nặng", "x":"xờ nhẹ",
+      "ch":"chờ, như trong con chó", "tr":"trờ, như trong con trâu",
+      "d":"dờ, như trong con dê", "r":"rờ, như trong con rùa"
+    };
+    function spokenInitAlone(init, example){
+      var name = INIT_ALONE[init] || spokenInitName(init);
+      /* đã có mỏ neo trong tên thì khỏi đọc ví dụ trùng; còn lại ví dụ đi
+         kèm để bé nghe âm thật trong một từ quen */
+      if(example && !INIT_ALONE[init]) return name + ". " + example;
+      if(example && (init === "s" || init === "x" || init === "gi" || init === "q"))
+        return name + ". " + example;
+      return name;
     }
     /* Dạng NÓI của một vần khi phải đọc đứng một mình (đọc tên vần, hoặc ở
-       bước "vần" trong công thức đánh vần): các vần kết thúc bằng c / ch / p / t
-       là vần đóng — trong tiếng Việt chúng chỉ mang thanh sắc hoặc nặng, nên
-       khi đọc rời, cô giáo luôn đọc thành thanh sắc: ach → "ách", oac → "oác",
-       oat → "oát", ap → "áp"... Đưa nguyên văn "ach / oat / oac" cho máy đọc
-       thì máy phát âm sai (đọc rời từng chữ cái, hoặc đọc như từ tiếng Anh
-       "oat"). Các vần khác giữ nguyên. Vần đã có sẵn dấu thanh (vd "oắt")
-       cũng giữ nguyên. */
+       bước "vần" trong công thức đánh vần). Mặt chữ trên màn hình giữ
+       nguyên; chỉ chuỗi gửi bộ đọc đổi, theo bốn luật:
+       1. Nguyên âm đôi trần đọc theo âm, như lớp 1 dạy: iê/yê → "ia",
+          uô → "ua", ươ → "ưa". Gửi nguyên "iê/ươ" thì máy dễ đọc rời
+          thành i-ê, ư-ơ.
+       2. Vần iê- không âm đầu viết bằng y trong tiếng thật (yên, yêu, yết),
+          nên chuỗi nói cũng vậy: iên → yên, iêu → yêu, iếc → yếc. "êng"
+          (phần còn lại của giếng sau âm gi) nói là "yêng".
+       3. Chữ không đứng một mình được thì đọc tên chữ: ă → "á", â → "ớ";
+          y làm vần đọc "i" (quý: quờ – i – quy), tên chữ "i dài" chỉ dùng
+          ở thẻ chữ cái.
+       4. Vần đóng (…c/ch/p/t) chỉ mang thanh sắc hoặc nặng, nên khi đọc
+          rời luôn thành thanh sắc: ach → "ách", oac → "oác". Đưa nguyên
+          văn "ach/oat" cho máy thì máy đọc rời chữ cái hoặc đọc như
+          tiếng Anh. Vần đã có dấu thanh (oắt, ạc) giữ nguyên. */
+    var RHYME_SAY = { "iê":"ia", "yê":"ia", "uô":"ua", "ươ":"ưa",
+                      "ă":"á", "â":"ớ", "y":"i", "êng":"yêng" };
     function spokenRhyme(rhyme){
-      if(!/(ch|c|p|t)$/.test(rhyme)) return rhyme;
-      var plain = "", hasTone = false;
-      rhyme.split("").forEach(function(ch){
-        var info = CHAR_INFO[ch];
-        if(info){ plain += info.base; if(info.tone) hasTone = true; }
-        else plain += ch;
-      });
-      if(hasTone) return rhyme;
-      return applyTone(plain, 1); /* thanh sắc — applyTone tự bỏ qua nếu không có nguyên âm */
+      var r = String(rhyme);
+      if(RHYME_SAY[r]) return RHYME_SAY[r];
+      if(/(ch|c|p|t)$/.test(r)){
+        var plain = "", hasTone = false;
+        r.split("").forEach(function(ch){
+          var info = CHAR_INFO[ch];
+          if(info){ plain += info.base; if(info.tone) hasTone = true; }
+          else plain += ch;
+        });
+        if(!hasTone) r = applyTone(plain, 1); /* thanh sắc */
+      }
+      return r.replace(/^i([êếềểễệ])/, "y$1");
     }
     /* Công thức đọc mẫu bằng giọng nói cho MỘT tiếng:
        bước 1: tên âm đầu – vần – tiếng ghép (vd "bờ – a – ba";
@@ -2653,33 +2763,41 @@
         return [rhyme.slice(0, -1), rhyme.slice(-1)];
       return [rhyme];
     }
-    function spellParts(syl){
+    /* spellParts() là công thức bé NHÌN (câu hỏi chọn cách đánh vần in nó
+       ra), spokenSpellParts() là công thức máy ĐỌC. Hai bản chỉ khác nhau
+       ở mảnh vần: bé nhìn "tờ – iên – tiên", máy nhận "tờ, yên, tiên".
+       Tiếng chốt luôn là mặt chữ thật ở cả hai bản — app không bao giờ
+       viết lại tiếng của bé cho vừa tai máy. */
+    function spellPartsCore(syl, say){
       var a = analyze(syl);
       var parts = [];
+      var R = say ? spokenRhyme : function(x){ return x; };
       if(isClosedRhyme(a.rhyme)){
         /* Vần đóng đã mang thanh ngay từ lúc ghép, nên không có bước
            "bác – nặng – bạc": bờ – ạc – bạc, xong. */
         var sayR = applyTone(a.rhyme, a.tone || 1);
-        if(a.init) parts = [spokenInitName(a.init), sayR, a.full];
-        else parts = rhymeParts(a.rhyme).concat([a.full]);
+        if(a.init) parts = [spokenInitName(a.init), R(sayR), a.full];
+        else parts = rhymeParts(a.rhyme).map(R).concat([a.full]);
         return parts;
       }
       if(a.init){
         /* tiếng không dấu lấy từ mặt chữ thật: gì ghép thành "gi",
-           không bao giờ thành "gii" */
-        parts = [spokenInitName(a.init), /[aeiouyăâêôơư]/.test(a.rhyme) ? a.rhyme : "i" + a.rhyme, a.plain];
+           không bao giờ thành "gii"; gìn thì vần nói là "in" */
+        parts = [spokenInitName(a.init), R(/[aeiouyăâêôơư]/.test(a.rhyme) ? a.rhyme : "i" + a.rhyme), a.plain];
       } else {
-        parts = rhymeParts(a.rhyme);
+        parts = rhymeParts(a.rhyme).map(R);
         if(parts.length > 1) parts.push(a.plain);
       }
       if(a.tone){ parts.push(TONE_NAMES[a.tone]); parts.push(a.full); }
       return parts;
     }
+    function spellParts(syl){ return spellPartsCore(syl, false); }
+    function spokenSpellParts(syl){ return spellPartsCore(syl, true); }
     /* Âm đứng một mình phải đọc bằng TÊN âm: máy đọc "chờ", "nghờ",
        "á" (tên chữ ă) chứ không đọc chuỗi rời "ch", "ngh", "ă". */
     var LETTER_SPEAK = { "ă":"á", "â":"ớ", "y":"i dài" };
     function spokenSound(x){
-      if(INIT_NAMES[x]) return spokenInitName(x);
+      if(INIT_NAMES[x]) return INIT_ALONE[x] || spokenInitName(x);
       if(LETTER_SPEAK[x]) return LETTER_SPEAK[x];
       return spokenRhyme(x);
     }
@@ -2687,13 +2805,13 @@
        chế độ "Đọc luôn" đọc thẳng cả tiếng, không đọc công thức nữa */
     function speakSpell(syl){
       if(isReadMode()){ speak(syl); return; }
-      speakChain(spellParts(syl), 0.4);
+      speakChain(spokenSpellParts(syl), 0.4);
     }
     /* khen khi bé làm đúng một tiếng: "Đánh vần" đọc lại cả công thức rồi
        khen; "Đọc luôn" đọc thẳng tiếng đó rồi khen luôn */
     function praiseSyl(syl){
       if(isReadMode()){ speak(syl + ". Đúng rồi! Bé giỏi quá!", 0.9); return; }
-      speakChain(spellParts(syl).concat(["Đúng rồi! Bé giỏi quá!"]), 0.4);
+      speakChain(spokenSpellParts(syl).concat(["Đúng rồi! Bé giỏi quá!"]), 0.4);
     }
     function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
     function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
@@ -2701,18 +2819,18 @@
     /* ---------- Dữ liệu: chữ cái ---------- */
     var CONSONANTS = [
       ["b","bờ","bóng bay 🎈"],["c","cờ","cá 🐟"],["ch","chờ","chó 🐶"],["d","dờ","dê 🐐"],
-      ["đ","đờ","đèn 💡"],["g","gờ","gà 🐔"],["gh","gờ kép","ghế 🪑"],["gi","giờ","gió 🌬️"],
-      ["h","hờ","hổ 🐯"],["k","cờ","kẹo 🍬"],["kh","khờ","khỉ 🐵"],["l","lờ","lá 🍃"],
+      ["đ","đờ","đèn 💡"],["g","gờ","gà 🐔"],["gh","gờ kép","ghế 🪑"],["gi","di","gió 🌬️"],
+      ["h","hờ","hổ 🐯"],["k","ca","kẹo 🍬"],["kh","khờ","khỉ 🐵"],["l","lờ","lá 🍃"],
       ["m","mờ","mèo 🐱"],["n","nờ","na 🍈"],["ng","ngờ","ngô 🌽"],["ngh","ngờ kép","nghé 🐂"],
-      ["nh","nhờ","nhà 🏠"],["p","pờ","pin 🔋"],["ph","phờ","phở 🍜"],["q","cờ","quả 🍎"],
+      ["nh","nhờ","nhà 🏠"],["p","pờ","pin 🔋"],["ph","phờ","phở 🍜"],["q","cu","quả 🍎"],
       ["r","rờ","rùa 🐢"],["s","sờ","sáo 🪈"],["t","tờ","táo 🍏"],["th","thờ","thỏ 🐰"],
       ["tr","trờ","trâu 🐃"],["v","vờ","voi 🐘"],["x","xờ","xe 🚗"]
     ];
     /* Chữ ghép: 2 (hoặc 3) chữ viết liền thành MỘT âm duy nhất — [chữ ghép, tên gọi khi đọc, ví dụ] */
     var DIGRAPHS = [
-      ["ch","chờ","chó 🐶"],["tr","trờ","trâu 🐃"],["gh","gờ kép","ghế 🪑"],["gi","giờ","gió 🌬️"],
+      ["ch","chờ","chó 🐶"],["tr","trờ","trâu 🐃"],["gh","gờ kép","ghế 🪑"],["gi","di","gió 🌬️"],
       ["kh","khờ","khỉ 🐵"],["ng","ngờ","ngô 🌽"],["nh","nhờ","nhà 🏠"],["ngh","ngờ kép","nghé 🐂"],
-      ["ph","phờ","phở 🍜"],["qu","cờ","quả táo 🍎"],["th","thờ","thỏ 🐰"]
+      ["ph","phờ","phở 🍜"],["qu","quờ","quả táo 🍎"],["th","thờ","thỏ 🐰"]
     ];
     var VOWELS = [
       ["a","a","cá 🐟"],["ă","á","ăn 🍚"],["â","ớ","ấm 🫖"],["e","e","bé 👶"],["ê","ê","bê 🐄"],
@@ -2720,8 +2838,8 @@
       ["y","i dài","y tá 🩺"]
     ];
     var DVOWELS = [
-      ["iê","iê","tiên 🧚"],["uô","uô","cuốc ⛏️"],["ươ","ươ","bướm 🦋"],
-      ["ia","ia","thìa 🥄"],["ua","ua","cua 🦀"],["ưa","ưa","mưa 🌧️"],["yê","yê","yến 🐦"]
+      ["iê","đọc ia","tiên 🧚"],["uô","đọc ua","cuốc ⛏️"],["ươ","đọc ưa","bướm 🦋"],
+      ["ia","ia","thìa 🥄"],["ua","ua","cua 🦀"],["ưa","ưa","mưa 🌧️"],["yê","đọc ia","yến 🐦"]
     ];
     var TONES_DEMO = [
       ["ngang","","ba","ba — tiếng đọc đều đều"],
@@ -3651,8 +3769,8 @@
     var HARD = [
       { w:"Bà",    r:"Bờ – a – ba, Ba – huyền – bà" },
       { w:"Bạc",   r:"Bờ – ạc – bạc. Vần ac kết thúc bằng c nên chỉ có thanh sắc hoặc nặng, không đánh vần thành bác rồi mới đổi sang nặng" },
-      { w:"Gì",    r:"Giờ – i – gi, Gi – huyền – gì. Nguyên âm i nằm sẵn trong chữ gi nên không viết thành gii" },
-      { w:"Quý",   r:"Cờ – y – quy, Quy – sắc – quý. Qu là một âm đầu, dấu sắc đặt ở y" },
+      { w:"Gì",    r:"Di – i – gi, Gi – huyền – gì. Âm gi đọc là di; nguyên âm i nằm sẵn trong chữ gi nên không viết thành gii" },
+      { w:"Quý",   r:"Quờ – i – quy, Quy – sắc – quý. Qu là một âm đầu đọc là quờ, dấu sắc đặt ở y" },
       { w:"Mướp",  r:"vì vần ươp kết thúc bằng p nên chỉ đi với thanh sắc hoặc thanh nặng, như mướp" },
       { w:"Thuốc", r:"Thờ – uốc – thuốc. Vần uôc, dấu ở ô" },
       { w:"Bướm",  r:"Bờ – ươm – bươm, Bươm – sắc – bướm" },
@@ -4032,14 +4150,14 @@
     function renderLetters(){
       var cg = document.getElementById("consGrid"); cg.innerHTML = "";
       CONSONANTS.filter(function(c){ return c[0].length === 1; }).forEach(function(c){
-        cg.appendChild(letterCard(c[0], c[1], "ví dụ: " + c[2], spokenInitName(c[0]) + ". " + c[2].replace(/\s?[^\w\sà-ỹÀ-Ỹ]/gu,"")));
+        cg.appendChild(letterCard(c[0], c[1], "ví dụ: " + c[2], spokenInitAlone(c[0], c[2].replace(/\s?[^\w\sà-ỹÀ-Ỹ]/gu,""))));
       });
       var gg = document.getElementById("digraphGrid"); gg.innerHTML = "";
       DIGRAPHS.forEach(function(d){
         /* chạm vào ô: nghe đọc cả âm ghép MỘT lần bằng tên âm đơn (vd "chờ",
            GH đọc "ghờ"), không đọc phần tên gọi trong ngoặc đơn ("gờ kép") và
            không đọc rời từng chữ cái; tên hiển thị trên thẻ giữ nguyên */
-        gg.appendChild(letterCard(d[0], d[1], "ví dụ: " + d[2], spokenInitName(d[0]), "digraph"));
+        gg.appendChild(letterCard(d[0], d[1], "ví dụ: " + d[2], spokenInitAlone(d[0], d[2].replace(/\s?[^\w\sà-ỹÀ-Ỹ]/gu,"")), "digraph"));
       });
       var vg = document.getElementById("vowGrid"); vg.innerHTML = "";
       VOWELS.forEach(function(v){
@@ -4086,20 +4204,20 @@
         var sayR = applyTone(a.rhyme, a.tone || 1);
         step1Formula = (a.init ? '<span class="c-init">' + esc(a.init) + '</span> + ' : "") +
           '<span class="c-rhyme">' + esc(sayR) + '</span> = <b>' + esc(a.full) + '</b>';
-        step1Speak = spellParts(syl); step2Speak = [a.full];
+        step1Speak = spokenSpellParts(syl); step2Speak = [a.full];
         html += '<div class="stepbox"><span class="lbl">Ghép âm đầu + vần</span><span class="formula">' + step1Formula + '</span></div>';
         html += '<div class="stepbox"><span class="lbl">Nhớ nhé</span><span class="formula" style="font-size:17px;line-height:1.45">' + CLOSED_NOTE + '</span></div>';
       } else {
         if(a.init){
           step1Formula = '<span class="c-init">' + esc(a.init) + '</span> + <span class="c-rhyme">' + esc(a.rhyme) +
                          '</span> = ' + esc(a.plain);
-          step1Speak = [spokenInitName(a.init), a.rhyme, a.plain];
+          step1Speak = [spokenInitName(a.init), spokenRhyme(/[aeiouyăâêôơư]/.test(a.rhyme) ? a.rhyme : "i" + a.rhyme), a.plain];
         } else {
           var rp = rhymeParts(a.rhyme);
           step1Formula = rp.length > 1
             ? '<span class="c-rhyme">' + esc(a.rhyme.slice(0, a.rhyme.length - (a.rhyme.match(/(ch|ng|nh|c|m|n|p|t|[iuyo])$/) || [""])[0].length)) + '</span> + <span class="c-init">' + esc((a.rhyme.match(/(ch|ng|nh|c|m|n|p|t|[iuyo])$/) || [""])[0]) + '</span> = ' + esc(a.plain)
             : '<span class="c-rhyme">' + esc(a.rhyme) + '</span>';
-          step1Speak = rp.length > 1 ? rp.concat([a.plain]) : rp;
+          step1Speak = rp.length > 1 ? rp.map(spokenRhyme).concat([a.plain]) : rp.map(spokenRhyme);
         }
         html += '<div class="stepbox"><span class="lbl">Bước 1 · Ghép ' + (a.init ? "âm đầu + vần" : "vần") + '</span><span class="formula">' + step1Formula + '</span></div>';
         if(a.tone){
@@ -4117,7 +4235,7 @@
               '<button class="btn" data-act="s1">🔊 Nghe bước 1</button>' +
               '<button class="btn alt" data-act="s2">🔊 Nghe bước 2</button>' +
               '<button class="btn ghost" data-act="all">🔊 Nghe cả tiếng</button></div>';
-      return { html: html, s1: step1Speak, s2: step2Speak, all: spellParts(syl), full: a.full };
+      return { html: html, s1: step1Speak, s2: step2Speak, all: spokenSpellParts(syl), full: a.full };
     }
     function wireStepPanel(container, data){
       container.querySelectorAll("[data-act]").forEach(function(btn){
@@ -4141,7 +4259,7 @@
           tableCons = c;
           document.getElementById("tableStepPanel").innerHTML = "";
           renderTableChips(); renderTable();
-          speak(spokenInitName(c), 0.75);
+          speak(spokenInitAlone(c, (TABLE_PICS[c]||[])[1]), 0.75);
         });
         box.appendChild(b);
       });
@@ -4285,7 +4403,7 @@
       body.appendChild(buildDiagram(tableCons, {
         rowListen: true,
         onLeft: function(){
-          speak(spokenInitName(tableCons) + ". " + ((TABLE_PICS[tableCons] || [])[1] || ""), 0.8);
+          speak(spokenInitAlone(tableCons, (TABLE_PICS[tableCons] || [])[1] || ""), 0.8);
         },
         onSyllable: function(syl){ tableSyllableTap(syl); }
       }));
@@ -4323,7 +4441,7 @@
       var steps = [];
       rowCells.forEach(function(rc){
         if(mode === "spell"){
-          spellParts(rc.syl).forEach(function(p){ steps.push({ text: p, el: rc.el }); });
+          spokenSpellParts(rc.syl).forEach(function(p){ steps.push({ text: p, el: rc.el }); });
         } else {
           steps.push({ text: rc.syl, el: rc.el });
         }
@@ -4335,7 +4453,7 @@
       var lbl = document.getElementById("rowPlayLabel");
       if(lbl) lbl.textContent = mode === "spell" ? "🗣️ Đang nghe đánh vần cả dòng…" : "🔊 Đang nghe từng tiếng trong dòng…";
       if(bar) bar.classList.remove("hidden");
-      var r = mode === "spell" ? curSpeed().spell : curSpeed().word;
+      var r = mode === "spell" ? curSpeed().spell : curSpeed().solo;
       var gap = mode === "spell" ? curSpeed().spellGap : curSpeed().storyGap;
       var i = 0, curEl = null;
       function highlight(el){
@@ -4353,7 +4471,7 @@
         if(i >= steps.length){ finish(); return; }
         var st = steps[i];
         highlight(st.el);
-        var u = new SpeechSynthesisUtterance(st.text);
+        var u = new SpeechSynthesisUtterance(nfc(st.text));
         u.lang = "vi-VN";
         if(viVoice) u.voice = viVoice;
         u.rate = r;
@@ -4418,7 +4536,7 @@
             prac2.selCons = c; prac2.selVowel = null; prac2.selTone = null;
             prac2.built = null; prac2.done = false;
             renderPracChips(); renderPrac2(false);
-            speak(spokenInitName(c), 0.8);
+            speak(spokenInitAlone(c, (TABLE_PICS[c]||[])[1]), 0.8);
           }
         });
         box.appendChild(b);
@@ -4993,7 +5111,7 @@
       if(isReadMode()) return null;
       var parts = [];
       String(word).toLowerCase().split(" ").forEach(function(syl){
-        if(syl) parts = parts.concat(spellParts(syl));
+        if(syl) parts = parts.concat(spokenSpellParts(syl));
       });
       parts.push(word);
       return parts;
@@ -6228,7 +6346,7 @@
         b.addEventListener("click", function(){
           b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
           var x = b.getAttribute("data-letter"), ex = exampleForSound(x);
-          speak((spokenInitName(x) !== x ? spokenInitName(x) : x) + (ex ? ". " + ex.word : ""), 0.8);
+          speak(INIT_NAMES[x] ? spokenInitAlone(x, ex ? ex.word : "") : spokenSound(x) + (ex ? ". " + ex.word : ""), 0.8);
         });
       });
     })();
@@ -6239,7 +6357,9 @@
     window.BTDV = { applyTone:applyTone, analyze:analyze, spellParts:spellParts,
       allowedTones:allowedTones, isClosedRhyme:isClosedRhyme, blendOnsetsFor:blendOnsetsFor,
       LESSONS:LESSONS, READING:READING, MATCH_GROUPS:MATCH_GROUPS, RHYME_GROUPS:RHYME_GROUPS,
-      BLEND_RHYMES:BLEND_RHYMES, spokenSound:spokenSound };
+      BLEND_RHYMES:BLEND_RHYMES, spokenSound:spokenSound, spokenSpellParts:spokenSpellParts,
+      spokenRhyme:spokenRhyme, spokenInitName:spokenInitName, spokenInitAlone:spokenInitAlone,
+      INIT_NAMES:INIT_NAMES };
     var TIENG_THAT_STR = "a à ả á ạ ác ai ái ám an án anh ảnh ánh ao áo áp ắc ẵm ăn ắp âm ầm ẩm ấm ân ẩn ấn ấp âu ấy ba bà bả bá bác bạc bách bạch bài bãi bám ban bàn bản bán bạn bang bàng bảng báng banh bảnh bánh bao bào bảo bão báo bát bạt báu bay bày bảy bắc băm băn bắn băng bằng bẵng bắp bắt bấc bậc bầm bẩm bấm bẩn bấn bận bâng bấp bập bất bật bâu bầu bấu bây bầy bẩy bẫy bậy be bè bẻ bé bẹ bèn bén beng beo bèo béo bẹp bét bẹt bê bề bể bế bên bền bến bênh bệnh bếp bết bi bì bỉ bí bị bia bìa bía bịa bích bịch biếc biên biển biến biêng biếng biết biệt biểu biếu bịn binh bình bĩnh bít bịt bo bò bỏ bó bọ bóc bọc bon bòn bón bọn bong bóng bọng bóp bót bọt bô bồ bổ bố bộ bốc bôi bồi bội bồn bốn bông bồng bổng bỗng bống bột bơ bờ bở bỡ bơi bởi bới bơm bờm bớt bùa búa bục bùi búi bụi bùn bún bung bùng búng bụng buộc buổi buồm buôn buồn buông buồng buốt búp bút bụt buýt bữa bức bực bưng bừng bước bươi bưởi bướm bướng bươu bướu bứt bưu ca cà cả cá các cách cai cài cải cãi cái cam cảm cám cạm can càn cản cán cạn càng cảng canh cành cảnh cánh cạnh cao cào cáo cạo cáp cạp cát cau cáu cay cày cằm cắm cặm căn cằn cắn cặn căng cẳng cắp cặp cắt câm cầm cẩm cấm cân cần cẩn cấn cận cấp cập cất câu cầu cẩu cấu cậu cây cấy cậy cha chà chả chạch chai chài chải chạm chang chàng chanh chao chào chảo cháo cháu chay chày chảy cháy chạy chắc chăm chăn chắn chặn chăng chẳng chặng chắp chắt chặt châm chấm chậm chân chấn chấp chập chất chật châu chấu chậu che chè chẻ chen chèn chén cheo chèo chéo chép chê chế chênh chi chì chỉ chí chị chia chìa chích chiếc chiêm chiếm chiên chiến chiêng chiêu chiều chiếu chim chìm chím chín chinh chỉnh chính chịu cho chó choang choàng choáng choắt chọc chòe chòi chói chòm chọn chong chòng chóng chóp chỗ chồi chổi chối chôm chồn chông chồng chống chộp chốt chờ chở chớ chợ chơi chớm chớp chợp chợt chủ chú chua chùa chúa chuẩn chúc chục chui chùi chum chùm chúm chun chung chùng chúng chuôi chuồi chuỗi chuối chuồn chuông chuồng chuốt chuột chụp chút chuyên chuyền chuyển chuyến chuyện chư chữ chứ chưa chữa chứa chưng chừng chứng chương chưởng chướng co cò cỏ có cọ cóc cọc coi còi cói còm con còn cong còng cõng cóp cọp cót cô cổ cỗ cố cộ cốc cộc côi cối cội cốm côn cồn công cồng cổng cống cộng cốp cốt cột cơ cờ cỡ cớ cởi cơm cơn cu củ cũ cú cụ cua của cúc cục cui cùi củi cúi cụi cúm cụm cún cung cùng củng cũng cúng cuốc cuộc cuội cuồn cuốn cuộn cuồng cuống cúp cút cụt cử cữ cứ cưa cửa cựa cực cửi cưng cứng cười cưỡi cưới cườm cương cường cưu cừu cửu cứu da dai dài dải dám dàn dán dang dáng dạng danh dành dạo dát dạt day dày dãy dạy dăm dặm dặn dằng dắt dấm dân dần dẫn dâng dập dâu dầu dấu dây dậy dè dẻ dẻo dép dẹp dẹt dê dễ dế dệt dì dĩa dịch diêm diên diễn diện diều dịp dịu doanh dọc dõi dòm dọn dong dòng dỗ dốc dỗi dối dội dồn dông dột dỡ dơi dời du dù dục dùi dung dùng dũng dụng duy duyên duyệt dư dữ dự dưa dừa dứa dưng dừng dựng dưới dương dưỡng dứt đa đà đã đá đai đài đãi đại đam đàm đảm đám đan đàn đang đàng đáng đành đánh đào đảo đáo đáp đạp đạt đau đáy đắc đặc đắm đặn đăng đằng đẳng đắng đắp đắt đặt đâm đầm đấm đậm đập đất đâu đầu đấu đậu đây đầy đẩy đấy đè đẻ đem đen đèn đeo đèo đẹp đê đề để đêm đếm đệm đền đến đênh đều đi đĩa địa đích điểm điên điền điển điện điệp điêu điều điểu điếu điệu đinh đình đỉnh đính định địu đo đò đỏ đó đóa đoan đoàn đoán đoạn đoạt đọc đòi đói đom đóm đòn đón đong đóng đọng đọt đô đồ đổ đỗ độ đôi đồi đổi đối đội đốm đồn đông đồng đống động đốt đột đơ đỡ đời đợi đơm đơn đớp đợt đu đủ đua đùa đũa đúc đục đùi đùm đun đung đùng đúng đụng đuốc đuôi đuổi đuối đút đưa đứa đức đừng đứng đựng được đương đường đứt e è é em én ép ét ê ế ếch êm ga gà gác gạch gai gài gãi gái ganh gánh gáo gạo gạt gay gãy gáy gặm gắn găng gắng gặp gặt gấc gấm gần gấp gập gật gâu gầu gấu gầy gậy ghe ghé ghẹ ghép ghê ghế ghi ghì ghim gì gia già giả giã giá giai giải gian giản gián giang giảng giáng giành giao giáo giáp giày giặc giăng giằng giặt giấc giật giấu giây giấy giẻ gieo giếng giễu gìn giò giỏ gió giỏi giòn giọng giọt giỗ giông giống giờ giới giỡn giun giúp giữ giữa giương giường gò gõ góc gói gọi gom gọng góp gót gọt gô gỗ gốc gối gội gốm gỡ gụ guốc gửi gừng gươm gương gượng ha hà hả há hạ hạc hạch hai hài hải hái hại ham hàm hãm han hàn hán hạn hang hàng hãng hạng hành hạnh hát hạt hay hãy hắc hăm hẳn hắn hăng hằng hắt hâm hầm hân hẫng hấp hất hầu hấu hậu hây hè hé hẹ hẻm hen hèn hẹn heo héo hẹp hét hê hề hệ hến hết hệt hích hiểm hiếm hiên hiền hiển hiến hiện hiểu hiếu hiệu hình híp hít ho hò hoa hòa hỏa hóa họa hoác hoạch hoài hoan hoàn hoãn hoán hoang hoàng hoảng hoạt hoắm hoẵng hoắt hóc học hoe hòe hoen hoi hòi hỏi hom hòm hõm hon hòn hong hòng hỏng hóng họng hóp họp hót hô hồ hổ hố hộ hốc hộc hôi hồi hối hội hôm hôn hồn hỗn hông hồng hổng hống hộp hốt hột hở hơi hời hỡi hơn hờn hớn hớp hợp hớt huân huấn húc hục huề huế huệ huênh húi hung hùng húng huơ húp hút hụt huy hủy huỵch huyên huyền huyện huynh huỳnh huýt hứa hức hực hưng hừng hửng hứng hương hưởng hướng hươu hưu hữu i ì ích im in ỉn inh ít ke kè kẻ kẽ kem kèm kém ken kèn kén keng kẻng keo kèo kéo kẹo kép kẹp két kẹt kê kề kể kế kệ kênh kết kêu kều kha khá khác khách khai khám khan khán khát khay khắc khăn khắp khâu khẩu khe khẽ khen khéo khép khế khênh khi khì khỉ khí khiêm khiên khiển khiến khiêng khiết khiêu khiếu khít khịt kho khò khó khoa khóa khoác khoai khoái khoan khoản khoán khoang khoảng khoáng khoanh khoảnh khoát khoăn khoắn khóc khoe khỏe khóe khỏi khói khom khóm khô khổ khôi khối khôn khốn không khổng khống khơ khơi khớp khu khua khuân khuâng khuất khuấy khúc khui khung khùng khủng khuôn khuy khụy khuya khuyên khuyến khuyết khuỷu khứ khướu ki kì kĩ kí kia kìa kích kịch kiêm kiếm kiên kiến kiện kiêng kiềng kiêu kiều kiểu kim kìm kín kinh kính kịp kỳ kỷ kỹ ký la là lá lạ lạc lách lạch lai lải lãi lái lại lam làm lan làn lán lạn lang làng lãng láng lạng lanh lành lánh lạnh lao lát lạt lau láu lay lắc lắm lăn lằn lặn lăng lẳng lắng lặng lắp lặp lặt lầm lẫm lân lần lẫn lấn lâng lấp lập lật lâu lầu lẩu lây lầy lẩy lấy le lè lẻ lẹ lem len lẻn lén leng leo lèo léo lép lét lẹt lê lề lể lễ lệch lên lênh lềnh lệnh lết lêu lều lí lìa lịch liếc liêm liềm liếm liên liền liêng liệng liệt liêu liều liễu liệu lim lịm linh lỉnh lính lít liu líu lo lò ló lọ loa lòa lóa loài loại loan loạn loang loáng loạng loanh loạt loay loằng loắt lóc lọc loe lòe lóe loẹt lòi lõi lom lõm lon long lòng lỏng lóng lót lọt lô lỗ lốc lộc lôi lồi lỗi lối lội lộn lông lồng lộng lốp lốt lột lơ lờ lỡ lơi lời lợi lớn lợn lớp lợp lu lù lũ lùa lúa lụa luân luẩn luận luật lúc lục lui lùi lủi lũi lúi lum lùm lúm lùn lún lung lùng lũng lúng luộc luộm luôn luồn luồng luống lúp lút lụt lũy lụy luyến luyện lừa lửa lứa lựa lực lưng lừng lửng lững lược lười lưỡi lưới lượm lươn lượn lương lường lưỡng lượng lướt lượt lưu lựu lý mà má mạc mách mạch mai mài mải mãi mái màn mang màng mảng máng mạng manh mảnh mánh mạnh mao mào máo mát mau màu may máy mắc mặc mắm mắn mặn măng mắng mắt mặt mâm mầm mẫn mấp mập mất mật mâu mẩu mấu mây mấy me mè mẻ mẹ men mèn meo mèo mẻo méo mẹo mép mét mê mềm mến mênh mệnh mệt mếu mi mì mỉ mía mịch miên miền miễn miến miếng miệng miết miệt miếu mỉm mịn minh mình míp mít mịt mò mỏ mõ móc mọc moi mòi mỏi mọi mon mòn món mong mòng mỏng móng mọng móp mót mọt mổ mốc mộc môi mồi mỗi mối mồm môn mông mồng mống mộng mốt một mơ mờ mở mỡ mợ mời mới mớm mơn mởn mu mù mũ mua mùa múa múc mục mui mùi mũi múi mun mụn mung mùng muối muội muôn muốn muộn muống muốt múp mút mưa mức mực mừng mươi mười mượn mương mường mướp mượt mứt mưu mỹ na nách nai nài nam nan nản nạn nang nàng nao nào não náo nạp nát nay này nảy nãy năm nằm nắm nắn nặn năng nắng nặng nắp nấc nấm nâng nấp nập nâu nấu nấy nẻ nem ném nén neo nèo nẻo nép nẹp nét nê nề nêm nếm nệm nên nền nến nện nếp nết nêu nga ngà ngả ngã ngác ngạc ngách ngải ngan ngang ngáp ngát ngay ngày ngắm ngăn ngắn ngắt ngân ngần ngẩn ngẩng ngập nghe nghé nghê nghề nghệ nghênh nghi nghỉ nghĩ nghị nghĩa nghịch nghiền nghiến nghiêng nghìn ngõ ngó ngoác ngoạc ngoài ngoại ngoạm ngoan ngoao ngoáy ngoằng ngoắt ngoặt ngọc ngoe ngói ngon ngọn ngóng ngọng ngọt ngô ngồ ngộ ngôi ngồi ngôn ngông ngồng ngỗng ngơ ngờ ngỡ ngơi ngợi ngợm ngớt ngủ nguẩy nguệch ngùi nguội nguồn nguy nguyên nguyện nguyệt ngừ ngữ ngửa ngứa ngựa ngửi ngưng ngừng ngược người ngưỡng ngượng nha nhà nhạc nhai nhái nhan nhàn nhãn nhạn nhang nhàng nhanh nhao nhào nháo nháp nhạt nhau nhàu nhảy nháy nhắc nhăn nhăng nhặng nhặt nhầm nhân nhẫn nhấn nhận nhấp nhập nhất nhật nhè nhẹ nhen nhẹn nhét nhện nhi nhì nhỉ nhí nhị nhích nhiên nhiêu nhiều nhím nhìn nhịn nhịp nho nhỏ nhó nhọ nhòa nhóc nhọc nhòe nhoẻn nhòm nhóm nhọn nhót nhô nhổ nhôm nhờ nhớ nhu nhú nhuận nhúc nhung nhúng nhút như nhựa nhức nhưng những nhường nỉ nia nĩa niêm niệm niên niêu nín niu níu no nó nóc noi nòi nói non nón nong nóng nót nô nôi nồi nổi nỗi nối nội nôn nông nồng nộp nốt nơ nở nỡ nợ nơi nới nớp nụ núi nung nũng nuôi nuối nuông nuốt nuột núp nút nữ nửa nữa nứa nức nước nương nướng nứt o ò ỏ ó ọ oa òa oái oan oán oăm óc oe oi ong ô ồ ổ ố ộ ốc ôi ổi ôm ốm ôn ổn ông ống ốp ơ ờ ở ớ ợ ơi ơn ớt pa pha phà phá phách phải phái phanh phao pháo phát phau phăng phẳng phân phần phấn phất phật phép phê phết phễu phi phì phí phía phích phiên phiền phiến phiêu phiếu phim phin pho phò phó phong phòng phỏng phóng phô phố phở phơi phới phù phủ phú phụ phun phùn phung phùng phúng phụng phút phụt phước phương phường phượng pin qua quà quả quá quạ quán quang quảng quáng quanh quát quạt quay quăn quăng quân quần quấn quất quây quầy quẩy que quê quế quên quốc quơ quỳ quý quyển quyết ra rả rá rạ rác rách rạch rán rang ráng rạng ranh rành rảnh rao rào ráo ráp rạp rau rắc rằm rằn rắn răng rằng râm rầm rất râu rầu rẫy rèm ren rèn rén reng reo réo rét rể rễ rết rêu ri rì ria rìa riêng riềng riêu rịn rinh rình rít rìu ríu rõ roi rọi rón rong ròng rót rô rổ rồi rỗi rối rộn rông rồng rống rộng rộp rốt rơi rơm rớm rợp rớt ru rù rủ rua rùa rúc run rung rùng rúng rụng ruốc ruồng ruộng ruột rút rụt rửa rực rưng rừng rước rươi rười rưỡi rưới rương rượt sa sả sạc sách sạch sai sam sám sạm san sàn sản sán sang sàng sảng sáng sanh sành sảnh sánh sao sào sáo sáp sau sáu say sắc săm sắm săn sắn sắp sắt sâm sấm sân sâu sầu sấu sậu sẩy sấy sẻ sẽ sen sét sên sếu sĩ siêng siết siêu sinh so sò sọ soát sóc sọc soi sỏi sói son song sóng soóc sót sọt sổ số sôi sông sống sốt sơ sở sợ sợi sớm sơn su suất súc sục sung sùng sủng súng suối suôn suốt súp sụp sút sụt suy sư sử sứ sự sưa sửa sữa sứa sức sưng sừng sưởi sườn sương sướng sướt sứt sưu sửu ta tá tạ tác tạc tách tạch tai tài tải tái tại tam tám tạm tan tàn tản tán tang tàng tảng tanh tào táo tạo táp tạp tát tạt tàu tay tắc tăm tằm tắm tắn tăng tặng tắp tắt tấc tâm tầm tẩm tấm tân tần tấn tận tâng tầng tấp tập tất tật tấu tậu tây tẩy tem teng teo tèo tẹo tép tê tế tên tệp tết tha thả thác thách thạch thái tham thảm than thản thán thang tháng thanh thành thao thảo tháo tháp thau thay thắc thăm thắm thằn thăng thằng thẳng thắng thắp thắt thâm thầm thấm thân thần thận thấp thập thất thật thầy thấy the thé thèm then thẹn theo thép thê thề thể thế thêm thềm thênh thêu thi thì thỉ thị thìa thích thiếc thiên thiền thiện thiêng thiệp thiết thiệt thiêu thiều thiếu thiệu thinh thính thịt thò thỏ thoa thỏa thoai thoải thoại thoang thoảng thoáng thoát thoạt thoăn thoắt thóc thoi thòi thỏi thong thòng thồ thôi thổi thôn thông thống thơ thờ thở thợ thời thơm thớt thu thủ thú thua thùa thuần thuận thuật thuê thuế thung thùng thủng thúng thuốc thuộc thuộm thuở thùy thủy thúy thuyên thuyền thuyết thư thử thứ thưa thừa thức thực thước thương thường thưởng tỉ tia tỉa tía tích tịch tiếc tiệc tiêm tiềm tiệm tiên tiền tiễn tiến tiện tiếng tiếp tiết tiêu tiều tiểu tim tìm tím tin tín tinh tình tỉnh tĩnh tính tít tịt to tò tỏ toa tòa tỏa toác toạc toan toàn toản toán toang toáng toát tóc toe tóe toi tòi tỏi tóm ton tót tô tổ tốc tộc tôi tối tội tôm tôn tồn tổn tốn tông tổng tống tốp tốt tột tơ tờ tớ tơi tới tra trà trả trai trải trái trại trạm trang tràng tráng trạng tranh tránh trao tráo trăm trăng trắng trần trấn trận trật trâu trầu trấu tre trẻ treo trèo trẻo tréo trê trễ trên trêu trí triều trinh trình trĩu trỏ trọ tròn trong tròng trọng trổ trôi trội trốn trộn trông trồng trống trở trời trơn trụ trúc trục trũi trung trùng trúng truy truyền trừ trữ trưa trực trưng trừng trứng trước trương trường trưởng trượt tu tủ tú tụ tua túa tuân tuần tuấn tục tuế tuệ tui tủi túi tụi tùm túm tụm tung tùng túng tuổi tuôn tuồng tuốt tuột túp tút tụt tuy tùy tủy tuyên tuyển tuyến tuyết tuyệt tuýp tư từ tử tứ tự tựa tức tưng từng tước tươi tưới tương tường tưởng tướng tượng u ù ủ ú ụ ùa ục ủi ùm ùn ủn ùng uốn uống úp uy ủy uyên ư ừ ứ ưa ức ưng ứng ước ướt ưu va và vả vã vá vác vạc vách vạch vai vài vải vãi van vãn ván vạn vang vàng vãng váng vành vào vạt vay vảy váy văn vằn vặn văng vằng vẳng vắng vắt vặt vân vần vẫn vấn vận vâng vầng vấp vất vật vây vẩy vẫy vậy ve vẻ vẽ vé ven vén vẹn veo vèo vét vẹt về vệ vênh vết vệt vi vì ví vị vỉa việc viêm viên viện viếng viết việt vinh vít vịt víu vo vò vỏ võ vó vóc voi vòi vòm vòng võng vọng vót vọt vô vồ vỗ vôi vội vốn vơ vờ vở vỡ vợ vơi với vờn vớt vợt vũ vụ vua vui vùi vun vùn vụn vung vùng vũng vụng vuông vuốt vuột vút vụt vừa vực vừng vững vươn vườn vượn vương vướng vượt vứt xa xà xả xã xá xách xám xanh xao xào xáo xát xay xắc xắn xăng xâm xẩm xâu xấu xây xe xẻ xé xem xẻng xèo xéo xẹp xét xẹt xếp xích xiếc xiêm xiên xiêu xin xinh xít xịt xìu xíu xoa xòa xóa xoạc xoạch xoài xoang xoành xoăn xoắn xoe xòe xoẹt xóm xong xoong xô xổ xốc xôi xối xốp xới xu xù xua xuân xuất xúc xuề xung xuôi xuồng xuống xuyên xuyến xứ xưa xưng xứng xước xương xưởng xướng y ý yếm yên yến yểng yết yêu yểu yếu";
     var GHEP_RAW = [["a",1,1,[["b","ba",[[0,"ba"],[2,"bà"],[3,"bả"]],"bà","bà ngoại","👵"],["c","ca",[[0,"ca"],[1,"cá"],[2,"cà"],[3,"cả"]],"cá","cá vàng","🐠"],["đ","đa",[[0,"đa"],[1,"đá"],[4,"đã"]],"đá","đá bóng","⚽"],["g","ga",[[0,"ga"],[2,"gà"]],"gà","gà con","🐣"],["h","ha",[[0,"ha"],[1,"há"],[2,"hà"],[5,"hạ"]],"hà","hà mã","🦛"],["l","la",[[0,"la"],[1,"lá"],[2,"là"],[5,"lạ"]],"lá","lá cây","🍃"],["nh","nha",[[0,"nha"],[2,"nhà"]],"nhà","ngôi nhà","🏠"],["qu","qua",[[0,"qua"],[1,"quá"],[2,"quà"],[3,"quả"],[5,"quạ"]],"quả","quả cam","🍊"],["th","tha",[[0,"tha"],[3,"thả"]],"thả","thả diều","🪁"],["tr","tra",[[0,"tra"],[2,"trà"],[3,"trả"]],"trà","ấm trà","🫖"],["v","va",[[0,"va"],[1,"vá"],[2,"và"]],"vá","vá áo","🪡"],["x","xa",[[0,"xa"],[2,"xà"],[3,"xả"]],"xà","xà phòng","🧼"],["gi","gia",[[0,"gia"],[1,"giá"],[2,"già"],[3,"giả"],[4,"giã"]],"gia","gia đình","👪"],["ng","nga",[[0,"nga"],[2,"ngà"],[4,"ngã"]],"nga","thiên nga","🦢"]]],["e",1,1,[["b","be",[[0,"be"],[1,"bé"],[2,"bè"],[3,"bẻ"],[5,"bẹ"]],"bé","em bé","👶"],["ch","che",[[0,"che"],[2,"chè"],[3,"chẻ"]],"che","che mưa","☂️"],["d","de",[[2,"dè"],[3,"dẻ"]],"dẻ","hạt dẻ","🌰"],["gh","ghe",[[0,"ghe"],[5,"ghẹ"]],"ghẹ","con ghẹ","🦀"],["h","he",[[1,"hé"],[2,"hè"],[5,"hẹ"]],"hè","mùa hè","☀️"],["k","ke",[[0,"ke"],[2,"kè"],[3,"kẻ"]],"kẻ","thước kẻ","📏"],["m","me",[[0,"me"],[5,"mẹ"]],"mẹ","mẹ và bé","👩"],["ngh","nghe",[[0,"nghe"],[1,"nghé"]],"nghe","nghe nhạc","🎧"],["tr","tre",[[0,"tre"],[3,"trẻ"]],"tre","cây tre","🎋"],["v","ve",[[0,"ve"],[1,"vé"],[3,"vẻ"],[4,"vẽ"]],"vẽ","vẽ tranh","🎨"],["x","xe",[[0,"xe"],[1,"xé"],[3,"xẻ"]],"xe","xe đạp","🚲"],["gi","gie",[[3,"giẻ"]],"giẻ","giẻ lau","🧽"]]],["ê",1,1,[["b","bê",[[0,"bê"],[1,"bế"],[2,"bề"],[3,"bể"]],"bể","bể bơi","🏊"],["d","dê",[[0,"dê"],[1,"dế"],[4,"dễ"]],"dê","con dê","🐐"],["gh","ghê",[[0,"ghê"],[1,"ghế"]],"ghế","ghế gỗ","🪑"],["h","hê",[[2,"hề"],[5,"hệ"]],"hề","chú hề","🤡"],["k","kê",[[0,"kê"],[1,"kế"],[3,"kể"],[5,"kệ"]],"kể","kể chuyện","📚"],["l","lê",[[0,"lê"],[2,"lề"],[4,"lễ"]],"lê","quả lê","🍐"],["ngh","nghê",[[5,"nghệ"]],"nghệ","củ nghệ","🫚"],["qu","quê",[[0,"quê"],[1,"quế"]],"quê","về quê","🏡"],["r","rê",[[4,"rễ"]],"rễ","rễ cây","🌱"],["th","thê",[[1,"thế"],[2,"thề"],[3,"thể"]],"thể","thể thao","⚽"],["tr","trê",[[0,"trê"],[4,"trễ"]],"trê","cá trê","🐟"],["v","vê",[[2,"về"]],"về","về nhà","🏠"]]],["i",1,1,[["b","bi",[[0,"bi"],[1,"bí"],[2,"bì"],[5,"bị"]],"bí","bí đỏ","🎃"],["ch","chi",[[0,"chi"],[1,"chí"],[3,"chỉ"],[5,"chị"]],"chị","chị gái","👧"],["đ","đi",[[0,"đi"]],"đi","đi học","🎒"],["gh","ghi",[[0,"ghi"],[2,"ghì"]],"ghi","ghi vở","📓"],["k","ki",[[1,"kí"],[2,"kì"],[4,"kĩ"]],"kí","kí tên","✍️"],["m","mi",[[0,"mi"],[2,"mì"]],"mì","mì tôm","🍜"],["ngh","nghi",[[0,"nghi"],[3,"nghỉ"],[4,"nghĩ"]],"nghĩ","suy nghĩ","🤔"],["th","thi",[[0,"thi"],[2,"thì"],[5,"thị"]],"thi","thi vẽ","🎨"],["v","vi",[[0,"vi"],[1,"ví"],[5,"vị"]],"ví","cái ví","👛"],["gi","gi",[[2,"gì"]],"gì","cái gì","❓"]]],["o",1,1,[["b","bo",[[0,"bo"],[1,"bó"],[2,"bò"],[3,"bỏ"],[5,"bọ"]],"bò","con bò","🐄"],["c","co",[[0,"co"],[1,"có"],[2,"cò"],[3,"cỏ"],[5,"cọ"]],"cỏ","cỏ xanh","🌿"],["ch","cho",[[0,"cho"],[1,"chó"]],"chó","con chó","🐶"],["đ","đo",[[0,"đo"],[1,"đó"],[2,"đò"],[3,"đỏ"]],"đò","con đò","🛶"],["g","go",[[2,"gò"],[4,"gõ"]],"gõ","gõ cửa","🚪"],["gi","gio",[[1,"gió"],[2,"giò"],[3,"giỏ"]],"giỏ","giỏ hoa","🧺"],["kh","kho",[[0,"kho"],[1,"khó"],[2,"khò"]],"khò","khò khò","😴"],["l","lo",[[0,"lo"],[1,"ló"],[2,"lò"],[5,"lọ"]],"lọ","lọ hoa","🏺"],["nh","nho",[[0,"nho"],[3,"nhỏ"]],"nho","quả nho","🍇"],["s","so",[[0,"so"],[2,"sò"],[5,"sọ"]],"sò","con sò","🐚"],["th","tho",[[2,"thò"],[3,"thỏ"]],"thỏ","con thỏ","🐰"],["v","vo",[[0,"vo"],[2,"vò"],[3,"vỏ"],[4,"võ"]],"võ","võ thuật","🥋"]]],["ô",1,1,[["b","bô",[[0,"bô"],[1,"bố"],[2,"bồ"],[3,"bổ"],[5,"bộ"]],"bồ","bồ câu","🕊️"],["c","cô",[[0,"cô"],[1,"cố"],[3,"cổ"],[4,"cỗ"]],"cô","cô giáo","👩‍🏫"],["ch","chô",[[4,"chỗ"]],"chỗ","chỗ ngồi","🪑"],["đ","đô",[[0,"đô"],[2,"đồ"],[3,"đổ"],[4,"đỗ"],[5,"độ"]],"đồ","đồ chơi","🧸"],["g","gô",[[4,"gỗ"]],"gỗ","khúc gỗ","🪵"],["h","hô",[[0,"hô"],[1,"hố"],[2,"hồ"],[3,"hổ"],[5,"hộ"]],"hổ","con hổ","🐯"],["l","lô",[[0,"lô"],[4,"lỗ"]],"lỗ","lỗ tai","👂"],["ng","ngô",[[0,"ngô"],[5,"ngộ"]],"ngô","bắp ngô","🌽"],["ph","phô",[[0,"phô"],[1,"phố"]],"phố","phố xá","🏙️"],["r","rô",[[0,"rô"],[3,"rổ"]],"rổ","cái rổ","🧺"],["s","sô",[[1,"số"],[3,"sổ"]],"sổ","quyển sổ","📓"],["t","tô",[[0,"tô"],[3,"tổ"]],"tổ","tổ chim","🪺"],["v","vô",[[0,"vô"],[4,"vỗ"]],"vỗ","vỗ tay","👏"],["x","xô",[[0,"xô"],[3,"xổ"]],"xô","cái xô","🪣"]]],["ơ",1,1,[["b","bơ",[[0,"bơ"],[2,"bờ"],[4,"bỡ"]],"bơ","quả bơ","🥑"],["c","cơ",[[0,"cơ"],[1,"cớ"],[2,"cờ"],[4,"cỡ"]],"cờ","lá cờ","🚩"],["ch","chơ",[[1,"chớ"],[3,"chở"],[5,"chợ"]],"chợ","đi chợ","🛒"],["gi","giơ",[[2,"giờ"]],"giờ","giờ học","🕐"],["m","mơ",[[0,"mơ"],[2,"mờ"],[3,"mở"],[4,"mỡ"],[5,"mợ"]],"mở","mở cửa","🚪"],["n","nơ",[[0,"nơ"],[4,"nỡ"],[5,"nợ"]],"nơ","cái nơ","🎀"],["s","sơ",[[0,"sơ"],[3,"sở"],[5,"sợ"]],"sở","sở thú","🦁"],["t","tơ",[[0,"tơ"],[1,"tớ"],[2,"tờ"]],"tờ","tờ giấy","📄"],["th","thơ",[[0,"thơ"],[2,"thờ"],[3,"thở"],[5,"thợ"]],"thơ","bài thơ","📖"],["v","vơ",[[0,"vơ"],[2,"vờ"],[3,"vở"],[4,"vỡ"],[5,"vợ"]],"vở","quyển vở","📔"]]],["u",1,1,[["c","cu",[[0,"cu"],[1,"cú"],[4,"cũ"],[5,"cụ"]],"cú","chim cú","🦉"],["d","du",[[0,"du"],[2,"dù"]],"dù","cái dù","☂️"],["đ","đu",[[0,"đu"],[3,"đủ"]],"đu","xích đu","🛝"],["m","mu",[[0,"mu"],[2,"mù"],[4,"mũ"]],"mũ","mũ len","🧢"],["n","nu",[[5,"nụ"]],"nụ","nụ hoa","🌷"],["ng","ngu",[[3,"ngủ"]],"ngủ","đi ngủ","😴"],["r","ru",[[0,"ru"],[3,"rủ"]],"ru","ru em","🤱"],["t","tu",[[0,"tu"],[1,"tú"],[3,"tủ"],[5,"tụ"]],"tủ","tủ sách","🗄️"],["th","thu",[[0,"thu"],[1,"thú"],[3,"thủ"]],"thu","mùa thu","🍂"],["v","vu",[[4,"vũ"],[5,"vụ"]],"vũ","vũ trụ","🌌"],["x","xu",[[0,"xu"],[2,"xù"]],"xu","đồng xu","🪙"]]],["ư",1,1,[["ch","chư",[[0,"chư"],[1,"chứ"],[4,"chữ"]],"chữ","chữ cái","🔤"],["d","dư",[[0,"dư"],[4,"dữ"],[5,"dự"]],"dữ","hổ dữ","🐯"],["gi","giư",[[4,"giữ"]],"giữ","giữ gìn đồ chơi","🧸"],["n","nư",[[4,"nữ"]],"nữ","bạn nữ","👧"],["ng","ngư",[[2,"ngừ"],[4,"ngữ"]],"ngừ","cá ngừ","🐟"],["s","sư",[[0,"sư"],[1,"sứ"],[3,"sử"],[5,"sự"]],"sư","sư tử","🦁"],["t","tư",[[0,"tư"],[1,"tứ"],[2,"từ"],[3,"tử"],[5,"tự"]],"từ","từ điển","📖"],["th","thư",[[0,"thư"],[1,"thứ"],[3,"thử"]],"thư","lá thư","✉️"],["tr","trư",[[2,"trừ"],[4,"trữ"]],"trừ","phép trừ","➖"]]],["an",12,1,[["b","ban",[[0,"ban"],[1,"bán"],[2,"bàn"],[3,"bản"],[5,"bạn"]],"bàn","bàn ghế","🪑"],["c","can",[[0,"can"],[1,"cán"],[2,"càn"],[3,"cản"],[5,"cạn"]],"can","cái can","🛢️"],["đ","đan",[[0,"đan"],[2,"đàn"]],"đan","đan len","🧶"],["h","han",[[0,"han"],[1,"hán"],[2,"hàn"],[5,"hạn"]],"hàn","thợ hàn","🔧"],["kh","khan",[[0,"khan"],[1,"khán"]],"khán","khán giả","👥"],["l","lan",[[0,"lan"],[1,"lán"],[2,"làn"],[5,"lạn"]],"lan","hoa lan","🌸"],["nh","nhan",[[0,"nhan"],[2,"nhàn"],[5,"nhạn"]],"nhạn","chim nhạn","🐦"],["s","san",[[0,"san"],[1,"sán"],[2,"sàn"],[3,"sản"]],"san","san hô","🪸"],["t","tan",[[0,"tan"],[1,"tán"],[2,"tàn"],[3,"tản"]],"tan","tan băng","🧊"],["th","than",[[0,"than"],[1,"thán"],[3,"thản"]],"than","than đá","🪨"],["gi","gian",[[0,"gian"],[1,"gián"]],"gian","thời gian","⏰"]]],["ăn",12,1,[["b","băn",[[1,"bắn"]],"bắn","bắn bi","🔵"],["c","căn",[[0,"căn"],[1,"cắn"],[2,"cằn"],[5,"cặn"]],"căn","căn nhà","🏠"],["ch","chăn",[[0,"chăn"],[1,"chắn"],[5,"chặn"]],"chăn","chăn ấm","🛏️"],["d","dăn",[[5,"dặn"]],"dặn","căn dặn","🗣️"],["g","găn",[[1,"gắn"]],"gắn","gắn sao","⭐"],["kh","khăn",[[0,"khăn"]],"khăn","khăn đỏ","🧣"],["l","lăn",[[0,"lăn"],[5,"lặn"]],"lặn","thợ lặn","🤿"],["n","năn",[[1,"nắn"],[5,"nặn"]],"nặn","nặn tò he","🏺"],["ng","ngăn",[[0,"ngăn"],[1,"ngắn"]],"ngăn","ngăn kéo","🗄️"],["r","răn",[[1,"rắn"]],"rắn","con rắn","🐍"],["th","thăn",[[2,"thằn"]],"thằn","thằn lằn","🦎"],["v","văn",[[5,"vặn"]],"vặn","vặn vòi nước","🚰"]]],["ân",12,1,[["c","cân",[[0,"cân"],[1,"cấn"],[2,"cần"],[3,"cẩn"],[5,"cận"]],"cân","cái cân","⚖️"],["ch","chân",[[0,"chân"],[1,"chấn"]],"chân","bàn chân","🦶"],["d","dân",[[0,"dân"],[4,"dẫn"]],"dân","dân làng","👥"],["g","gân",[[2,"gần"]],"gần","gần nhà","🏠"],["l","lân",[[0,"lân"],[1,"lấn"],[2,"lần"]],"lân","múa lân","🐲"],["ng","ngân",[[0,"ngân"],[2,"ngần"],[3,"ngẩn"]],"ngân","ngân hàng","🏦"],["nh","nhân",[[0,"nhân"],[1,"nhấn"],[5,"nhận"]],"nhấn","nhấn nút","🔘"],["ph","phân",[[0,"phân"],[1,"phấn"],[2,"phần"]],"phấn","viên phấn","🖍️"],["qu","quân",[[0,"quân"],[1,"quấn"],[2,"quần"]],"quần","cái quần","👖"],["s","sân",[[0,"sân"]],"sân","sân chơi","🛝"],["th","thân",[[0,"thân"],[2,"thần"],[5,"thận"]],"thân","bạn thân","👭"],["v","vân",[[0,"vân"],[1,"vấn"],[2,"vần"],[5,"vận"]],"vân","vân tay","🖐️"]]],["on",12,1,[["b","bon",[[1,"bón"],[2,"bòn"]],"bón","bón cây","🌱"],["c","con",[[0,"con"],[2,"còn"]],"con","con cún","🐶"],["đ","đon",[[1,"đón"],[2,"đòn"]],"đón","đón bé","👋"],["gi","gion",[[2,"giòn"]],"giòn","bánh giòn","🍪"],["h","hon",[[0,"hon"],[2,"hòn"]],"hòn","hòn đá","🪨"],["l","lon",[[0,"lon"]],"lon","cái lon","🥫"],["n","non",[[0,"non"],[1,"nón"]],"non","rau non","🥬"],["ng","ngon",[[0,"ngon"]],"ngon","ăn ngon","😋"],["s","son",[[0,"son"]],"son","thỏi son","💄"],["tr","tron",[[2,"tròn"]],"tròn","trăng tròn","🌕"]]],["ôn",12,1,[["b","bôn",[[1,"bốn"],[2,"bồn"]],"bốn","số bốn","4️⃣"],["c","côn",[[0,"côn"],[2,"cồn"]],"cồn","cồn cát","🏖️"],["h","hôn",[[0,"hôn"],[2,"hồn"],[4,"hỗn"]],"hôn","hôn bé","😘"],["kh","khôn",[[0,"khôn"],[1,"khốn"]],"khôn","khôn ngoan","🦉"],["l","lôn",[[5,"lộn"]],"lộn","lộn vòng","🤸"],["m","môn",[[0,"môn"]],"môn","môn văn","📖"],["ng","ngôn",[[0,"ngôn"]],"ngôn","ngôn ngữ","💬"],["t","tôn",[[0,"tôn"],[1,"tốn"],[2,"tồn"]],"tôn","mái tôn","🏠"],["th","thôn",[[0,"thôn"]],"thôn","thôn xóm","🏘️"],["tr","trôn",[[1,"trốn"],[5,"trộn"]],"trốn","trốn tìm","🙈"]]],["ơn",12,1,[["c","cơn",[[0,"cơn"]],"cơn","cơn gió","🌬️"],["đ","đơn",[[0,"đơn"]],"đơn","đơn ca","🎤"],["gi","giơn",[[4,"giỡn"]],"giỡn","đùa giỡn","🤪"],["h","hơn",[[0,"hơn"],[2,"hờn"]],"hơn","cao hơn","📏"],["l","lơn",[[5,"lợn"]],"lợn","con lợn","🐷"],["s","sơn",[[0,"sơn"]],"sơn","sơn màu","🎨"],["tr","trơn",[[0,"trơn"]],"trơn","sàn trơn","🧊"]]],["en",12,1,[["b","ben",[[1,"bén"],[2,"bèn"]],"bén","kéo bén","✂️"],["ch","chen",[[0,"chen"],[1,"chén"],[2,"chèn"]],"chén","cái chén","🥣"],["đ","đen",[[2,"đèn"]],"đèn","đèn pin","🔦"],["h","hen",[[0,"hen"],[2,"hèn"],[5,"hẹn"]],"hẹn","hẹn gặp bạn","🤝"],["k","ken",[[0,"ken"],[1,"kén"],[2,"kèn"]],"kèn","thổi kèn","🎺"],["kh","khen",[[0,"khen"]],"khen","giấy khen","📜"],["l","len",[[0,"len"],[1,"lén"],[3,"lẻn"]],"len","mũ len","🧶"],["m","men",[[0,"men"],[2,"mèn"]],"mèn","dế mèn","🦗"],["nh","nhen",[[0,"nhen"]],"nhen","nhen lửa","🔥"],["r","ren",[[0,"ren"],[1,"rén"],[2,"rèn"]],"rén","rón rén","👣"],["s","sen",[[0,"sen"]],"sen","hoa sen","🪷"],["th","then",[[0,"then"],[5,"thẹn"]],"then","then cửa","🚪"]]],["ên",12,1,[["b","bên",[[0,"bên"],[1,"bến"],[2,"bền"]],"bến","bến đò","⛴️"],["đ","đên",[[1,"đến"],[2,"đền"]],"đến","đến trường","🏫"],["h","hên",[[1,"hến"]],"hến","con hến","🐚"],["l","lên",[[0,"lên"]],"lên","lên núi","⛰️"],["m","mên",[[1,"mến"]],"mến","yêu mến","❤️"],["n","nên",[[0,"nên"],[1,"nến"],[2,"nền"],[5,"nện"]],"nến","ngọn nến","🕯️"],["nh","nhên",[[5,"nhện"]],"nhện","con nhện","🕷️"],["qu","quên",[[0,"quên"]],"quên","quên vở","🤷"],["s","sên",[[0,"sên"]],"sên","ốc sên","🐌"],["t","tên",[[0,"tên"]],"tên","cái tên","🏷️"],["tr","trên",[[0,"trên"]],"trên","trên cây","🌳"]]],["in",12,1,[["ch","chin",[[1,"chín"]],"chín","số chín","9️⃣"],["k","kin",[[1,"kín"]],"kín","đóng kín cửa","🚪"],["m","min",[[5,"mịn"]],"mịn","da mịn","🧴"],["n","nin",[[1,"nín"]],"nín","nín thở","🤫"],["ngh","nghin",[[2,"nghìn"]],"nghìn","hai nghìn","🔢"],["nh","nhin",[[2,"nhìn"],[5,"nhịn"]],"nhìn","nhìn ngó","👀"],["p","pin",[[0,"pin"]],"pin","cục pin","🔋"],["t","tin",[[0,"tin"],[1,"tín"]],"tin","bản tin","📰"],["x","xin",[[0,"xin"]],"xin","xin lỗi","🙏"]]],["un",12,1,[["b","bun",[[1,"bún"],[2,"bùn"]],"bún","bún bò","🍜"],["c","cun",[[1,"cún"]],"cún","cún con","🐶"],["ch","chun",[[0,"chun"]],"chun","dây chun","🪢"],["đ","đun",[[0,"đun"]],"đun","đun nước","🫖"],["gi","giun",[[0,"giun"]],"giun","con giun","🪱"],["l","lun",[[1,"lún"],[2,"lùn"]],"lùn","chú lùn","🧔"],["ph","phun",[[0,"phun"],[2,"phùn"]],"phùn","mưa phùn","🌦️"],["r","run",[[0,"run"]],"run","rét run","🥶"],["v","vun",[[0,"vun"],[5,"vụn"]],"vụn","vụn bánh","🍪"]]],["am",13,1,[["c","cam",[[0,"cam"],[1,"cám"],[3,"cảm"]],"cam","quả cam","🍊"],["ch","cham",[[5,"chạm"]],"chạm","chạm tay","✋"],["đ","đam",[[0,"đam"],[1,"đám"],[2,"đàm"],[3,"đảm"]],"đám","đám mây","☁️"],["h","ham",[[0,"ham"],[2,"hàm"],[4,"hãm"]],"hàm","hàm răng","🦷"],["kh","kham",[[1,"khám"]],"khám","khám bệnh","🩺"],["l","lam",[[0,"lam"],[2,"làm"]],"làm","làm bánh","🧁"],["n","nam",[[0,"nam"]],"nam","Việt Nam","🇻🇳"],["s","sam",[[0,"sam"],[1,"sám"],[5,"sạm"]],"sam","con sam","🦀"],["t","tam",[[0,"tam"],[1,"tám"],[5,"tạm"]],"tám","số tám","8️⃣"],["th","tham",[[0,"tham"],[3,"thảm"]],"thảm","thảm cỏ","🌿"],["x","xam",[[1,"xám"]],"xám","màu xám","🩶"]]],["ăm",13,1,[["c","căm",[[1,"cắm"],[2,"cằm"],[5,"cặm"]],"cắm","cắm trại","⛺"],["ch","chăm",[[0,"chăm"]],"chăm","chăm học","📚"],["g","găm",[[5,"gặm"]],"gặm","thỏ gặm cà rốt","🥕"],["m","măm",[[1,"mắm"]],"mắm","nước mắm","🍶"],["n","năm",[[0,"năm"],[1,"nắm"],[2,"nằm"]],"năm","số năm","5️⃣"],["ng","ngăm",[[1,"ngắm"]],"ngắm","ngắm trăng","🌙"],["r","răm",[[2,"rằm"]],"rằm","trăng rằm","🌕"],["s","săm",[[0,"săm"],[1,"sắm"]],"sắm","sắm Tết","🧧"],["t","tăm",[[0,"tăm"],[1,"tắm"],[2,"tằm"]],"tắm","tắm mát","🛁"],["th","thăm",[[0,"thăm"],[1,"thắm"]],"thăm","thăm bà","👵"],["tr","trăm",[[0,"trăm"]],"trăm","một trăm","💯"]]],["âm",13,1,[["b","bâm",[[1,"bấm"],[2,"bầm"],[3,"bẩm"]],"bấm","bấm chuông","🔔"],["c","câm",[[0,"câm"],[1,"cấm"],[2,"cầm"],[3,"cẩm"]],"cầm","cầm tay","🤝"],["ch","châm",[[0,"châm"],[1,"chấm"],[5,"chậm"]],"chấm","chấm điểm","✅"],["đ","đâm",[[0,"đâm"],[2,"đầm"],[5,"đậm"]],"đầm","đầm sen","🪷"],["g","gâm",[[1,"gấm"]],"gấm","áo gấm","👗"],["h","hâm",[[0,"hâm"],[2,"hầm"]],"hâm","hâm cơm","🍚"],["m","mâm",[[0,"mâm"],[2,"mầm"]],"mầm","mầm non","🌱"],["n","nâm",[[1,"nấm"]],"nấm","nấm rơm","🍄"],["nh","nhâm",[[2,"nhầm"]],"nhầm","nhầm lẫn","🤷"],["r","râm",[[0,"râm"],[2,"rầm"]],"râm","bóng râm","🌳"],["s","sâm",[[0,"sâm"],[1,"sấm"]],"sấm","sấm sét","⚡"],["t","tâm",[[0,"tâm"],[1,"tấm"],[2,"tầm"]],"tấm","tấm lòng","❤️"],["th","thâm",[[0,"thâm"],[1,"thấm"],[2,"thầm"]],"thấm","thấm nước","💧"],["x","xâm",[[0,"xâm"],[3,"xẩm"]],"xẩm","xẩm tối","🌆"]]],["om",13,1,[["ch","chom",[[2,"chòm"]],"chòm","chòm sao","⭐"],["đ","đom",[[0,"đom"],[1,"đóm"]],"đom","đom đóm","✨"],["g","gom",[[0,"gom"]],"gom","gom đồ chơi","🧺"],["h","hom",[[0,"hom"],[2,"hòm"]],"hòm","hòm thư","📮"],["kh","khom",[[0,"khom"],[1,"khóm"]],"khóm","khóm tre","🎋"],["nh","nhom",[[1,"nhóm"],[2,"nhòm"]],"nhóm","nhóm bạn","👥"],["t","tom",[[1,"tóm"]],"tóm","tóm lấy bóng","⚾"],["v","vom",[[2,"vòm"]],"vòm","vòm cây","🌳"],["x","xom",[[1,"xóm"]],"xóm","xóm nhỏ","🏘️"]]],["ôm",13,1,[["c","côm",[[1,"cốm"]],"cốm","cốm xanh","🌾"],["đ","đôm",[[1,"đốm"]],"đốm","chó đốm","🐶"],["g","gôm",[[1,"gốm"]],"gốm","đồ gốm","🏺"],["h","hôm",[[0,"hôm"]],"hôm","hôm nay","📅"],["nh","nhôm",[[0,"nhôm"]],"nhôm","lon nhôm","🥫"],["t","tôm",[[0,"tôm"]],"tôm","con tôm","🦐"]]],["ơm",13,1,[["b","bơm",[[0,"bơm"],[2,"bờm"]],"bơm","bơm bóng","🎈"],["c","cơm",[[0,"cơm"]],"cơm","cơm trắng","🍚"],["ch","chơm",[[1,"chớm"]],"chớm","chớm lạnh","🧣"],["đ","đơm",[[0,"đơm"]],"đơm","cây đơm hoa","🌸"],["r","rơm",[[0,"rơm"],[1,"rớm"]],"rơm","đống rơm","🌾"],["s","sơm",[[1,"sớm"]],"sớm","buổi sớm","🌅"],["th","thơm",[[0,"thơm"]],"thơm","hoa thơm","🌹"]]],["em",13,1,[["đ","đem",[[0,"đem"]],"đem","đem theo ba lô","🎒"],["h","hem",[[3,"hẻm"]],"hẻm","hẻm nhỏ","🛣️"],["k","kem",[[0,"kem"],[1,"kém"],[2,"kèm"]],"kem","que kem","🍦"],["n","nem",[[0,"nem"],[1,"ném"]],"ném","ném bóng","🎾"],["r","rem",[[2,"rèm"]],"rèm","rèm cửa","🪟"],["t","tem",[[0,"tem"]],"tem","tem thư","✉️"],["th","them",[[2,"thèm"]],"thèm","thèm ăn","😋"],["x","xem",[[0,"xem"]],"xem","xem phim","📺"]]],["êm",13,0,[["đ","đêm",[[0,"đêm"],[1,"đếm"],[5,"đệm"]],"đếm","đếm số","🔢"],["m","mêm",[[2,"mềm"]],"mềm","gối mềm","🛏️"],["n","nêm",[[0,"nêm"],[1,"nếm"]],"nếm","nếm canh","🥄"],["th","thêm",[[0,"thêm"],[2,"thềm"]],"thềm","thềm nhà","🏠"]]],["im",13,1,[["ch","chim",[[0,"chim"],[2,"chìm"]],"chim","con chim","🐦"],["gh","ghim",[[0,"ghim"]],"ghim","ghim giấy","📎"],["k","kim",[[0,"kim"],[2,"kìm"]],"kim","kim chỉ","🧵"],["m","mim",[[3,"mỉm"]],"mỉm","mỉm cười","😊"],["nh","nhim",[[1,"nhím"]],"nhím","con nhím","🦔"],["ph","phim",[[0,"phim"]],"phim","xem phim","🎬"],["t","tim",[[0,"tim"],[1,"tím"],[2,"tìm"]],"tim","trái tim","❤️"]]],["um",13,0,[["c","cum",[[1,"cúm"],[5,"cụm"]],"cúm","cảm cúm","🤧"],["ch","chum",[[0,"chum"],[2,"chùm"]],"chùm","chùm nho","🍇"],["l","lum",[[1,"lúm"],[2,"lùm"]],"lúm","lúm đồng tiền","😊"],["t","tum",[[1,"túm"],[2,"tùm"],[5,"tụm"]],"tụm","tụm lại chơi","👥"]]],["ai",14,1,[["b","bai",[[2,"bài"],[4,"bãi"]],"bài","bài học","📖"],["c","cai",[[0,"cai"],[1,"cái"],[2,"cài"],[3,"cải"],[4,"cãi"]],"cải","củ cải","🥬"],["ch","chai",[[0,"chai"],[2,"chài"],[3,"chải"]],"chai","chai nước","🍶"],["đ","đai",[[0,"đai"],[2,"đài"],[4,"đãi"],[5,"đại"]],"đài","đài phun nước","⛲"],["g","gai",[[0,"gai"],[1,"gái"],[2,"gài"],[4,"gãi"]],"gái","bé gái","👧"],["gi","giai",[[0,"giai"],[3,"giải"]],"giải","giải thưởng","🏆"],["h","hai",[[0,"hai"],[2,"hài"],[3,"hải"]],"hai","số hai","2️⃣"],["kh","khai",[[0,"khai"]],"khai","khai giảng","🏫"],["l","lai",[[0,"lai"],[1,"lái"],[4,"lãi"],[5,"lại"]],"lái","lái xe","🚗"],["m","mai",[[0,"mai"],[1,"mái"],[2,"mài"],[4,"mãi"]],"mái","mái nhà","🏠"],["n","nai",[[0,"nai"]],"nai","con nai","🦌"],["nh","nhai",[[0,"nhai"],[1,"nhái"]],"nhái","con nhái","🐸"],["ph","phai",[[1,"phái"],[3,"phải"]],"phải","bên phải","➡️"],["t","tai",[[0,"tai"],[1,"tái"],[2,"tài"],[3,"tải"],[5,"tại"]],"tai","tai nghe","🎧"],["tr","trai",[[0,"trai"],[1,"trái"],[3,"trải"],[5,"trại"]],"trại","trại hè","⛺"],["v","vai",[[0,"vai"],[2,"vài"],[3,"vải"]],"vải","vải hoa","👗"]]],["ay",14,1,[["b","bay",[[0,"bay"],[2,"bày"],[3,"bảy"]],"bay","máy bay","✈️"],["c","cay",[[0,"cay"],[2,"cày"]],"cay","ớt cay","🌶️"],["ch","chay",[[0,"chay"],[1,"cháy"],[2,"chày"],[3,"chảy"],[5,"chạy"]],"chạy","chạy nhanh","🏃"],["d","day",[[2,"dày"],[5,"dạy"]],"dạy","dạy học","👩‍🏫"],["g","gay",[[0,"gay"],[1,"gáy"]],"gáy","gà gáy","🐓"],["gi","giay",[[2,"giày"]],"giày","đôi giày","👟"],["h","hay",[[0,"hay"]],"hay","truyện hay","📖"],["kh","khay",[[0,"khay"]],"khay","cái khay","🍽️"],["m","may",[[0,"may"],[1,"máy"]],"may","may vá","🪡"],["n","nay",[[0,"nay"],[3,"nảy"]],"nay","hôm nay","📅"],["ng","ngay",[[0,"ngay"],[2,"ngày"]],"ngày","ngày Tết","🧧"],["nh","nhay",[[1,"nháy"],[3,"nhảy"]],"nhảy","nhảy dây","🪢"],["qu","quay",[[0,"quay"]],"quay","quay vòng đu","🎡"],["s","say",[[0,"say"]],"say","ngủ say","😴"],["t","tay",[[0,"tay"]],"tay","bàn tay","✋"],["th","thay",[[0,"thay"]],"thay","thay áo","👕"],["v","vay",[[0,"vay"],[1,"váy"],[3,"vảy"]],"váy","cái váy","👗"],["x","xay",[[0,"xay"]],"xay","cối xay","🌾"]]],["ây",14,1,[["b","bây",[[2,"bầy"],[4,"bẫy"],[5,"bậy"]],"bầy","bầy chim","🐦"],["c","cây",[[0,"cây"],[1,"cấy"]],"cây","cây xanh","🌳"],["d","dây",[[0,"dây"]],"dây","dây nhảy","🪢"],["đ","đây",[[2,"đầy"],[3,"đẩy"]],"đẩy","đẩy xe","🛒"],["g","gây",[[2,"gầy"],[5,"gậy"]],"gậy","cây gậy","🦯"],["gi","giây",[[1,"giấy"]],"giấy","tờ giấy","📄"],["l","lây",[[0,"lây"],[1,"lấy"],[2,"lầy"]],"lấy","lấy bóng","⚽"],["m","mây",[[1,"mấy"]],"mấy","mấy bạn","👥"],["qu","quây",[[0,"quây"],[2,"quầy"],[3,"quẩy"]],"quẩy","cháo quẩy","🥖"],["r","rây",[[4,"rẫy"]],"rẫy","nương rẫy","🌾"],["s","sây",[[1,"sấy"],[3,"sẩy"]],"sấy","sấy tóc","💨"],["t","tây",[[0,"tây"],[3,"tẩy"]],"tẩy","cục tẩy","✏️"],["th","thây",[[1,"thấy"],[2,"thầy"]],"thầy","thầy cô","👨‍🏫"],["v","vây",[[0,"vây"],[3,"vẩy"],[5,"vậy"]],"vây","vây cá","🐟"],["x","xây",[[0,"xây"]],"xây","xây nhà","🏗️"]]],["oi",14,1,[["c","coi",[[0,"coi"],[1,"cói"],[2,"còi"]],"còi","thổi còi","📯"],["ch","choi",[[1,"chói"],[2,"chòi"]],"chói","nắng chói","☀️"],["đ","đoi",[[1,"đói"]],"đói","đói bụng","🍚"],["g","goi",[[1,"gói"],[5,"gọi"]],"gói","gói quà","🎁"],["gi","gioi",[[3,"giỏi"]],"giỏi","học giỏi","⭐"],["h","hoi",[[0,"hoi"],[2,"hòi"],[3,"hỏi"]],"hỏi","câu hỏi","❓"],["kh","khoi",[[1,"khói"]],"khói","khói bếp","💨"],["m","moi",[[0,"moi"],[2,"mòi"],[5,"mọi"]],"mọi","mọi người","👥"],["n","noi",[[0,"noi"],[1,"nói"]],"nói","nói chuyện","💬"],["s","soi",[[0,"soi"],[1,"sói"],[3,"sỏi"]],"sói","chó sói","🐺"],["t","toi",[[0,"toi"],[2,"tòi"],[3,"tỏi"]],"tỏi","củ tỏi","🧄"],["th","thoi",[[0,"thoi"],[2,"thòi"],[3,"thỏi"]],"thỏi","thỏi son","💄"],["v","voi",[[0,"voi"],[2,"vòi"]],"voi","con voi","🐘"]]],["ôi",14,1,[["b","bôi",[[0,"bôi"],[2,"bồi"]],"bôi","bôi màu","🎨"],["c","côi",[[0,"côi"],[1,"cối"],[5,"cội"]],"cối","cối xay","🌾"],["ch","chôi",[[2,"chồi"],[3,"chổi"]],"chổi","cái chổi","🧹"],["đ","đôi",[[0,"đôi"],[1,"đối"],[2,"đồi"],[3,"đổi"],[5,"đội"]],"đôi","đôi giày","👟"],["g","gôi",[[5,"gội"]],"gội","gội đầu","🧴"],["h","hôi",[[0,"hôi"],[1,"hối"],[2,"hồi"],[5,"hội"]],"hội","hội chợ","🎪"],["kh","khôi",[[0,"khôi"],[1,"khối"]],"khối","khối gỗ","🧱"],["l","lôi",[[0,"lôi"],[1,"lối"],[2,"lồi"],[4,"lỗi"],[5,"lội"]],"lối","lối đi","🛣️"],["m","môi",[[0,"môi"],[1,"mối"],[2,"mồi"],[4,"mỗi"]],"môi","đôi môi","👄"],["n","nôi",[[0,"nôi"],[1,"nối"],[2,"nồi"],[3,"nổi"],[5,"nội"]],"nồi","cái nồi","🍲"],["ng","ngôi",[[0,"ngôi"],[2,"ngồi"]],"ngôi","ngôi sao","⭐"],["r","rôi",[[1,"rối"],[2,"rồi"],[4,"rỗi"]],"rối","múa rối","🎭"],["s","sôi",[[0,"sôi"]],"sôi","nước sôi","🫖"],["t","tôi",[[0,"tôi"],[1,"tối"]],"tối","trời tối","🌃"],["th","thôi",[[0,"thôi"],[3,"thổi"]],"thổi","thổi nến","🕯️"],["tr","trôi",[[0,"trôi"],[5,"trội"]],"trôi","thuyền trôi","🛶"],["v","vôi",[[0,"vôi"],[5,"vội"]],"vội","vội vàng","🏃"],["x","xôi",[[0,"xôi"]],"xôi","xôi gấc","🍚"]]],["ơi",14,1,[["b","bơi",[[0,"bơi"],[1,"bới"]],"bơi","bơi lội","🏊"],["c","cơi",[[3,"cởi"]],"cởi","cởi áo","👕"],["ch","chơi",[[0,"chơi"]],"chơi","đồ chơi","🧸"],["d","dơi",[[0,"dơi"]],"dơi","con dơi","🦇"],["đ","đơi",[[2,"đời"],[5,"đợi"]],"đợi","chờ đợi","⏳"],["gi","giơi",[[1,"giới"]],"giới","thế giới","🌍"],["h","hơi",[[0,"hơi"],[2,"hời"]],"hơi","hơi nước","💨"],["l","lơi",[[2,"lời"],[5,"lợi"]],"lời","lời chào","👋"],["m","mơi",[[1,"mới"],[2,"mời"]],"mới","váy mới","👗"],["n","nơi",[[0,"nơi"],[1,"nới"]],"nơi","nơi ở","🏠"],["ng","ngơi",[[0,"ngơi"],[5,"ngợi"]],"ngơi","nghỉ ngơi","🛏️"],["ph","phơi",[[0,"phơi"],[1,"phới"]],"phơi","phơi nắng","☀️"],["r","rơi",[[0,"rơi"]],"rơi","lá rơi","🍂"],["s","sơi",[[5,"sợi"]],"sợi","sợi chỉ","🧵"],["t","tơi",[[1,"tới"]],"tới","tới trường","🏫"],["th","thơi",[[2,"thời"]],"thời","thời tiết","🌤️"],["tr","trơi",[[2,"trời"]],"trời","bầu trời","☁️"],["x","xơi",[[1,"xới"]],"xới","xới cơm","🍚"]]],["ui",14,1,[["b","bui",[[1,"búi"],[2,"bùi"],[5,"bụi"]],"bụi","bụi cây","🌿"],["c","cui",[[0,"cui"],[1,"cúi"],[2,"cùi"],[3,"củi"]],"củi","bó củi","🪵"],["ch","chui",[[0,"chui"],[2,"chùi"]],"chùi","chùi bàn","🧽"],["đ","đui",[[2,"đùi"]],"đùi","đùi gà","🍗"],["kh","khui",[[0,"khui"]],"khui","khui hộp","📦"],["l","lui",[[0,"lui"],[2,"lùi"],[4,"lũi"]],"lùi","lùi lại","👣"],["m","mui",[[0,"mui"],[1,"múi"],[2,"mùi"]],"múi","múi cam","🍊"],["n","nui",[[1,"núi"]],"núi","ngọn núi","⛰️"],["t","tui",[[0,"tui"],[1,"túi"],[5,"tụi"]],"túi","cái túi","👜"],["v","vui",[[0,"vui"],[2,"vùi"]],"vui","vui vẻ","😊"]]],["ưi",14,0,[["c","cưi",[[3,"cửi"]],"cửi","khung cửi","🧵"],["g","gưi",[[3,"gửi"]],"gửi","gửi thư","✉️"],["ng","ngưi",[[3,"ngửi"]],"ngửi","ngửi hoa","🌹"]]],["ao",15,1,[["b","bao",[[0,"bao"],[1,"báo"],[2,"bào"],[3,"bảo"],[4,"bão"]],"báo","tờ báo","📰"],["c","cao",[[0,"cao"],[1,"cáo"],[2,"cào"],[5,"cạo"]],"cao","cây cao","🌳"],["ch","chao",[[0,"chao"],[1,"cháo"],[2,"chào"],[3,"chảo"]],"cháo","cháo gà","🥣"],["đ","đao",[[1,"đáo"],[2,"đào"],[3,"đảo"]],"đào","hoa đào","🌸"],["g","gao",[[1,"gáo"],[5,"gạo"]],"gạo","hạt gạo","🌾"],["gi","giao",[[0,"giao"],[1,"giáo"]],"giáo","cô giáo","👩‍🏫"],["m","mao",[[0,"mao"],[2,"mào"]],"mào","chim chào mào","🐦"],["n","nao",[[0,"nao"],[1,"náo"],[2,"nào"],[4,"não"]],"não","bộ não","🧠"],["nh","nhao",[[0,"nhao"],[1,"nháo"],[2,"nhào"]],"nhào","nhào bột","🍞"],["ph","phao",[[0,"phao"],[1,"pháo"]],"phao","phao bơi","🛟"],["r","rao",[[0,"rao"],[1,"ráo"],[2,"rào"]],"rào","mưa rào","🌧️"],["s","sao",[[0,"sao"],[1,"sáo"],[2,"sào"]],"sao","ngôi sao","⭐"],["t","tao",[[1,"táo"],[2,"tào"],[5,"tạo"]],"táo","quả táo","🍎"],["th","thao",[[0,"thao"],[1,"tháo"],[3,"thảo"]],"thao","thể thao","⚽"],["tr","trao",[[0,"trao"],[1,"tráo"]],"trao","trao quà","🎁"],["v","vao",[[2,"vào"]],"vào","vào lớp","🏫"],["x","xao",[[0,"xao"],[1,"xáo"],[2,"xào"]],"xào","xào rau","🥬"]]],["eo",15,1,[["b","beo",[[0,"beo"],[1,"béo"],[2,"bèo"]],"bèo","ao bèo","🌿"],["ch","cheo",[[0,"cheo"],[1,"chéo"],[2,"chèo"]],"chèo","chèo thuyền","🛶"],["d","deo",[[3,"dẻo"]],"dẻo","kẹo dẻo","🍬"],["đ","đeo",[[0,"đeo"],[2,"đèo"]],"đeo","đeo kính","👓"],["gi","gieo",[[0,"gieo"]],"gieo","gieo hạt","🌱"],["h","heo",[[0,"heo"],[1,"héo"]],"heo","con heo","🐷"],["k","keo",[[0,"keo"],[1,"kéo"],[5,"kẹo"]],"kéo","cái kéo","✂️"],["kh","kheo",[[1,"khéo"]],"khéo","khéo tay","✋"],["l","leo",[[0,"leo"],[1,"léo"],[2,"lèo"]],"leo","leo cây","🌳"],["m","meo",[[0,"meo"],[1,"méo"],[2,"mèo"],[5,"mẹo"]],"mèo","con mèo","🐱"],["n","neo",[[0,"neo"],[2,"nèo"],[3,"nẻo"]],"neo","neo thuyền","⚓"],["r","reo",[[0,"reo"],[1,"réo"]],"reo","reo hò","📣"],["t","teo",[[0,"teo"],[2,"tèo"],[5,"tẹo"]],"tẹo","bé tẹo","🐜"],["th","theo",[[0,"theo"]],"theo","theo mẹ","👩"],["tr","treo",[[0,"treo"],[1,"tréo"],[2,"trèo"]],"treo","treo tranh","🖼️"],["x","xeo",[[1,"xéo"],[2,"xèo"]],"xèo","bánh xèo","🥞"]]],["au",15,1,[["b","bau",[[1,"báu"]],"báu","kho báu","💎"],["c","cau",[[0,"cau"],[1,"cáu"]],"cau","cây cau","🌴"],["ch","chau",[[1,"cháu"]],"cháu","cháu gái","👧"],["đ","đau",[[0,"đau"]],"đau","đau chân","🤕"],["l","lau",[[0,"lau"],[1,"láu"]],"lau","lau nhà","🧹"],["m","mau",[[0,"mau"],[2,"màu"]],"màu","màu sắc","🎨"],["nh","nhau",[[0,"nhau"],[2,"nhàu"]],"nhau","cùng nhau","👭"],["r","rau",[[0,"rau"]],"rau","rau xanh","🥬"],["s","sau",[[0,"sau"],[1,"sáu"]],"sáu","số sáu","6️⃣"],["t","tau",[[2,"tàu"]],"tàu","tàu hỏa","🚂"],["th","thau",[[0,"thau"]],"thau","cái thau","🪣"]]],["âu",15,1,[["b","bâu",[[0,"bâu"],[1,"bấu"],[2,"bầu"]],"bầu","bầu trời","☁️"],["c","câu",[[0,"câu"],[1,"cấu"],[2,"cầu"],[3,"cẩu"],[5,"cậu"]],"cầu","cái cầu","🌉"],["ch","châu",[[0,"châu"],[1,"chấu"],[5,"chậu"]],"châu","châu chấu","🦗"],["d","dâu",[[0,"dâu"],[1,"dấu"],[2,"dầu"]],"dâu","quả dâu","🍓"],["đ","đâu",[[0,"đâu"],[1,"đấu"],[2,"đầu"],[5,"đậu"]],"đậu","đậu xanh","🫘"],["g","gâu",[[0,"gâu"],[1,"gấu"],[2,"gầu"]],"gấu","con gấu","🐻"],["gi","giâu",[[1,"giấu"]],"giấu","giấu đồ","🙈"],["h","hâu",[[1,"hấu"],[2,"hầu"],[5,"hậu"]],"hấu","dưa hấu","🍉"],["kh","khâu",[[0,"khâu"],[3,"khẩu"]],"khâu","khâu áo","🪡"],["l","lâu",[[0,"lâu"],[2,"lầu"],[3,"lẩu"]],"lầu","nhà lầu","🏢"],["m","mâu",[[0,"mâu"],[1,"mấu"],[3,"mẩu"]],"mẩu","mẩu bánh","🍪"],["n","nâu",[[0,"nâu"],[1,"nấu"]],"nâu","màu nâu","🤎"],["r","râu",[[0,"râu"],[2,"rầu"]],"râu","râu mèo","🐱"],["s","sâu",[[0,"sâu"],[1,"sấu"],[2,"sầu"]],"sâu","con sâu","🐛"],["t","tâu",[[1,"tấu"],[5,"tậu"]],"tấu","tấu nhạc","🎵"],["tr","trâu",[[0,"trâu"],[1,"trấu"],[2,"trầu"]],"trâu","con trâu","🐃"],["x","xâu",[[0,"xâu"],[1,"xấu"]],"xâu","xâu hạt cườm","📿"]]],["êu",15,1,[["đ","đêu",[[2,"đều"]],"đều","đi đều","👣"],["k","kêu",[[0,"kêu"],[2,"kều"]],"kều","cao kều","🦒"],["l","lêu",[[0,"lêu"],[2,"lều"]],"lều","túp lều","⛺"],["m","mêu",[[1,"mếu"]],"mếu","mếu máo","😢"],["n","nêu",[[0,"nêu"]],"nêu","cây nêu","🎋"],["r","rêu",[[0,"rêu"]],"rêu","rêu xanh","🌿"],["th","thêu",[[0,"thêu"]],"thêu","thêu áo","🧵"]]],["iu",15,1,[["ch","chiu",[[5,"chịu"]],"chịu","chịu khó","💪"],["d","diu",[[5,"dịu"]],"dịu","dịu dàng","🌸"],["l","liu",[[0,"liu"],[1,"líu"]],"líu","líu lo","🐦"],["n","niu",[[1,"níu"]],"níu","níu tay mẹ","🤝"],["r","riu",[[1,"ríu"],[2,"rìu"]],"ríu","ríu rít","🎵"],["tr","triu",[[4,"trĩu"]],"trĩu","trĩu quả","🍎"],["v","viu",[[1,"víu"]],"víu","vá víu","🪡"],["x","xiu",[[1,"xíu"],[2,"xìu"]],"xíu","nhỏ xíu","🐜"]]],["ưu",15,0,[["b","bưu",[[0,"bưu"]],"bưu","bưu điện","📮"],["c","cưu",[[0,"cưu"],[1,"cứu"],[2,"cừu"],[3,"cửu"]],"cừu","con cừu","🐑"],["h","hưu",[[0,"hưu"],[4,"hữu"]],"hữu","bạn hữu","👭"],["l","lưu",[[0,"lưu"],[5,"lựu"]],"lưu","lưu bút","📓"],["s","sưu",[[0,"sưu"]],"sưu","sưu tầm tem","✉️"]]],["ac",16,1,[["b","bac",[[1,"bác"],[5,"bạc"]],"bác","bác sĩ","🧑‍⚕️"],["c","cac",[[1,"các"]],"các","các bạn","👥"],["g","gac",[[1,"gác"]],"gác","gác cổng","🏫"],["kh","khac",[[1,"khác"]],"khác","khác nhau","🎨"],["l","lac",[[5,"lạc"]],"lạc","củ lạc","🥜"],["ng","ngac",[[1,"ngác"],[5,"ngạc"]],"ngác","ngơ ngác","😮"],["nh","nhac",[[5,"nhạc"]],"nhạc","âm nhạc","🎵"],["r","rac",[[1,"rác"]],"rác","thùng rác","🗑️"],["s","sac",[[5,"sạc"]],"sạc","sạc pin","🔋"],["t","tac",[[1,"tác"],[5,"tạc"]],"tạc","tạc tượng","🗿"],["th","thac",[[1,"thác"]],"thác","thác nước","🏞️"],["v","vac",[[1,"vác"]],"vác","vác ba lô","🎒"]]],["ăc",16,1,[["b","băc",[[1,"bắc"]],"bắc","hướng bắc","🧭"],["ch","chăc",[[1,"chắc"]],"chắc","chắc chắn","💪"],["đ","đăc",[[1,"đắc"],[5,"đặc"]],"đặc","đặc biệt","⭐"],["kh","khăc",[[1,"khắc"]],"khắc","khắc gỗ","🪵"],["l","lăc",[[1,"lắc"]],"lắc","lắc vòng","⭕"],["m","măc",[[1,"mắc"],[5,"mặc"]],"mặc","mặc áo","👕"],["nh","nhăc",[[1,"nhắc"]],"nhắc","nhắc bạn","🗣️"],["r","răc",[[1,"rắc"]],"rắc","rắc hạt","🌱"],["s","săc",[[1,"sắc"]],"sắc","màu sắc","🎨"],["t","tăc",[[1,"tắc"]],"tắc","tắc kè","🦎"],["th","thăc",[[1,"thắc"]],"thắc","thắc mắc","❓"]]],["âc",16,0,[["b","bâc",[[1,"bấc"],[5,"bậc"]],"bậc","bậc thang","🪜"],["g","gâc",[[1,"gấc"]],"gấc","xôi gấc","🍚"],["t","tâc",[[1,"tấc"]],"tấc","một tấc","📏"]]],["oc",16,1,[["b","boc",[[1,"bóc"],[5,"bọc"]],"bóc","bóc vỏ chuối","🍌"],["c","coc",[[1,"cóc"],[5,"cọc"]],"cọc","cọc gỗ","🪵"],["d","doc",[[5,"dọc"]],"dọc","dọc đường","🛣️"],["đ","đoc",[[5,"đọc"]],"đọc","đọc sách","📖"],["g","goc",[[1,"góc"]],"góc","góc học tập","📚"],["h","hoc",[[1,"hóc"],[5,"học"]],"học","đi học","🎒"],["kh","khoc",[[1,"khóc"]],"khóc","bé khóc","😭"],["l","loc",[[1,"lóc"],[5,"lọc"]],"lọc","lọc nước","💧"],["m","moc",[[1,"móc"],[5,"mọc"]],"mọc","mọc răng","🦷"],["n","noc",[[1,"nóc"]],"nóc","nóc nhà","🏠"],["ng","ngoc",[[5,"ngọc"]],"ngọc","ngọc trai","🦪"],["nh","nhoc",[[1,"nhóc"],[5,"nhọc"]],"nhóc","nhóc con","🧒"],["s","soc",[[1,"sóc"],[5,"sọc"]],"sóc","con sóc","🐿️"],["t","toc",[[1,"tóc"]],"tóc","mái tóc","💇"],["th","thoc",[[1,"thóc"]],"thóc","hạt thóc","🌾"]]],["ôc",16,1,[["b","bôc",[[1,"bốc"]],"bốc","bốc hơi","💨"],["c","côc",[[1,"cốc"],[5,"cộc"]],"cốc","cốc nước","🥤"],["d","dôc",[[1,"dốc"]],"dốc","dốc núi","⛰️"],["g","gôc",[[1,"gốc"]],"gốc","gốc cây","🌳"],["h","hôc",[[1,"hốc"],[5,"hộc"]],"hốc","hốc cây","🕳️"],["l","lôc",[[1,"lốc"],[5,"lộc"]],"lộc","lộc non","🌱"],["m","môc",[[1,"mốc"],[5,"mộc"]],"mộc","thợ mộc","🪚"],["t","tôc",[[1,"tốc"],[5,"tộc"]],"tộc","dân tộc","👥"],["x","xôc",[[1,"xốc"]],"xốc","xốc vác","💪"]]],["uc",16,1,[["c","cuc",[[1,"cúc"],[5,"cục"]],"cúc","hoa cúc","🌼"],["ch","chuc",[[1,"chúc"],[5,"chục"]],"chúc","chúc Tết","🧧"],["d","duc",[[5,"dục"]],"dục","thể dục","🤸"],["đ","đuc",[[1,"đúc"],[5,"đục"]],"đục","đục lỗ","🕳️"],["h","huc",[[1,"húc"],[5,"hục"]],"hục","hì hục làm","💪"],["kh","khuc",[[1,"khúc"]],"khúc","khúc gỗ","🪵"],["l","luc",[[1,"lúc"],[5,"lục"]],"lục","lục tìm đồ","🔍"],["m","muc",[[1,"múc"],[5,"mục"]],"múc","múc canh","🥄"],["nh","nhuc",[[1,"nhúc"]],"nhúc","nhúc nhích","🐛"],["r","ruc",[[1,"rúc"]],"rúc","rúc vào chăn","🛏️"],["s","suc",[[1,"súc"],[5,"sục"]],"súc","súc miệng","🪥"],["tr","truc",[[1,"trúc"],[5,"trục"]],"trúc","cây trúc","🎋"],["x","xuc",[[1,"xúc"]],"xúc","xúc đất","🪏"]]],["ưc",16,1,[["b","bưc",[[1,"bức"],[5,"bực"]],"bức","bức tranh","🖼️"],["c","cưc",[[5,"cực"]],"cực","Bắc Cực","🧊"],["h","hưc",[[5,"hực"]],"hực","hừng hực","🔥"],["l","lưc",[[5,"lực"]],"lực","lực sĩ","🏋️"],["m","mưc",[[1,"mức"],[5,"mực"]],"mực","con mực","🦑"],["nh","nhưc",[[1,"nhức"]],"nhức","nhức răng","🦷"],["r","rưc",[[5,"rực"]],"rực","rực rỡ","🌈"],["s","sưc",[[1,"sức"]],"sức","sức khỏe","💪"],["th","thưc",[[1,"thức"],[5,"thực"]],"thức","thức dậy","🌅"],["tr","trưc",[[5,"trực"]],"trực","trực nhật","🧹"]]],["at",17,1,[["b","bat",[[1,"bát"],[5,"bạt"]],"bát","bát cơm","🍚"],["c","cat",[[1,"cát"]],"cát","bãi cát","🏖️"],["đ","đat",[[5,"đạt"]],"đạt","đạt điểm mười","⭐"],["g","gat",[[5,"gạt"]],"gạt","cần gạt mưa","🌧️"],["h","hat",[[1,"hát"],[5,"hạt"]],"hát","ca hát","🎤"],["kh","khat",[[1,"khát"]],"khát","khát nước","💧"],["l","lat",[[1,"lát"],[5,"lạt"]],"lát","lát gạch","🧱"],["m","mat",[[1,"mát"]],"mát","gió mát","🍃"],["n","nat",[[1,"nát"]],"nát","nát vụn","🍪"],["ng","ngat",[[1,"ngát"]],"ngát","thơm ngát","🌹"],["nh","nhat",[[5,"nhạt"]],"nhạt","màu nhạt","🎨"],["ph","phat",[[1,"phát"]],"phát","phát quà","🎁"],["qu","quat",[[1,"quát"],[5,"quạt"]],"quạt","quạt mát","🪭"],["v","vat",[[5,"vạt"]],"vạt","vạt áo","👕"],["x","xat",[[1,"xát"]],"xát","xát xà phòng","🧼"]]],["ăt",17,1,[["b","băt",[[1,"bắt"]],"bắt","bắt bóng","⚾"],["c","căt",[[1,"cắt"]],"cắt","cắt giấy","✂️"],["ch","chăt",[[1,"chắt"],[5,"chặt"]],"chặt","ôm chặt","🤗"],["d","dăt",[[1,"dắt"]],"dắt","dắt tay","🤝"],["đ","đăt",[[1,"đắt"],[5,"đặt"]],"đặt","đặt sách","📚"],["g","găt",[[5,"gặt"]],"gặt","gặt lúa","🌾"],["gi","giăt",[[5,"giặt"]],"giặt","giặt áo","👕"],["h","hăt",[[1,"hắt"]],"hắt","hắt hơi","🤧"],["l","lăt",[[5,"lặt"]],"lặt","lặt rau","🥬"],["m","măt",[[1,"mắt"],[5,"mặt"]],"mắt","đôi mắt","👀"],["ng","ngăt",[[1,"ngắt"]],"ngắt","ngắt hoa","🌸"],["nh","nhăt",[[5,"nhặt"]],"nhặt","nhặt lá","🍃"],["s","săt",[[1,"sắt"]],"sắt","thanh sắt","🔩"],["t","tăt",[[1,"tắt"]],"tắt","tắt đèn","💡"],["th","thăt",[[1,"thắt"]],"thắt","thắt nơ","🎀"],["v","văt",[[1,"vắt"],[5,"vặt"]],"vắt","vắt cam","🍊"]]],["ât",17,1,[["b","bât",[[1,"bất"],[5,"bật"]],"bật","bật đèn","💡"],["c","cât",[[1,"cất"]],"cất","cất đồ chơi","📦"],["ch","chât",[[1,"chất"],[5,"chật"]],"chật","áo chật","👕"],["đ","đât",[[1,"đất"]],"đất","mặt đất","🌍"],["g","gât",[[5,"gật"]],"gật","gật đầu","🙆"],["gi","giât",[[5,"giật"]],"giật","giật mình","😲"],["l","lât",[[5,"lật"]],"lật","lật sách","📖"],["m","mât",[[1,"mất"],[5,"mật"]],"mật","mật ong","🍯"],["nh","nhât",[[1,"nhất"],[5,"nhật"]],"nhất","thứ nhất","🥇"],["ph","phât",[[1,"phất"]],"phất","phất cờ","🚩"],["qu","quât",[[1,"quất"]],"quất","quả quất","🍊"],["t","tât",[[1,"tất"]],"tất","đôi tất","🧦"],["th","thât",[[1,"thất"],[5,"thật"]],"thật","nói thật","💬"],["tr","trât",[[5,"trật"]],"trật","trật tự","🚦"],["v","vât",[[1,"vất"],[5,"vật"]],"vật","con vật","🐾"]]],["ot",17,1,[["b","bot",[[1,"bót"],[5,"bọt"]],"bọt","bọt xà phòng","🫧"],["đ","đot",[[5,"đọt"]],"đọt","đọt cây","🌱"],["g","got",[[1,"gót"],[5,"gọt"]],"gọt","gọt bút chì","✏️"],["gi","giot",[[5,"giọt"]],"giọt","giọt nước","💧"],["h","hot",[[1,"hót"]],"hót","chim hót","🐦"],["l","lot",[[1,"lót"],[5,"lọt"]],"lót","lót ổ","🪺"],["m","mot",[[1,"mót"],[5,"mọt"]],"mọt","con mọt","🐛"],["ng","ngot",[[5,"ngọt"]],"ngọt","kẹo ngọt","🍬"],["r","rot",[[1,"rót"]],"rót","rót nước","🫖"],["s","sot",[[1,"sót"],[5,"sọt"]],"sọt","cái sọt","🧺"],["v","vot",[[1,"vót"],[5,"vọt"]],"vọt","ếch vọt lên","🐸"]]],["ôt",17,1,[["b","bôt",[[5,"bột"]],"bột","bột bánh","🌾"],["c","côt",[[1,"cốt"],[5,"cột"]],"cột","cột cờ","🚩"],["ch","chôt",[[1,"chốt"]],"chốt","chốt cửa","🚪"],["d","dôt",[[5,"dột"]],"dột","mái dột","🌧️"],["đ","đôt",[[1,"đốt"],[5,"đột"]],"đốt","đốt đèn","💡"],["h","hôt",[[1,"hốt"],[5,"hột"]],"hốt","hốt rác","🧹"],["l","lôt",[[1,"lốt"],[5,"lột"]],"lột","lột vỏ","🍌"],["m","môt",[[1,"mốt"],[5,"một"]],"một","số một","1️⃣"],["n","nôt",[[1,"nốt"]],"nốt","nốt nhạc","🎵"],["r","rôt",[[1,"rốt"]],"rốt","cà rốt","🥕"],["s","sôt",[[1,"sốt"]],"sốt","bị sốt","🤒"],["t","tôt",[[1,"tốt"]],"tốt","bạn tốt","👭"]]],["ơt",17,1,[["b","bơt",[[1,"bớt"]],"bớt","bớt nắng","🌤️"],["ch","chơt",[[5,"chợt"]],"chợt","chợt nhớ","💡"],["đ","đơt",[[5,"đợt"]],"đợt","đợt sóng","🌊"],["h","hơt",[[1,"hớt"]],"hớt","hớt tóc","💇"],["ng","ngơt",[[1,"ngớt"]],"ngớt","mưa ngớt","🌦️"],["r","rơt",[[1,"rớt"]],"rớt","lá rớt xuống","🍂"],["th","thơt",[[1,"thớt"]],"thớt","cái thớt","🪵"],["v","vơt",[[1,"vớt"],[5,"vợt"]],"vợt","vợt cầu lông","🏸"]]],["et",17,1,[["b","bet",[[1,"bét"],[5,"bẹt"]],"bẹt","mũi bẹt","👃"],["d","det",[[5,"dẹt"]],"dẹt","hộp dẹt","📦"],["h","het",[[1,"hét"]],"hét","hét to","📣"],["k","ket",[[1,"két"],[5,"kẹt"]],"kẹt","kẹt xe","🚗"],["l","let",[[1,"lét"]],"lét","lét đẹt","👣"],["m","met",[[1,"mét"]],"mét","một mét","📏"],["r","ret",[[1,"rét"]],"rét","trời rét","🥶"],["n","net",[[1,"nét"]],"nét","nét vẽ","✏️"],["nh","nhet",[[1,"nhét"]],"nhét","nhét đồ vào túi","👜"],["s","set",[[1,"sét"]],"sét","sấm sét","⚡"],["v","vet",[[1,"vét"],[5,"vẹt"]],"vẹt","con vẹt","🦜"],["x","xet",[[1,"xét"],[5,"xẹt"]],"xẹt","tia chớp xẹt qua","🌩️"]]],["êt",17,1,[["d","dêt",[[5,"dệt"]],"dệt","dệt vải","🧵"],["h","hêt",[[1,"hết"],[5,"hệt"]],"hết","hết giờ","⏰"],["k","kêt",[[1,"kết"]],"kết","kết bạn","👭"],["n","nêt",[[1,"nết"]],"nết","nết tốt","🌟"],["ph","phêt",[[1,"phết"]],"phết","phết bơ","🍞"],["m","mêt",[[5,"mệt"]],"mệt","mệt nhoài","😮‍💨"],["t","têt",[[1,"tết"]],"tết","ngày Tết","🧧"],["v","vêt",[[1,"vết"],[5,"vệt"]],"vết","vết chân","👣"]]],["it",17,1,[["b","bit",[[1,"bít"],[5,"bịt"]],"bịt","bịt mắt","🙈"],["h","hit",[[1,"hít"]],"hít","hít thở","🌬️"],["kh","khit",[[1,"khít"],[5,"khịt"]],"khịt","khịt mũi","👃"],["l","lit",[[1,"lít"]],"lít","một lít sữa","🥛"],["m","mit",[[1,"mít"],[5,"mịt"]],"mịt","mù mịt","🌫️"],["r","rit",[[1,"rít"]],"rít","gió rít","💨"],["t","tit",[[1,"tít"]],"tít","tít tắp","🔭"],["th","thit",[[5,"thịt"]],"thịt","thịt gà","🍗"],["v","vit",[[1,"vít"],[5,"vịt"]],"vịt","con vịt","🦆"],["x","xit",[[1,"xít"],[5,"xịt"]],"xịt","xịt nước","💦"]]],["ut",17,1,[["b","but",[[1,"bút"]],"bút","bút chì","✏️"],["c","cut",[[1,"cút"],[5,"cụt"]],"cụt","cụt ngủn","🐛"],["ch","chut",[[1,"chút"]],"chút","một chút","🤏"],["đ","đut",[[1,"đút"]],"đút","đút túi","👖"],["h","hut",[[1,"hút"],[5,"hụt"]],"hút","hút bụi","🧹"],["l","lut",[[1,"lút"],[5,"lụt"]],"lụt","lụt lội","🌊"],["m","mut",[[1,"mút"]],"mút","kẹo mút","🍭"],["n","nut",[[1,"nút"]],"nút","nút áo","🔘"],["nh","nhut",[[1,"nhút"]],"nhút","nhút nhát","🙈"],["ph","phut",[[1,"phút"],[5,"phụt"]],"phút","một phút","⏱️"],["r","rut",[[1,"rút"],[5,"rụt"]],"rút","rút dây","🪢"],["s","sut",[[1,"sút"],[5,"sụt"]],"sút","sút bóng","⚽"],["t","tut",[[1,"tút"],[5,"tụt"]],"tụt","tụt cầu trượt","🛝"],["v","vut",[[1,"vút"],[5,"vụt"]],"vụt","chạy vùn vụt","🏃"]]],["ưt",17,1,[["b","bưt",[[1,"bứt"]],"bứt","bứt lá","🍃"],["d","dưt",[[1,"dứt"]],"dứt","dứt khoát","💪"],["đ","đưt",[[1,"đứt"]],"đứt","đứt dây","🪢"],["m","mưt",[[1,"mứt"]],"mứt","mứt dâu","🍓"],["n","nưt",[[1,"nứt"]],"nứt","nứt nẻ","🏺"],["s","sưt",[[1,"sứt"]],"sứt","sứt răng","🦷"],["v","vưt",[[1,"vứt"]],"vứt","vứt rác","🗑️"]]],["ap",18,1,[["c","cap",[[1,"cáp"],[5,"cạp"]],"cáp","cáp treo","🚠"],["đ","đap",[[1,"đáp"],[5,"đạp"]],"đạp","xe đạp","🚲"],["gi","giap",[[1,"giáp"]],"giáp","áo giáp","🛡️"],["n","nap",[[5,"nạp"]],"nạp","nạp pin","🔋"],["ng","ngap",[[1,"ngáp"]],"ngáp","ngáp ngủ","🥱"],["nh","nhap",[[1,"nháp"]],"nháp","giấy nháp","📄"],["r","rap",[[1,"ráp"],[5,"rạp"]],"ráp","lắp ráp","🧩"],["s","sap",[[1,"sáp"]],"sáp","sáp màu","🖍️"],["t","tap",[[5,"tạp"]],"tạp","tạp dề","👩‍🍳"],["th","thap",[[1,"tháp"]],"tháp","tháp chuông","🗼"]]],["ăp",18,1,[["b","băp",[[1,"bắp"]],"bắp","bắp ngô","🌽"],["c","căp",[[1,"cắp"],[5,"cặp"]],"cặp","cặp sách","🎒"],["ch","chăp",[[1,"chắp"]],"chắp","chắp tay","🙏"],["đ","đăp",[[1,"đắp"]],"đắp","đắp chăn","🛏️"],["kh","khăp",[[1,"khắp"]],"khắp","khắp nơi","🌍"],["l","lăp",[[1,"lắp"],[5,"lặp"]],"lắp","lắp ghép","🧩"],["n","năp",[[1,"nắp"]],"nắp","nắp hộp","📦"],["s","săp",[[1,"sắp"]],"sắp","sắp xếp sách","📚"],["th","thăp",[[1,"thắp"]],"thắp","thắp đèn","💡"]]],["âp",18,1,[["b","bâp",[[1,"bấp"],[5,"bập"]],"bập","bập bênh","🛝"],["c","câp",[[1,"cấp"],[5,"cập"]],"cập","cập bến","⛴️"],["ch","châp",[[1,"chấp"],[5,"chập"]],"chập","chập tối","🌆"],["d","dâp",[[5,"dập"]],"dập","dập lửa","🧯"],["đ","đâp",[[5,"đập"]],"đập","đập bóng","⚽"],["g","gâp",[[1,"gấp"],[5,"gập"]],"gấp","gấp giấy","📄"],["h","hâp",[[1,"hấp"]],"hấp","tôm hấp","🦐"],["l","lâp",[[1,"lấp"],[5,"lập"]],"lấp","lấp lánh","✨"],["m","mâp",[[1,"mấp"],[5,"mập"]],"mập","cá mập","🦈"],["n","nâp",[[1,"nấp"],[5,"nập"]],"nấp","nấp sau cây","🌳"],["ng","ngâp",[[5,"ngập"]],"ngập","ngập nước","🌊"],["nh","nhâp",[[1,"nhấp"],[5,"nhập"]],"nhấp","nhấp nháy","💡"],["t","tâp",[[1,"tấp"],[5,"tập"]],"tập","tập thể dục","🤸"],["th","thâp",[[1,"thấp"],[5,"thập"]],"thấp","bàn thấp","🪑"],["v","vâp",[[1,"vấp"]],"vấp","vấp ngã","🤕"]]],["op",18,1,[["b","bop",[[1,"bóp"]],"bóp","bóp còi","📯"],["c","cop",[[5,"cọp"]],"cọp","con cọp","🐯"],["ch","chop",[[1,"chóp"]],"chóp","chóp núi","⛰️"],["g","gop",[[1,"góp"]],"góp","góp sức","🤝"],["h","hop",[[1,"hóp"],[5,"họp"]],"họp","họp lớp","🏫"],["m","mop",[[1,"móp"]],"móp","lon móp","🥫"]]],["ôp",18,1,[["c","côp",[[1,"cốp"]],"cốp","cốp xe","🚗"],["ch","chôp",[[5,"chộp"]],"chộp","chộp lấy bóng","⚾"],["h","hôp",[[5,"hộp"]],"hộp","hộp quà","🎁"],["l","lôp",[[1,"lốp"]],"lốp","lốp xe","🛞"],["n","nôp",[[5,"nộp"]],"nộp","nộp bài","📄"],["r","rôp",[[5,"rộp"]],"rộp","da rộp","🩹"],["t","tôp",[[1,"tốp"]],"tốp","tốp ca","🎤"],["x","xôp",[[1,"xốp"]],"xốp","tấm xốp","🧽"]]],["ơp",18,1,[["ch","chơp",[[1,"chớp"],[5,"chợp"]],"chớp","chớp mắt","👀"],["đ","đơp",[[1,"đớp"]],"đớp","cá đớp mồi","🐟"],["h","hơp",[[5,"hợp"]],"hợp","hợp nhau","🤝"],["kh","khơp",[[1,"khớp"]],"khớp","khớp xương","🦴"],["l","lơp",[[1,"lớp"],[5,"lợp"]],"lớp","lớp học","🏫"],["r","rơp",[[5,"rợp"]],"rợp","bóng rợp","🌳"]]],["ep",18,1,[["ch","chep",[[1,"chép"]],"chép","cá chép","🐟"],["d","dep",[[1,"dép"],[5,"dẹp"]],"dép","đôi dép","🩴"],["đ","đep",[[5,"đẹp"]],"đẹp","hoa đẹp","🌸"],["gh","ghep",[[1,"ghép"]],"ghép","ghép hình","🧩"],["h","hep",[[5,"hẹp"]],"hẹp","ngõ hẹp","🛣️"],["k","kep",[[1,"kép"],[5,"kẹp"]],"kẹp","kẹp tóc","📎"],["kh","khep",[[1,"khép"]],"khép","khép cửa","🚪"],["l","lep",[[1,"lép"]],"lép","lép kẹp","📦"],["m","mep",[[1,"mép"]],"mép","mép bàn","🪑"],["n","nep",[[1,"nép"],[5,"nẹp"]],"nép","nép vào mẹ","🤗"],["ph","phep",[[1,"phép"]],"phép","phép cộng","➕"],["t","tep",[[1,"tép"]],"tép","con tép","🦐"],["th","thep",[[1,"thép"]],"thép","thanh thép","🔩"],["x","xep",[[5,"xẹp"]],"xẹp","lốp xe xẹp","🛞"]]],["ip",18,0,[["d","dip",[[5,"dịp"]],"dịp","dịp Tết","🧧"],["h","hip",[[1,"híp"]],"híp","híp mắt cười","😑"],["k","kip",[[5,"kịp"]],"kịp","kịp giờ","⏰"],["m","mip",[[1,"míp"]],"míp","múp míp","👶"],["nh","nhip",[[5,"nhịp"]],"nhịp","nhịp cầu","🌉"]]],["up",18,1,[["b","bup",[[1,"búp"]],"búp","búp bê","🪆"],["c","cup",[[1,"cúp"]],"cúp","cúp vàng","🏆"],["ch","chup",[[5,"chụp"]],"chụp","chụp ảnh","📷"],["gi","giup",[[1,"giúp"]],"giúp","giúp bạn","🤝"],["h","hup",[[1,"húp"]],"húp","húp canh","🥄"],["m","mup",[[1,"múp"]],"múp","múp míp","👶"],["n","nup",[[1,"núp"]],"núp","núp sau cửa","🚪"],["s","sup",[[1,"súp"],[5,"sụp"]],"súp","súp gà","🍲"],["t","tup",[[1,"túp"]],"túp","túp lều","⛺"]]],["êp",18,0,[["b","bêp",[[1,"bếp"]],"bếp","bếp lửa","🔥"],["n","nêp",[[1,"nếp"]],"nếp","xôi nếp","🍚"],["x","xêp",[[1,"xếp"]],"xếp","xếp hàng","👥"]]],["anh",19,1,[["b","banh",[[0,"banh"],[1,"bánh"],[3,"bảnh"]],"bánh","bánh mì","🍞"],["c","canh",[[0,"canh"],[1,"cánh"],[2,"cành"],[3,"cảnh"],[5,"cạnh"]],"cành","cành cây","🌳"],["ch","chanh",[[0,"chanh"]],"chanh","quả chanh","🍋"],["d","danh",[[0,"danh"],[2,"dành"]],"dành","để dành","🎁"],["đ","đanh",[[1,"đánh"],[2,"đành"]],"đánh","đánh răng","🪥"],["g","ganh",[[0,"ganh"],[1,"gánh"]],"gánh","gánh hàng","🧺"],["gi","gianh",[[2,"giành"]],"giành","giành bóng","⚽"],["h","hanh",[[2,"hành"],[5,"hạnh"]],"hành","củ hành","🧅"],["l","lanh",[[0,"lanh"],[1,"lánh"],[2,"lành"],[5,"lạnh"]],"lạnh","lạnh buốt","🥶"],["m","manh",[[0,"manh"],[1,"mánh"],[3,"mảnh"],[5,"mạnh"]],"mảnh","mảnh giấy","📄"],["nh","nhanh",[[0,"nhanh"]],"nhanh","nhanh nhẹn","🏃"],["ph","phanh",[[0,"phanh"]],"phanh","phanh xe","🚲"],["qu","quanh",[[0,"quanh"]],"quanh","xung quanh","🔄"],["r","ranh",[[0,"ranh"],[2,"rành"],[3,"rảnh"]],"rảnh","rảnh rỗi","😌"],["s","sanh",[[0,"sanh"],[1,"sánh"],[2,"sành"],[3,"sảnh"]],"sảnh","sảnh trường","🏫"],["th","thanh",[[0,"thanh"],[2,"thành"]],"thành","thành phố","🏙️"],["tr","tranh",[[0,"tranh"],[1,"tránh"]],"tranh","bức tranh","🖼️"],["v","vanh",[[2,"vành"]],"vành","vành xe","🛞"],["x","xanh",[[0,"xanh"]],"xanh","màu xanh","🟢"]]],["ênh",19,1,[["b","bênh",[[0,"bênh"],[5,"bệnh"]],"bệnh","bệnh viện","🏥"],["ch","chênh",[[0,"chênh"]],"chênh","chênh lệch","📏"],["k","kênh",[[0,"kênh"]],"kênh","kênh nước","🛶"],["l","lênh",[[0,"lênh"],[2,"lềnh"]],"lênh","lênh đênh","⛵"],["m","mênh",[[0,"mênh"],[5,"mệnh"]],"mênh","mênh mông","🌊"],["th","thênh",[[0,"thênh"]],"thênh","thênh thang","🛣️"],["v","vênh",[[0,"vênh"]],"vênh","vênh váo","😤"]]],["inh",19,1,[["b","binh",[[0,"binh"],[2,"bình"]],"bình","bình hoa","🏺"],["ch","chinh",[[0,"chinh"],[1,"chính"],[3,"chỉnh"]],"chỉnh","chỉnh tề","👔"],["đ","đinh",[[0,"đinh"],[1,"đính"],[2,"đình"],[3,"đỉnh"],[5,"định"]],"đỉnh","đỉnh núi","⛰️"],["h","hinh",[[2,"hình"]],"hình","hình tròn","⭕"],["k","kinh",[[0,"kinh"],[1,"kính"]],"kính","đeo kính","👓"],["l","linh",[[0,"linh"],[1,"lính"],[3,"lỉnh"]],"linh","linh tinh","🧸"],["m","minh",[[0,"minh"],[2,"mình"]],"minh","bình minh","🌅"],["r","rinh",[[0,"rinh"],[2,"rình"]],"rình","rình xem","👀"],["s","sinh",[[0,"sinh"]],"sinh","học sinh","🧑‍🎓"],["t","tinh",[[0,"tinh"],[1,"tính"],[2,"tình"],[3,"tỉnh"],[4,"tĩnh"]],"tính","máy tính","💻"],["th","thinh",[[0,"thinh"],[1,"thính"]],"thính","thính tai","👂"],["tr","trinh",[[0,"trinh"],[2,"trình"]],"trình","chương trình","📺"],["v","vinh",[[0,"vinh"]],"vinh","vinh dự","🏅"],["x","xinh",[[0,"xinh"]],"xinh","xinh xắn","🌸"]]],["ach",19,1,[["b","bach",[[1,"bách"],[5,"bạch"]],"bạch","Bạch Tuyết","❄️"],["c","cach",[[1,"cách"]],"cách","cách làm","🛠️"],["ch","chach",[[5,"chạch"]],"chạch","con chạch","🐟"],["g","gach",[[5,"gạch"]],"gạch","viên gạch","🧱"],["kh","khach",[[1,"khách"]],"khách","xe khách","🚌"],["l","lach",[[1,"lách"],[5,"lạch"]],"lạch","khe lạch","🏞️"],["m","mach",[[1,"mách"],[5,"mạch"]],"mạch","mạch nước","💧"],["n","nach",[[1,"nách"]],"nách","kẹp nách","📚"],["ng","ngach",[[1,"ngách"]],"ngách","ngõ ngách","🛣️"],["r","rach",[[1,"rách"],[5,"rạch"]],"rách","áo rách","👕"],["s","sach",[[1,"sách"],[5,"sạch"]],"sách","quyển sách","📖"],["t","tach",[[1,"tách"]],"tách","tách vỏ","🍊"],["th","thach",[[1,"thách"],[5,"thạch"]],"thạch","thạch dừa","🍮"],["v","vach",[[1,"vách"],[5,"vạch"]],"vách","vách núi","⛰️"],["x","xach",[[1,"xách"]],"xách","xách túi","👜"]]],["ich",19,1,[["b","bich",[[1,"bích"],[5,"bịch"]],"bịch","bịch gạo","🌾"],["ch","chich",[[1,"chích"]],"chích","chim chích","🐦"],["d","dich",[[5,"dịch"]],"dịch","dịch chuyển","↔️"],["đ","đich",[[1,"đích"]],"đích","đích đến","🎯"],["k","kich",[[1,"kích"],[5,"kịch"]],"kịch","vở kịch","🎭"],["l","lich",[[5,"lịch"]],"lịch","tờ lịch","📅"],["m","mich",[[5,"mịch"]],"mịch","tĩnh mịch","🌙"],["ngh","nghich",[[5,"nghịch"]],"nghịch","nghịch ngợm","🤪"],["nh","nhich",[[1,"nhích"]],"nhích","nhúc nhích","🐛"],["ph","phich",[[1,"phích"]],"phích","phích nước","🫖"],["t","tich",[[1,"tích"]],"tích","tích trữ","📦"],["th","thich",[[1,"thích"]],"thích","thích thú","😊"],["x","xich",[[1,"xích"]],"xích","xích đu","🛝"]]],["ang",20,1,[["b","bang",[[0,"bang"],[2,"bàng"],[3,"bảng"]],"bàng","cây bàng","🌳"],["c","cang",[[2,"càng"],[3,"cảng"]],"càng","càng cua","🦀"],["ch","chang",[[0,"chang"],[2,"chàng"]],"chàng","chàng trai","👦"],["d","dang",[[0,"dang"],[1,"dáng"],[5,"dạng"]],"dạng","hình dạng","🔷"],["đ","đang",[[0,"đang"],[1,"đáng"],[2,"đàng"]],"đang","đang học","📚"],["gi","giang",[[0,"giang"],[1,"giáng"],[3,"giảng"]],"giảng","giảng bài","👩‍🏫"],["h","hang",[[0,"hang"],[2,"hàng"],[5,"hạng"]],"hang","hang động","🕳️"],["l","lang",[[0,"lang"],[1,"láng"],[2,"làng"],[4,"lãng"]],"làng","làng quê","🏘️"],["m","mang",[[0,"mang"],[1,"máng"],[2,"màng"],[3,"mảng"],[5,"mạng"]],"mang","mang ba lô","🎒"],["n","nang",[[0,"nang"],[2,"nàng"]],"nàng","nàng tiên","🧚"],["ng","ngang",[[0,"ngang"]],"ngang","ngang qua","↔️"],["nh","nhang",[[0,"nhang"],[2,"nhàng"]],"nhàng","nhẹ nhàng","🪶"],["qu","quang",[[0,"quang"],[1,"quáng"],[3,"quảng"]],"quảng","quảng trường","🏙️"],["r","rang",[[0,"rang"],[1,"ráng"],[5,"rạng"]],"rạng","rạng sáng","🌅"],["s","sang",[[0,"sang"],[1,"sáng"],[2,"sàng"],[3,"sảng"]],"sáng","buổi sáng","☀️"],["t","tang",[[0,"tang"],[2,"tàng"],[3,"tảng"]],"tảng","tảng đá","🪨"],["th","thang",[[0,"thang"],[1,"tháng"]],"thang","cầu thang","🪜"],["tr","trang",[[0,"trang"],[1,"tráng"],[2,"tràng"],[5,"trạng"]],"trang","trang sách","📖"],["v","vang",[[0,"vang"],[1,"váng"],[2,"vàng"]],"vàng","màu vàng","🟡"]]],["ăng",20,1,[["b","băng",[[0,"băng"],[2,"bằng"],[4,"bẵng"]],"băng","cục băng","🧊"],["c","căng",[[0,"căng"],[3,"cẳng"]],"căng","căng dây","🪢"],["ch","chăng",[[0,"chăng"],[3,"chẳng"],[5,"chặng"]],"chặng","chặng đường","🛣️"],["đ","đăng",[[0,"đăng"],[1,"đắng"],[2,"đằng"]],"đắng","mướp đắng","🥒"],["g","găng",[[0,"găng"],[1,"gắng"]],"găng","găng tay","🧤"],["gi","giăng",[[0,"giăng"],[2,"giằng"]],"giăng","giăng lưới","🕸️"],["h","hăng",[[0,"hăng"],[2,"hằng"]],"hăng","hăng hái","💪"],["l","lăng",[[0,"lăng"],[1,"lắng"],[5,"lặng"]],"lặng","yên lặng","🤫"],["m","măng",[[0,"măng"],[1,"mắng"]],"măng","măng tre","🎋"],["n","năng",[[0,"năng"],[1,"nắng"],[5,"nặng"]],"nắng","trời nắng","☀️"],["nh","nhăng",[[0,"nhăng"],[5,"nhặng"]],"nhặng","ruồi nhặng","🪰"],["ph","phăng",[[0,"phăng"],[3,"phẳng"]],"phẳng","phẳng lì","📏"],["qu","quăng",[[0,"quăng"]],"quăng","quăng bóng","⚾"],["r","răng",[[0,"răng"],[2,"rằng"]],"răng","hàm răng","🦷"],["t","tăng",[[0,"tăng"]],"tăng","tăng lên","📈"],["th","thăng",[[0,"thăng"],[1,"thắng"],[2,"thằng"],[3,"thẳng"]],"thẳng","thẳng hàng","👥"],["tr","trăng",[[0,"trăng"],[1,"trắng"]],"trăng","mặt trăng","🌕"],["v","văng",[[0,"văng"],[1,"vắng"],[2,"vằng"],[3,"vẳng"]],"vắng","đi vắng","🚶"],["x","xăng",[[0,"xăng"]],"xăng","xăng xe","⛽"]]],["âng",20,1,[["b","bâng",[[0,"bâng"]],"bâng","bâng khuâng","💭"],["d","dâng",[[0,"dâng"]],"dâng","dâng hoa","💐"],["l","lâng",[[0,"lâng"]],"lâng","lâng lâng","🎈"],["n","nâng",[[0,"nâng"]],"nâng","nâng tạ","🏋️"],["ng","ngâng",[[3,"ngẩng"]],"ngẩng","ngẩng đầu","🙆"],["t","tâng",[[0,"tâng"],[2,"tầng"]],"tầng","nhà tầng","🏢"],["v","vâng",[[0,"vâng"]],"vâng","vâng lời","🙏"]]],["ong",20,1,[["b","bong",[[0,"bong"],[1,"bóng"],[5,"bọng"]],"bóng","bóng bay","🎈"],["c","cong",[[0,"cong"],[2,"còng"]],"cong","cong cong","🌙"],["ch","chong",[[0,"chong"],[1,"chóng"],[2,"chòng"]],"chong","chong chóng","🌀"],["d","dong",[[0,"dong"],[2,"dòng"]],"dòng","dòng sông","🏞️"],["đ","đong",[[0,"đong"],[1,"đóng"],[5,"đọng"]],"đóng","đóng cửa","🚪"],["gi","giong",[[5,"giọng"]],"giọng","giọng hát","🎤"],["h","hong",[[0,"hong"],[1,"hóng"],[3,"hỏng"],[5,"họng"]],"họng","đau họng","🤒"],["l","long",[[0,"long"],[1,"lóng"],[2,"lòng"],[3,"lỏng"]],"lòng","lòng bàn tay","✋"],["m","mong",[[0,"mong"],[1,"móng"],[2,"mòng"],[3,"mỏng"],[5,"mọng"]],"móng","móng tay","💅"],["n","nong",[[0,"nong"],[1,"nóng"]],"nóng","trời nóng","🥵"],["ng","ngong",[[1,"ngóng"],[5,"ngọng"]],"ngóng","mong ngóng","👀"],["ph","phong",[[0,"phong"],[1,"phóng"],[2,"phòng"],[3,"phỏng"]],"phong","phong bì","✉️"],["r","rong",[[0,"rong"],[2,"ròng"]],"rong","rong biển","🌿"],["s","song",[[0,"song"],[1,"sóng"]],"sóng","sóng biển","🌊"],["th","thong",[[0,"thong"],[2,"thòng"]],"thong","thong thả","😌"],["tr","trong",[[0,"trong"],[2,"tròng"],[5,"trọng"]],"trong","bên trong","📦"],["v","vong",[[2,"vòng"],[4,"võng"],[5,"vọng"]],"vòng","vòng tròn","⭕"],["x","xong",[[0,"xong"]],"xong","xong rồi","✅"]]],["ông",20,1,[["b","bông",[[0,"bông"],[1,"bống"],[2,"bồng"],[3,"bổng"]],"bông","bông hồng","🌹"],["c","công",[[0,"công"],[1,"cống"],[2,"cồng"],[3,"cổng"],[5,"cộng"]],"công","con công","🦚"],["ch","chông",[[1,"chống"],[2,"chồng"]],"chồng","chồng sách","📚"],["d","dông",[[0,"dông"]],"dông","dông bão","⛈️"],["đ","đông",[[0,"đông"],[1,"đống"],[2,"đồng"],[5,"động"]],"đông","mùa đông","❄️"],["gi","giông",[[0,"giông"],[1,"giống"]],"giống","giống nhau","👯"],["h","hông",[[0,"hông"],[1,"hống"],[2,"hồng"],[3,"hổng"]],"hồng","màu hồng","🩷"],["kh","không",[[0,"không"],[1,"khống"],[3,"khổng"]],"khổng","khổng lồ","🐘"],["l","lông",[[0,"lông"],[2,"lồng"]],"lông","lông vũ","🪶"],["m","mông",[[0,"mông"],[1,"mống"],[2,"mồng"]],"mông","mênh mông","🌊"],["n","nông",[[0,"nông"],[2,"nồng"]],"nông","nông trại","🚜"],["ng","ngông",[[0,"ngông"],[2,"ngồng"],[4,"ngỗng"]],"ngỗng","con ngỗng","🪿"],["r","rông",[[0,"rông"],[1,"rống"],[2,"rồng"],[5,"rộng"]],"rồng","con rồng","🐲"],["s","sông",[[0,"sông"],[1,"sống"]],"sông","dòng sông","🏞️"],["t","tông",[[0,"tông"],[1,"tống"],[3,"tổng"]],"tổng","tổng cộng","➕"],["th","thông",[[0,"thông"],[1,"thống"]],"thông","cây thông","🌲"],["tr","trông",[[0,"trông"],[1,"trống"],[2,"trồng"]],"trống","cái trống","🥁"]]],["eng",20,0,[["k","keng",[[0,"keng"],[3,"kẻng"]],"kẻng","gõ kẻng","🛎️"],["l","leng",[[0,"leng"]],"leng","leng keng","🎵"],["r","reng",[[0,"reng"]],"reng","chuông reng","🔔"],["x","xeng",[[3,"xẻng"]],"xẻng","cái xẻng","🪏"]]],["ung",20,1,[["b","bung",[[0,"bung"],[1,"búng"],[2,"bùng"],[5,"bụng"]],"bụng","bụng đói","🍚"],["c","cung",[[0,"cung"],[1,"cúng"],[2,"cùng"],[3,"củng"]],"cung","cung trăng","🌙"],["ch","chung",[[0,"chung"],[1,"chúng"],[2,"chùng"]],"chung","chung tay","🤝"],["d","dung",[[0,"dung"],[2,"dùng"],[4,"dũng"],[5,"dụng"]],"dũng","dũng cảm","🦁"],["đ","đung",[[0,"đung"],[1,"đúng"],[2,"đùng"],[5,"đụng"]],"đúng","đúng rồi","✅"],["h","hung",[[0,"hung"],[2,"hùng"]],"hùng","hùng dũng","💪"],["kh","khung",[[0,"khung"],[2,"khùng"],[3,"khủng"]],"khung","khung tranh","🖼️"],["l","lung",[[0,"lung"],[1,"lúng"],[2,"lùng"],[4,"lũng"]],"lũng","thung lũng","🏞️"],["m","mung",[[0,"mung"],[2,"mùng"]],"mùng","cái mùng","🛏️"],["n","nung",[[0,"nung"],[4,"nũng"]],"nũng","nũng nịu","👶"],["nh","nhung",[[0,"nhung"],[1,"nhúng"]],"nhung","vải nhung","👗"],["ph","phung",[[0,"phung"],[1,"phúng"],[2,"phùng"],[5,"phụng"]],"phụng","chim phụng","🦚"],["r","rung",[[0,"rung"],[1,"rúng"],[2,"rùng"],[5,"rụng"]],"rụng","rụng lá","🍂"],["s","sung",[[0,"sung"],[1,"súng"],[2,"sùng"],[3,"sủng"]],"súng","bông súng","🪷"],["t","tung",[[0,"tung"],[1,"túng"],[2,"tùng"]],"tùng","cây tùng","🌲"],["th","thung",[[0,"thung"],[1,"thúng"],[2,"thùng"],[3,"thủng"]],"thúng","cái thúng","🧺"],["tr","trung",[[0,"trung"],[1,"trúng"],[2,"trùng"]],"trung","Trung thu","🥮"],["v","vung",[[0,"vung"],[2,"vùng"],[4,"vũng"]],"vùng","vùng quê","🏡"],["x","xung",[[0,"xung"]],"xung","xung quanh","🔄"]]],["ưng",20,1,[["b","bưng",[[0,"bưng"],[2,"bừng"]],"bưng","bưng bê","🍽️"],["c","cưng",[[0,"cưng"],[1,"cứng"]],"cưng","bé cưng","👶"],["ch","chưng",[[0,"chưng"],[1,"chứng"],[2,"chừng"]],"chừng","lưng chừng núi","⛰️"],["d","dưng",[[0,"dưng"],[2,"dừng"],[5,"dựng"]],"dừng","dừng lại","🛑"],["đ","đưng",[[1,"đứng"],[2,"đừng"],[5,"đựng"]],"đứng","đứng lên","🧍"],["g","gưng",[[2,"gừng"]],"gừng","củ gừng","🫚"],["h","hưng",[[0,"hưng"],[1,"hứng"],[2,"hừng"]],"hứng","hứng thú","🤩"],["l","lưng",[[0,"lưng"],[2,"lừng"],[3,"lửng"],[4,"lững"]],"lưng","lưng núi","🏔️"],["m","mưng",[[2,"mừng"]],"mừng","mừng tuổi","🧧"],["ng","ngưng",[[0,"ngưng"],[2,"ngừng"]],"ngừng","ngừng mưa","🌦️"],["nh","nhưng",[[0,"nhưng"]],"nhưng","nhưng mà","💬"],["r","rưng",[[0,"rưng"],[2,"rừng"]],"rừng","khu rừng","🌲"],["s","sưng",[[0,"sưng"],[2,"sừng"]],"sừng","sừng hươu","🦌"],["t","tưng",[[0,"tưng"],[2,"từng"]],"tưng","tưng bừng","🎉"],["tr","trưng",[[0,"trưng"],[1,"trứng"],[2,"trừng"]],"trứng","quả trứng","🥚"],["v","vưng",[[2,"vừng"]],"vừng","muối vừng","🧂"],["x","xưng",[[0,"xưng"],[1,"xứng"]],"xứng","xứng đáng","🏅"]]],["ia",21,1,[["b","bia",[[0,"bia"],[2,"bìa"],[5,"bịa"]],"bìa","bìa sách","📔"],["ch","chia",[[0,"chia"],[2,"chìa"]],"chìa","chìa khóa","🔑"],["đ","đia",[[5,"địa"]],"địa","địa cầu","🌍"],["n","nia",[[4,"nĩa"]],"nĩa","cái nĩa","🍴"],["ngh","nghia",[[4,"nghĩa"]],"nghĩa","ý nghĩa","💬"],["ph","phia",[[1,"phía"]],"phía","phía trước","➡️"],["r","ria",[[0,"ria"],[2,"rìa"]],"ria","râu ria","🥸"],["t","tia",[[0,"tia"],[1,"tía"],[3,"tỉa"]],"tia","tia nắng","☀️"],["th","thia",[[2,"thìa"]],"thìa","cái thìa","🥄"],["v","via",[[3,"vỉa"]],"vỉa","vỉa hè","🛣️"]]],["ua",21,1,[["b","bua",[[1,"búa"],[2,"bùa"]],"búa","cái búa","🔨"],["c","cua",[[0,"cua"],[3,"của"]],"cua","con cua","🦀"],["ch","chua",[[0,"chua"],[1,"chúa"],[2,"chùa"]],"chua","cà chua","🍅"],["đ","đua",[[0,"đua"],[2,"đùa"],[4,"đũa"]],"đũa","đôi đũa","🥢"],["kh","khua",[[0,"khua"]],"khua","khua nước","💦"],["l","lua",[[1,"lúa"],[2,"lùa"],[5,"lụa"]],"lúa","cây lúa","🌾"],["m","mua",[[0,"mua"],[1,"múa"],[2,"mùa"]],"mùa","mùa xuân","🌸"],["r","rua",[[2,"rùa"]],"rùa","con rùa","🐢"],["t","tua",[[0,"tua"],[1,"túa"]],"tua","tua rua","🎀"],["th","thua",[[0,"thua"],[2,"thùa"]],"thùa","thêu thùa","🧵"],["v","vua",[[0,"vua"]],"vua","nhà vua","👑"],["x","xua",[[0,"xua"]],"xua","xua tan","💨"]]],["ưa",21,1,[["c","cưa",[[0,"cưa"],[3,"cửa"],[5,"cựa"]],"cửa","cánh cửa","🚪"],["ch","chưa",[[0,"chưa"],[1,"chứa"],[4,"chữa"]],"chữa","sửa chữa","🔧"],["d","dưa",[[0,"dưa"],[1,"dứa"],[2,"dừa"]],"dứa","quả dứa","🍍"],["đ","đưa",[[0,"đưa"],[1,"đứa"]],"đứa","đứa trẻ","🧒"],["gi","giưa",[[4,"giữa"]],"giữa","ở giữa","⭕"],["h","hưa",[[1,"hứa"]],"hứa","hứa hẹn","🤙"],["l","lưa",[[1,"lứa"],[2,"lừa"],[3,"lửa"],[5,"lựa"]],"lửa","ngọn lửa","🔥"],["m","mưa",[[0,"mưa"]],"mưa","trời mưa","🌧️"],["n","nưa",[[1,"nứa"],[3,"nửa"]],"nửa","một nửa quả táo","🍎"],["ng","ngưa",[[1,"ngứa"],[3,"ngửa"],[5,"ngựa"]],"ngựa","con ngựa","🐴"],["nh","nhưa",[[5,"nhựa"]],"nhựa","ca nhựa","🥤"],["r","rưa",[[3,"rửa"]],"rửa","rửa tay","🧼"],["s","sưa",[[1,"sứa"],[3,"sửa"]],"sứa","con sứa","🪼"],["th","thưa",[[0,"thưa"],[2,"thừa"]],"thưa","thưa cô","🙋"],["tr","trưa",[[0,"trưa"]],"trưa","buổi trưa","☀️"],["v","vưa",[[2,"vừa"]],"vừa","vừa vặn","👕"],["x","xưa",[[0,"xưa"]],"xưa","ngày xưa","📜"]]],["iên",21,1,[["b","biên",[[0,"biên"],[1,"biến"],[3,"biển"]],"biển","bờ biển","🏖️"],["ch","chiên",[[0,"chiên"]],"chiên","chiên cá","🍳"],["d","diên",[[0,"diên"],[4,"diễn"],[5,"diện"]],"diễn","biểu diễn","🎭"],["đ","điên",[[0,"điên"],[2,"điền"],[3,"điển"],[5,"điện"]],"điện","điện thoại","📱"],["h","hiên",[[0,"hiên"],[1,"hiến"],[2,"hiền"],[3,"hiển"],[5,"hiện"]],"hiên","mái hiên","🏠"],["k","kiên",[[0,"kiên"],[1,"kiến"],[5,"kiện"]],"kiến","đàn kiến","🐜"],["kh","khiên",[[0,"khiên"],[1,"khiến"],[3,"khiển"]],"khiển","điều khiển","🎮"],["l","liên",[[0,"liên"],[2,"liền"]],"liền","liền mạch","🔄"],["m","miên",[[0,"miên"],[1,"miến"],[2,"miền"],[4,"miễn"]],"miến","sợi miến","🍜"],["n","niên",[[0,"niên"]],"niên","thiếu niên","🧒"],["ngh","nghiên",[[1,"nghiến"],[2,"nghiền"]],"nghiến","nghiến răng","🦷"],["nh","nhiên",[[0,"nhiên"]],"nhiên","tự nhiên","🌿"],["ph","phiên",[[0,"phiên"],[1,"phiến"],[2,"phiền"]],"phiến","phiến đá","🪨"],["t","tiên",[[0,"tiên"],[1,"tiến"],[2,"tiền"],[4,"tiễn"],[5,"tiện"]],"tiên","nàng tiên","🧚"],["th","thiên",[[0,"thiên"],[2,"thiền"],[5,"thiện"]],"thiên","thiên nhiên","🌳"],["v","viên",[[0,"viên"],[5,"viện"]],"viên","viên phấn","🖍️"],["x","xiên",[[0,"xiên"]],"xiên","xiên thịt","🍢"]]],["iêm",21,1,[["ch","chiêm",[[0,"chiêm"],[1,"chiếm"]],"chiếm","chiếm chỗ","🪑"],["d","diêm",[[0,"diêm"]],"diêm","bao diêm","🔥"],["đ","điêm",[[3,"điểm"]],"điểm","điểm mười","🔟"],["h","hiêm",[[1,"hiếm"]],"hiếm","hiếm có","💎"],["k","kiêm",[[0,"kiêm"],[1,"kiếm"]],"kiếm","tìm kiếm","🔍"],["kh","khiêm",[[0,"khiêm"]],"khiêm","khiêm tốn","🙏"],["l","liêm",[[0,"liêm"],[1,"liếm"],[2,"liềm"]],"liếm","liếm kem","🍦"],["n","niêm",[[0,"niêm"],[5,"niệm"]],"niệm","kỉ niệm","📸"],["t","tiêm",[[0,"tiêm"],[2,"tiềm"],[5,"tiệm"]],"tiệm","tiệm bánh","🧁"],["v","viêm",[[0,"viêm"]],"viêm","viêm họng","🤒"],["x","xiêm",[[0,"xiêm"]],"xiêm","hồng xiêm","🍈"]]],["iêc",21,1,[["b","biêc",[[1,"biếc"]],"biếc","xanh biếc","💙"],["ch","chiêc",[[1,"chiếc"]],"chiếc","chiếc xe","🚗"],["l","liêc",[[1,"liếc"]],"liếc","liếc nhìn","👀"],["t","tiêc",[[1,"tiếc"],[5,"tiệc"]],"tiệc","bữa tiệc","🎉"],["th","thiêc",[[1,"thiếc"]],"thiếc","hộp thiếc","🥫"],["v","viêc",[[5,"việc"]],"việc","việc nhà","🧹"],["x","xiêc",[[1,"xiếc"]],"xiếc","xem xiếc","🎪"]]],["iêu",22,1,[["b","biêu",[[1,"biếu"],[3,"biểu"]],"biếu","biếu quà","🎁"],["ch","chiêu",[[0,"chiêu"],[1,"chiếu"],[2,"chiều"]],"chiều","buổi chiều","🌇"],["d","diêu",[[2,"diều"]],"diều","cánh diều","🪁"],["đ","điêu",[[0,"điêu"],[1,"điếu"],[2,"điều"]],"điều","điều hòa","❄️"],["h","hiêu",[[1,"hiếu"],[3,"hiểu"],[5,"hiệu"]],"hiệu","huy hiệu","🏅"],["k","kiêu",[[0,"kiêu"],[2,"kiều"],[3,"kiểu"]],"kiểu","kiểu tóc","💇"],["kh","khiêu",[[0,"khiêu"],[1,"khiếu"]],"khiêu","khiêu vũ","💃"],["l","liêu",[[0,"liêu"],[2,"liều"],[4,"liễu"],[5,"liệu"]],"liễu","cây liễu","🌳"],["n","niêu",[[0,"niêu"]],"niêu","cái niêu","🍲"],["nh","nhiêu",[[0,"nhiêu"]],"nhiêu","bao nhiêu","❓"],["ph","phiêu",[[0,"phiêu"],[1,"phiếu"]],"phiếu","phiếu bé ngoan","🎫"],["r","riêu",[[0,"riêu"]],"riêu","riêu cua","🦀"],["s","siêu",[[0,"siêu"]],"siêu","siêu nhân","🦸"],["t","tiêu",[[0,"tiêu"],[2,"tiều"],[3,"tiểu"]],"tiêu","chuối tiêu","🍌"],["th","thiêu",[[0,"thiêu"],[1,"thiếu"],[5,"thiệu"]],"thiếu","thiếu nhi","🧒"],["tr","triêu",[[2,"triều"]],"triều","thủy triều","🌊"],["x","xiêu",[[0,"xiêu"]],"xiêu","xiêu vẹo","🏚️"]]],["iêt",22,1,[["b","biêt",[[1,"biết"],[5,"biệt"]],"biết","biết chữ","📖"],["kh","khiêt",[[1,"khiết"]],"khiết","tinh khiết","💧"],["l","liêt",[[5,"liệt"]],"liệt","liệt kê","📝"],["m","miêt",[[1,"miết"],[5,"miệt"]],"miết","mải miết","🎨"],["s","siêt",[[1,"siết"]],"siết","siết chặt","🤗"],["t","tiêt",[[1,"tiết"]],"tiết","tiết học","🏫"],["th","thiêt",[[1,"thiết"],[5,"thiệt"]],"thiết","thân thiết","👭"],["v","viêt",[[1,"viết"]],"viết","viết chữ","✏️"]]],["iêng",22,1,[["b","biêng",[[0,"biêng"],[1,"biếng"]],"biếng","lười biếng","😴"],["ch","chiêng",[[0,"chiêng"]],"chiêng","cồng chiêng","🥁"],["gi","giêng",[[1,"giếng"]],"giếng","cái giếng","🪣"],["k","kiêng",[[0,"kiêng"],[2,"kiềng"]],"kiềng","kiềng ba chân","🍲"],["kh","khiêng",[[0,"khiêng"]],"khiêng","khiêng đồ","📦"],["l","liêng",[[0,"liêng"],[5,"liệng"]],"liệng","bay liệng","🦅"],["m","miêng",[[1,"miếng"],[5,"miệng"]],"miệng","cái miệng","👄"],["ngh","nghiêng",[[0,"nghiêng"]],"nghiêng","nghiêng đầu","🙆"],["r","riêng",[[0,"riêng"],[2,"riềng"]],"riềng","củ riềng","🫚"],["s","siêng",[[0,"siêng"]],"siêng","siêng năng","💪"],["t","tiêng",[[1,"tiếng"]],"tiếng","tiếng Việt","🇻🇳"],["th","thiêng",[[0,"thiêng"]],"thiêng","thiêng liêng","🕯️"],["v","viêng",[[1,"viếng"]],"viếng","viếng thăm","💐"]]],["uôi",23,1,[["b","buôi",[[3,"buổi"]],"buổi","buổi sáng","☀️"],["c","cuôi",[[5,"cuội"]],"cuội","chú Cuội","🌕"],["ch","chuôi",[[0,"chuôi"],[1,"chuối"],[2,"chuồi"],[4,"chuỗi"]],"chuối","quả chuối","🍌"],["đ","đuôi",[[0,"đuôi"],[1,"đuối"],[3,"đuổi"]],"đuôi","cái đuôi","🐒"],["m","muôi",[[1,"muối"],[5,"muội"]],"muối","gói muối","🧂"],["n","nuôi",[[0,"nuôi"],[1,"nuối"]],"nuôi","nuôi mèo","🐱"],["ng","nguôi",[[5,"nguội"]],"nguội","cơm nguội","🍚"],["s","suôi",[[1,"suối"]],"suối","khe suối","🏞️"],["t","tuôi",[[3,"tuổi"]],"tuổi","tuổi thơ","🧒"],["x","xuôi",[[0,"xuôi"]],"xuôi","xuôi dòng","🛶"]]],["uôn",23,1,[["b","buôn",[[0,"buôn"],[2,"buồn"]],"buồn","buồn ngủ","😴"],["c","cuôn",[[1,"cuốn"],[2,"cuồn"],[5,"cuộn"]],"cuốn","bánh cuốn","🌯"],["kh","khuôn",[[0,"khuôn"]],"khuôn","khuôn mặt","😊"],["l","luôn",[[0,"luôn"],[2,"luồn"]],"luồn","luồn qua vòng","⭕"],["m","muôn",[[0,"muôn"],[1,"muốn"],[5,"muộn"]],"muộn","đi muộn","⏰"],["ng","nguôn",[[2,"nguồn"]],"nguồn","đầu nguồn","🏞️"],["s","suôn",[[0,"suôn"]],"suôn","suôn sẻ","🍀"],["t","tuôn",[[0,"tuôn"]],"tuôn","tuôn chảy","💧"]]],["uông",23,1,[["b","buông",[[0,"buông"],[2,"buồng"]],"buồng","buồng chuối","🍌"],["c","cuông",[[1,"cuống"],[2,"cuồng"]],"cuống","luống cuống","😵"],["ch","chuông",[[0,"chuông"],[2,"chuồng"]],"chuông","cái chuông","🔔"],["l","luông",[[1,"luống"],[2,"luồng"]],"luồng","luồng gió","🌬️"],["m","muông",[[1,"muống"]],"muống","rau muống","🥬"],["n","nuông",[[0,"nuông"]],"nuông","nuông chiều","🤗"],["r","ruông",[[2,"ruồng"],[5,"ruộng"]],"ruộng","ruộng lúa","🌾"],["t","tuông",[[2,"tuồng"]],"tuồng","vở tuồng","🎭"],["v","vuông",[[0,"vuông"]],"vuông","hình vuông","🟦"],["x","xuông",[[1,"xuống"],[2,"xuồng"]],"xuống","đi xuống cầu thang","🪜"]]],["uôc",23,1,[["b","buôc",[[5,"buộc"]],"buộc","buộc dây","🪢"],["c","cuôc",[[1,"cuốc"],[5,"cuộc"]],"cuốc","cuốc đất","🪏"],["đ","đuôc",[[1,"đuốc"]],"đuốc","ngọn đuốc","🔥"],["g","guôc",[[1,"guốc"]],"guốc","đôi guốc","🩴"],["l","luôc",[[5,"luộc"]],"luộc","luộc trứng","🥚"],["r","ruôc",[[1,"ruốc"]],"ruốc","ruốc thịt","🍚"],["th","thuôc",[[1,"thuốc"],[5,"thuộc"]],"thuộc","thuộc bài","📖"]]],["uôt",23,1,[["b","buôt",[[1,"buốt"]],"buốt","lạnh buốt","🥶"],["ch","chuôt",[[1,"chuốt"],[5,"chuột"]],"chuột","con chuột","🐭"],["m","muôt",[[1,"muốt"]],"muốt","trắng muốt","⚪"],["n","nuôt",[[1,"nuốt"],[5,"nuột"]],"nuốt","nuốt cơm","🍚"],["r","ruôt",[[5,"ruột"]],"ruột","ruột bánh","🍞"],["s","suôt",[[1,"suốt"]],"suốt","suốt ngày","☀️"],["t","tuôt",[[1,"tuốt"],[5,"tuột"]],"tuốt","tuốt lá","🌿"],["v","vuôt",[[1,"vuốt"],[5,"vuột"]],"vuốt","vuốt mèo","🐱"]]],["ươi",24,1,[["b","bươi",[[0,"bươi"],[3,"bưởi"]],"bưởi","quả bưởi","🍊"],["c","cươi",[[2,"cười"],[4,"cưỡi"]],"cười","nụ cười","😊"],["d","dươi",[[1,"dưới"]],"dưới","ở dưới","⬇️"],["l","lươi",[[1,"lưới"],[2,"lười"],[4,"lưỡi"]],"lưới","lưới cá","🎣"],["m","mươi",[[0,"mươi"],[2,"mười"]],"mười","điểm mười","🔟"],["ng","ngươi",[[2,"người"]],"người","mọi người","👥"],["r","rươi",[[0,"rươi"],[1,"rưới"],[2,"rười"]],"rưới","rưới nước","💧"],["s","sươi",[[3,"sưởi"]],"sưởi","lò sưởi","🔥"],["t","tươi",[[0,"tươi"],[1,"tưới"]],"tưới","tưới cây","🌱"]]],["ươc",24,1,[["b","bươc",[[1,"bước"]],"bước","bước chân","👣"],["đ","đươc",[[5,"được"]],"được","được rồi","✅"],["l","lươc",[[5,"lược"]],"lược","cái lược","🪮"],["n","nươc",[[1,"nước"]],"nước","nước uống","💧"],["ng","ngươc",[[5,"ngược"]],"ngược","ngược lại","↩️"],["ph","phươc",[[1,"phước"]],"phước","phúc phước","🍀"],["r","rươc",[[1,"rước"]],"rước","rước đèn","🏮"],["t","tươc",[[1,"tước"]],"tước","tước vỏ","🍌"],["th","thươc",[[1,"thước"]],"thước","thước kẻ","📏"],["tr","trươc",[[1,"trước"]],"trước","phía trước","➡️"],["x","xươc",[[1,"xước"]],"xước","xước da","🩹"]]],["ươt",24,1,[["l","lươt",[[1,"lướt"],[5,"lượt"]],"lướt","lướt sóng","🏄"],["m","mươt",[[5,"mượt"]],"mượt","tóc mượt","💇"],["r","rươt",[[5,"rượt"]],"rượt","rượt đuổi","🏃"],["s","sươt",[[1,"sướt"]],"sướt","sướt mướt","😭"],["tr","trươt",[[5,"trượt"]],"trượt","cầu trượt","🛝"],["v","vươt",[[5,"vượt"]],"vượt","vượt qua suối","🏞️"]]],["ươn",24,0,[["l","lươn",[[0,"lươn"],[5,"lượn"]],"lượn","bướm lượn","🦋"],["m","mươn",[[5,"mượn"]],"mượn","mượn sách","📚"],["s","sươn",[[2,"sườn"]],"sườn","sườn đồi","⛰️"],["v","vươn",[[0,"vươn"],[2,"vườn"],[5,"vượn"]],"vườn","vườn hoa","🌻"]]],["ương",24,1,[["b","bương",[[1,"bướng"]],"bướng","bướng bỉnh","😤"],["c","cương",[[0,"cương"],[2,"cường"]],"cương","dây cương","🐴"],["ch","chương",[[0,"chương"],[1,"chướng"],[3,"chưởng"]],"chướng","chướng ngại","🚧"],["d","dương",[[0,"dương"],[4,"dưỡng"]],"dương","vầng dương","☀️"],["đ","đương",[[0,"đương"],[2,"đường"]],"đường","con đường","🛣️"],["g","gương",[[0,"gương"],[5,"gượng"]],"gương","soi gương","🪞"],["gi","giương",[[0,"giương"],[2,"giường"]],"giường","giường ngủ","🛏️"],["h","hương",[[0,"hương"],[1,"hướng"],[3,"hưởng"]],"hương","hương thơm","🌹"],["l","lương",[[0,"lương"],[2,"lường"],[4,"lưỡng"],[5,"lượng"]],"lường","đo lường","📏"],["m","mương",[[0,"mương"],[2,"mường"]],"mương","con mương","🏞️"],["n","nương",[[0,"nương"],[1,"nướng"]],"nướng","nướng bánh","🍞"],["ng","ngương",[[4,"ngưỡng"],[5,"ngượng"]],"ngượng","ngượng ngùng","🙈"],["nh","nhương",[[2,"nhường"]],"nhường","nhường bạn","🤝"],["ph","phương",[[0,"phương"],[2,"phường"],[5,"phượng"]],"phượng","cây phượng","🌺"],["r","rương",[[0,"rương"]],"rương","cái rương","📦"],["s","sương",[[0,"sương"],[1,"sướng"]],"sương","sương sớm","🌫️"],["t","tương",[[0,"tương"],[1,"tướng"],[2,"tường"],[3,"tưởng"],[5,"tượng"]],"tưởng","tưởng tượng","💭"],["th","thương",[[0,"thương"],[2,"thường"],[3,"thưởng"]],"thưởng","phần thưởng","🏆"],["tr","trương",[[0,"trương"],[2,"trường"],[3,"trưởng"]],"trường","trường học","🏫"],["v","vương",[[0,"vương"],[1,"vướng"]],"vương","vương miện","👑"],["x","xương",[[0,"xương"],[1,"xướng"],[3,"xưởng"]],"xương","xương cá","🦴"]]],["ươm",24,0,[["b","bươm",[[1,"bướm"]],"bướm","con bướm","🦋"],["l","lươm",[[5,"lượm"]],"lượm","lượm vỏ sò","🐚"]]],["ươu",24,0,[["h","hươu",[[0,"hươu"]],"hươu","hươu sao","🦌"],["kh","khươu",[[1,"khướu"]],"khướu","chim khướu","🐦"]]],["oa",25,1,[["đ","đoa",[[1,"đóa"]],"đóa","đóa hoa","🌸"],["h","hoa",[[0,"hoa"],[1,"hóa"],[2,"hòa"],[3,"hỏa"],[5,"họa"]],"hoa","bông hoa","🌺"],["kh","khoa",[[0,"khoa"],[1,"khóa"]],"khóa","chìa khóa","🔑"],["l","loa",[[0,"loa"],[1,"lóa"],[2,"lòa"]],"loa","cái loa","📢"],["nh","nhoa",[[2,"nhòa"]],"nhòa","nhòa đi","🌫️"],["t","toa",[[0,"toa"],[2,"tòa"],[3,"tỏa"]],"toa","toa tàu","🚂"],["th","thoa",[[0,"thoa"],[3,"thỏa"]],"thỏa","thỏa thích","😊"],["x","xoa",[[0,"xoa"],[1,"xóa"],[2,"xòa"]],"xoa","xoa đầu","🤗"]]],["oe",25,1,[["ch","choe",[[2,"chòe"]],"chòe","chim chích chòe","🐦"],["h","hoe",[[0,"hoe"],[2,"hòe"]],"hòe","cây hòe","🌳"],["kh","khoe",[[0,"khoe"],[1,"khóe"],[3,"khỏe"]],"khỏe","sức khỏe","💪"],["l","loe",[[0,"loe"],[1,"lóe"],[2,"lòe"]],"lóe","lóe sáng","✨"],["ng","ngoe",[[0,"ngoe"]],"ngoe","ngoe nguẩy","🐛"],["nh","nhoe",[[2,"nhòe"]],"nhòe","mực nhòe","🖋️"],["t","toe",[[0,"toe"],[1,"tóe"]],"toe","toe toét","😁"],["x","xoe",[[0,"xoe"],[2,"xòe"]],"xòe","xòe tay","✋"]]],["oai",25,1,[["h","hoai",[[2,"hoài"]],"hoài","hoài niệm","💭"],["kh","khoai",[[0,"khoai"],[1,"khoái"]],"khoai","củ khoai","🍠"],["l","loai",[[2,"loài"],[5,"loại"]],"loài","loài vật","🐾"],["ng","ngoai",[[2,"ngoài"],[5,"ngoại"]],"ngoại","bà ngoại","👵"],["th","thoai",[[0,"thoai"],[3,"thoải"],[5,"thoại"]],"thoại","điện thoại","📱"],["x","xoai",[[2,"xoài"]],"xoài","quả xoài","🥭"]]],["oan",25,1,[["đ","đoan",[[0,"đoan"],[1,"đoán"],[2,"đoàn"],[5,"đoạn"]],"đoàn","đoàn tàu","🚂"],["h","hoan",[[0,"hoan"],[1,"hoán"],[2,"hoàn"],[4,"hoãn"]],"hoan","hoan hô","👏"],["kh","khoan",[[0,"khoan"],[1,"khoán"],[3,"khoản"]],"khoan","giếng khoan","🪣"],["l","loan",[[0,"loan"],[5,"loạn"]],"loan","loan tin","📣"],["ng","ngoan",[[0,"ngoan"]],"ngoan","bé ngoan","⭐"],["t","toan",[[0,"toan"],[1,"toán"],[2,"toàn"]],"toán","học toán","🔢"]]],["oac",25,0,[["h","hoac",[[1,"hoác"]],"hoác","mở hoác","🚪"],["kh","khoac",[[1,"khoác"]],"khoác","áo khoác","🧥"],["ng","ngoac",[[1,"ngoác"]],"ngoác","ngoác miệng","😮"],["t","toac",[[1,"toác"],[5,"toạc"]],"toạc","rách toạc","👕"],["x","xoac",[[5,"xoạc"]],"xoạc","xoạc chân","🤸"]]],["oat",25,1,[["đ","đoat",[[5,"đoạt"]],"đoạt","đoạt giải","🏆"],["h","hoat",[[5,"hoạt"]],"hoạt","hoạt hình","📺"],["kh","khoat",[[1,"khoát"]],"khoát","khoát tay","👋"],["l","loat",[[5,"loạt"]],"loạt","hàng loạt","👥"],["s","soat",[[1,"soát"]],"soát","soát vé","🎫"],["t","toat",[[1,"toát"]],"toát","toát mồ hôi","💦"],["th","thoat",[[1,"thoát"],[5,"thoạt"]],"thoát","thoát ra ngoài","🏃"]]],["oang",26,1,[["ch","choang",[[0,"choang"],[1,"choáng"],[2,"choàng"]],"choáng","choáng váng","😵"],["h","hoang",[[0,"hoang"],[2,"hoàng"],[3,"hoảng"]],"hoàng","hoàng hôn","🌇"],["kh","khoang",[[0,"khoang"],[1,"khoáng"],[3,"khoảng"]],"khoang","khoang tàu","🚂"],["l","loang",[[0,"loang"],[1,"loáng"],[5,"loạng"]],"loang","loang màu","🎨"],["th","thoang",[[0,"thoang"],[1,"thoáng"],[3,"thoảng"]],"thoang","thoang thoảng","🌸"],["t","toang",[[0,"toang"],[1,"toáng"]],"toang","mở toang cửa","🚪"],["x","xoang",[[0,"xoang"]],"xoang","xoang mũi","👃"]]],["oanh",26,0,[["kh","khoanh",[[0,"khoanh"],[3,"khoảnh"]],"khoanh","khoanh tay","🙆"],["l","loanh",[[0,"loanh"]],"loanh","loanh quanh","🔄"],["x","xoanh",[[2,"xoành"]],"xoành","xoành xoạch","🔊"]]],["oăn",26,0,[["kh","khoăn",[[0,"khoăn"],[1,"khoắn"]],"khoăn","băn khoăn","🤔"],["th","thoăn",[[0,"thoăn"]],"thoăn","thoăn thoắt","🏃"],["x","xoăn",[[0,"xoăn"],[1,"xoắn"]],"xoăn","tóc xoăn","💇"]]],["oăt",26,0,[["ch","choăt",[[1,"choắt"]],"choắt","loắt choắt","🧒"],["h","hoăt",[[1,"hoắt"]],"hoắt","nhọn hoắt","✏️"],["l","loăt",[[1,"loắt"]],"loắt","loắt choắt","🐜"],["ng","ngoăt",[[1,"ngoắt"],[5,"ngoặt"]],"ngoặt","ngoặt trái","↩️"],["th","thoăt",[[1,"thoắt"]],"thoắt","thoăn thoắt","🏃"]]],["oăng",26,0,[["h","hoăng",[[4,"hoẵng"]],"hoẵng","con hoẵng","🦌"],["l","loăng",[[2,"loằng"]],"loằng","loằng ngoằng","🌀"],["ng","ngoăng",[[2,"ngoằng"]],"ngoằng","dài ngoằng","🐍"]]],["uê",27,0,[["h","huê",[[1,"huế"],[2,"huề"],[5,"huệ"]],"huệ","hoa huệ","🌼"],["th","thuê",[[0,"thuê"],[1,"thuế"]],"thuê","thuê nhà","🏠"],["t","tuê",[[1,"tuế"],[5,"tuệ"]],"tuệ","trí tuệ","🧠"],["x","xuê",[[2,"xuề"]],"xuề","xuề xòa","😌"]]],["uy",27,1,[["d","duy",[[0,"duy"]],"duy","duy nhất","⭐"],["h","huy",[[0,"huy"],[3,"hủy"]],"huy","huy hiệu","🏅"],["kh","khuy",[[0,"khuy"],[5,"khụy"]],"khuy","khuy áo","🔘"],["l","luy",[[4,"lũy"],[5,"lụy"]],"lũy","lũy tre","🎋"],["ng","nguy",[[0,"nguy"]],"nguy","nguy hiểm","⚠️"],["s","suy",[[0,"suy"]],"suy","suy nghĩ","🤔"],["t","tuy",[[0,"tuy"],[2,"tùy"],[3,"tủy"]],"tùy","tùy bạn chọn","🤝"],["th","thuy",[[1,"thúy"],[2,"thùy"],[3,"thủy"]],"thủy","tàu thủy","🚢"],["tr","truy",[[0,"truy"]],"truy","truy tìm","🔍"]]],["uân",27,1,[["ch","chuân",[[3,"chuẩn"]],"chuẩn","chuẩn bị","🎒"],["h","huân",[[0,"huân"],[1,"huấn"]],"huấn","huấn luyện","🏃"],["kh","khuân",[[0,"khuân"]],"khuân","khuân đồ","📦"],["l","luân",[[0,"luân"],[3,"luẩn"],[5,"luận"]],"luân","luân phiên","🔄"],["nh","nhuân",[[5,"nhuận"]],"nhuận","năm nhuận","📅"],["t","tuân",[[0,"tuân"],[1,"tuấn"],[2,"tuần"]],"tuần","một tuần","🗓️"],["th","thuân",[[2,"thuần"],[5,"thuận"]],"thuận","thuận lợi","🍀"],["x","xuân",[[0,"xuân"]],"xuân","mùa xuân","🌸"]]],["uyên",27,1,[["ch","chuyên",[[0,"chuyên"],[1,"chuyến"],[2,"chuyền"],[3,"chuyển"],[5,"chuyện"]],"chuyện","kể chuyện","📚"],["d","duyên",[[0,"duyên"]],"duyên","duyên dáng","🌸"],["h","huyên",[[0,"huyên"],[2,"huyền"],[5,"huyện"]],"huyền","huyền thoại","🐲"],["kh","khuyên",[[0,"khuyên"],[1,"khuyến"]],"khuyên","khuyên bảo","💬"],["l","luyên",[[1,"luyến"],[5,"luyện"]],"luyện","luyện tập","💪"],["ng","nguyên",[[0,"nguyên"],[5,"nguyện"]],"nguyên","nguyên vẹn","🎁"],["qu","quyên",[[3,"quyển"]],"quyển","quyển sách","📖"],["t","tuyên",[[0,"tuyên"],[1,"tuyến"],[3,"tuyển"]],"tuyến","tuyến đường","🛣️"],["th","thuyên",[[0,"thuyên"],[2,"thuyền"]],"thuyền","con thuyền","⛵"],["tr","truyên",[[2,"truyền"]],"truyền","truyền tin","📣"],["x","xuyên",[[0,"xuyên"],[1,"xuyến"]],"xuyến","vòng xuyến","📿"]]],["uât",27,0,[["kh","khuât",[[1,"khuất"]],"khuất","khuất sau núi","⛰️"],["l","luât",[[5,"luật"]],"luật","luật lệ","📜"],["s","suât",[[1,"suất"]],"suất","năng suất","📈"],["th","thuât",[[5,"thuật"]],"thuật","võ thuật","🥋"],["x","xuât",[[1,"xuất"]],"xuất","xuất phát","🏁"]]],["uyêt",27,0,[["d","duyêt",[[5,"duyệt"]],"duyệt","duyệt binh","🎺"],["kh","khuyêt",[[1,"khuyết"]],"khuyết","trăng khuyết","🌙"],["ng","nguyêt",[[5,"nguyệt"]],"nguyệt","ánh nguyệt","🌕"],["t","tuyêt",[[1,"tuyết"],[5,"tuyệt"]],"tuyết","tuyết trắng","❄️"],["th","thuyêt",[[1,"thuyết"]],"thuyết","thuyết trình","🎤"]]]];
 /* ============================================================
@@ -6774,11 +6894,11 @@ var CHU_HOA = [
   /* --- giống nhau, chỉ to nhỏ: cho bé nhỏ chơi trước --- */
   { hoa: "C", thuong: "c", ten: "cờ",  muc: "giong", viDu: "cá",    emoji: "🐟" },
   { hoa: "O", thuong: "o", ten: "o",   muc: "giong", viDu: "ong",   emoji: "🐝" },
-  { hoa: "S", thuong: "s", ten: "sờ",  muc: "giong", viDu: "sao",   emoji: "⭐" },
+  { hoa: "S", thuong: "s", ten: "sờ nặng",  muc: "giong", viDu: "sao",   emoji: "⭐" },
   { hoa: "U", thuong: "u", ten: "u",   muc: "giong", viDu: "uống nước", emoji: "💧" },
   { hoa: "V", thuong: "v", ten: "vờ",  muc: "giong", viDu: "voi",   emoji: "🐘" },
-  { hoa: "X", thuong: "x", ten: "xờ",  muc: "giong", viDu: "xe",    emoji: "🚗" },
-  { hoa: "K", thuong: "k", ten: "cờ",  muc: "giong", viDu: "kẹo",   emoji: "🍬" },
+  { hoa: "X", thuong: "x", ten: "xờ nhẹ",  muc: "giong", viDu: "xe",    emoji: "🚗" },
+  { hoa: "K", thuong: "k", ten: "ca",  muc: "giong", viDu: "kẹo",   emoji: "🍬" },
   { hoa: "P", thuong: "p", ten: "pờ",  muc: "giong", viDu: "pin",   emoji: "🔋" },
   { hoa: "Z", thuong: "z", ten: "dét", muc: "giong", khach: true, viDu: "", emoji: "",
     ghiChu: "Z không thuộc bảng chữ cái tiếng Việt. Tôi để sẵn ở đây nhưng giao diện KHÔNG nên hiện trong trò nối chính; chỉ dùng nếu Linh muốn một ô \"chữ khách\" cho bé đỡ thắc mắc khi thấy trên bàn phím. Xóa dòng này cũng không ảnh hưởng gì khác." },
@@ -6795,7 +6915,7 @@ var CHU_HOA = [
   { hoa: "L", thuong: "l", ten: "lờ",  muc: "khac", viDu: "lá",    emoji: "🍃" },
   { hoa: "M", thuong: "m", ten: "mờ",  muc: "khac", viDu: "mèo",   emoji: "🐱" },
   { hoa: "N", thuong: "n", ten: "nờ",  muc: "khac", viDu: "nước",  emoji: "💧" },
-  { hoa: "Q", thuong: "q", ten: "cờ",  muc: "khac", viDu: "quả táo", emoji: "🍎",
+  { hoa: "Q", thuong: "q", ten: "cu",  muc: "khac", viDu: "quả táo", emoji: "🍎",
     ghiChu: "q không đứng một mình trong tiếng Việt, luôn đi với u thành qu. Ví dụ cố ý là \"quả\" để bé không đi tìm tiếng bắt đầu bằng q trơn." },
   { hoa: "R", thuong: "r", ten: "rờ",  muc: "khac", viDu: "rùa",   emoji: "🐢" },
   { hoa: "T", thuong: "t", ten: "tờ",  muc: "khac", viDu: "táo",   emoji: "🍎" },
@@ -6818,13 +6938,13 @@ var CHU_HOA = [
 var CHU_GHEP_HOA = [
   { hoa: "Ch",  thuong: "ch",  ten: "chờ",  viDu: "Chó",   emoji: "🐶" },
   { hoa: "Gh",  thuong: "gh",  ten: "gờ kép", viDu: "Ghế", emoji: "🪑" },
-  { hoa: "Gi",  thuong: "gi",  ten: "giờ",  viDu: "Gió",   emoji: "🌬️" },
+  { hoa: "Gi",  thuong: "gi",  ten: "di",  viDu: "Gió",   emoji: "🌬️" },
   { hoa: "Kh",  thuong: "kh",  ten: "khờ",  viDu: "Khỉ",   emoji: "🐵" },
   { hoa: "Ng",  thuong: "ng",  ten: "ngờ",  viDu: "Ngô",   emoji: "🌽" },
   { hoa: "Ngh", thuong: "ngh", ten: "ngờ kép", viDu: "Nghé", emoji: "🐃" },
   { hoa: "Nh",  thuong: "nh",  ten: "nhờ",  viDu: "Nhà",   emoji: "🏠" },
   { hoa: "Ph",  thuong: "ph",  ten: "phờ",  viDu: "Phở",   emoji: "🍜" },
-  { hoa: "Qu",  thuong: "qu",  ten: "cờ",   viDu: "Quả",   emoji: "🍎" },
+  { hoa: "Qu",  thuong: "qu",  ten: "quờ",   viDu: "Quả",   emoji: "🍎" },
   { hoa: "Th",  thuong: "th",  ten: "thờ",  viDu: "Thỏ",   emoji: "🐰" },
   { hoa: "Tr",  thuong: "tr",  ten: "trờ",  viDu: "Trâu",  emoji: "🐃" }
 ];
@@ -8456,7 +8576,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
       body.appendChild(tableLegend());
       body.appendChild(buildDiagram(tableCons, {
         rowListen:true,
-        onLeft:function(){ speak(spokenInitName(tableCons) + ". " + ((TABLE_PICS[tableCons]||[])[1]||""), 0.8); },
+        onLeft:function(){ speak(spokenInitAlone(tableCons, (TABLE_PICS[tableCons]||[])[1]||""), 0.8); },
         onSyllable:function(syl){ tableSyllableTap(syl); }
       }));
       var n = document.createElement("p"); n.className = "blank-note"; n.innerHTML = "💡 " + BLANK_NOTE;
@@ -8660,9 +8780,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
       if(isReadMode()){ speak(syl); return; }
       /* gì / giếng / quyển: đọc theo tổ hợp bé vừa ghép, không tách lại */
       if(isClosedRhyme(t.van)){
-        speakChain([spokenInitName(t.amDau), applyTone(t.van, tone || 1), syl], 0.4); return;
+        speakChain([spokenInitName(t.amDau), spokenRhyme(applyTone(t.van, tone || 1)), syl], 0.4); return;
       }
-      var parts = [spokenInitName(t.amDau), t.van, t.goc];
+      /* quyển: âm qu đã chứa u rồi nên vần nói là "yên", không đọc u hai lần */
+      var vanNoi = (t.amDau === "qu" && t.van.charAt(0) === "u") ? t.van.slice(1) : t.van;
+      var parts = [spokenInitName(t.amDau), spokenRhyme(vanNoi), t.goc];
       if(tone) parts.push(TONE_NAMES[tone], syl);
       speakChain(parts, 0.4);
     }
@@ -9762,12 +9884,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
         note("Bảng chữ cái tiếng Việt có <b>29 chữ</b>: 17 phụ âm đơn ở đây và 12 nguyên âm. Chạm từng thẻ để nghe tên chữ và ví dụ.");
         var g = grid();
         CONSONANTS.filter(function(c){ return c[0].length === 1; }).forEach(function(c){
-          g.appendChild(letterCard(c[0], c[1], "ví dụ: " + c[2], spokenInitName(c[0]) + ". " + c[2].replace(/\s?[^\w\sà-ỹÀ-Ỹ]/gu,"")));
+          g.appendChild(letterCard(c[0], c[1], "ví dụ: " + c[2], spokenInitAlone(c[0], c[2].replace(/\s?[^\w\sà-ỹÀ-Ỹ]/gu,""))));
         });
       } else if(lettersTab === "dig"){
         note("Có <b>11 chữ ghép</b>: hai hoặc ba chữ viết liền nhau nhưng chỉ đọc thành <b>một âm</b> duy nhất. Chạm để nghe Gấu đọc cả âm ghép một lần.");
         var g2 = grid();
-        DIGRAPHS.forEach(function(d){ g2.appendChild(letterCard(d[0], d[1], "ví dụ: " + d[2], spokenInitName(d[0]), "digraph")); });
+        DIGRAPHS.forEach(function(d){ g2.appendChild(letterCard(d[0], d[1], "ví dụ: " + d[2], spokenInitAlone(d[0], d[2].replace(/\s?[^\w\sà-ỹÀ-Ỹ]/gu,"")), "digraph")); });
       } else if(lettersTab === "vow"){
         note("12 nguyên âm đơn, kể cả <b>y</b>. Ba nguyên âm đôi chính là <b>iê, uô, ươ</b> — cuối tiếng chúng viết thành <b>ia, ua, ưa</b>.");
         var g3 = grid();
@@ -10209,6 +10331,163 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
       syllableGroupsFor:syllableGroupsFor, stageBuildPool:stageBuildPool, analyze:analyze,
       LESSONS:LESSONS, READING:READING, DOC_HIEU:DOC_HIEU, STAGES:STAGES, applyTone:applyTone,
       TABLE_ORDER:TABLE_ORDER, RHYME_GROUPS:RHYME_GROUPS };
+    /* ============================================================
+       TRANG KIỂM TRA PHÁT ÂM — ẩn khỏi bé, mở bằng ?kiemtra=phat-am
+       hoặc chạm 5 lần vào dòng giọng đọc trong Góc bố mẹ.
+       Dữ liệu ở đây là không gian đáng ngờ đã rà bằng mã: thanh trên
+       vần ao, mọi âm đầu đọc rời, các cặp trùng âm miền Bắc, gi với
+       từng vần nó thật sự đi cùng, nguyên âm đôi, vần có âm đệm, và
+       các chữ không đứng một mình được. Dấu "còn sai" lưu khóa riêng,
+       không đụng gì tới tiến độ của bé.
+       ============================================================ */
+    var QA_KEY = "bul_danh_van_qa_phatam_v1";
+    var QA_CONTEXT = { "giáo":"cô giáo", "bão":"gió bão", "báo":"tờ báo", "táo":"quả táo",
+      "chào":"lời chào", "sáu":"số sáu", "giàu":"nhà giàu", "giữ":"giữ sách", "giã":"giã giò",
+      "dễ":"dễ thương", "rễ":"rễ cây", "giếng":"cái giếng", "gìn":"giữ gìn", "tiên":"cô tiên",
+      "muốn":"bé muốn ăn", "vườn":"ra vườn", "nước":"uống nước", "được":"bé làm được",
+      "rượu":"rượu nếp", "mèo":"con mèo", "chịu":"chịu khó", "ngoài":"bên ngoài",
+      "khỏe":"bé khỏe", "khuya":"đêm khuya", "quý":"quý khách", "bạc":"tiền bạc",
+      "quả":"quả cam", "quyển":"quyển sách", "kẹo":"cái kẹo", "ghế":"cái ghế", "nghé":"con nghé" };
+    var QA_GROUPS = [
+      { h:"1 · Thanh, nhất là giáo", sub:"Sáu thanh trên cùng một tiếng, rồi các tiếng sắc/ngã dễ nghe lẫn nhất khi đứng một mình. So nút Tiếng với nút Trong từ: nếu trong từ đọc đúng mà đứng một mình đọc sai thì lỗi nằm ở cách bộ đọc đọc tiếng rời, không phải ở chuỗi app gửi.",
+        syls:"giao giáo giào giảo gião giạo ba bá bà bả bã bạ ma má mà mả mã mạ báo bão táo chào sáu giàu giữ giã dễ rễ ngã ngả ráo dáo".split(" ") },
+      { h:"2 · Âm đầu đọc rời", sub:"Đúng chuỗi bé nghe khi chạm thẻ chữ cái hoặc chip bảng đánh vần, kể cả phần phân biệt các cặp trùng âm.",
+        sounds:["b","c","ch","d","đ","g","gh","gi","h","k","kh","l","m","n","ng","ngh","nh","p","ph","q","qu","r","s","t","th","tr","v","x"] },
+      { h:"3 · Cặp trùng âm miền Bắc trong tiếng thật", sub:"Giọng Bắc đọc các cặp này trùng nhau là đúng tiếng nói, không phải lỗi. Điều cần nghe là tên âm ở đầu công thức có phân biệt được không.",
+        syls:"chó trâu sao xe dê gió rùa cá kẹo quả gà ghế ngô nghé cha tra sa xa da gia ra".split(" ") },
+      { h:"4 · Gi với mọi vần nó đi cùng", sub:"Âm gi nay đọc là di trong công thức. Chú ý riêng giếng, gìn, giết — những tiếng chữ i của gi làm luôn nguyên âm.",
+        syls:"gì gìn già giải gián giảng giành giáo giáp giày giặc giăng giặt giấc giật giấu giấy giẻ gieo giếng giết giò giỏi giòn giọng giọt giỗ giống giờ giới giun giúp giữ giữa giường".split(" ") },
+      { h:"5 · Nguyên âm đôi iê, uô, ươ", sub:"Ba nguyên âm đôi trần nay nói theo âm ia, ua, ưa như lớp 1 dạy; vần iên/iêu đứng một mình máy nhận là yên/yêu.",
+        sounds:["iê","uô","ươ","yê","ia","ua","ưa","iên","iêu","iêm","iêng","uôn","uông","ươn","ương"],
+        syls:"tiên yên yêu muốn vườn nước được rượu thìa mua mưa chiếc biết miệng bướm cuốc uốn uống".split(" ") },
+      { h:"6 · Vần có âm đệm và vần trượt", sub:"ao, au, eo, iu, oai, oe, oa, uy, uya và các vần hiếm của bài 28.",
+        sounds:["ao","au","eo","iu","êu","ưu","âu","oai","oe","oa","uy","uya","uê","uyên","oao","oay","uây"],
+        syls:"mèo chịu ngoài khỏe hoa huy khuya khuyên huệ ngoáy thúy khuỷu ngoao".split(" ") },
+      { h:"7 · Ă, â, y và vần đóng", sub:"Ă và â không đứng một mình được nên máy đọc tên chữ á, ớ; y làm vần đọc i. Vần đóng luôn mang thanh sắc khi đọc rời.",
+        sounds:["ă","â","y","ach","oac","oat","uyt","uyp","iêc","iêt"],
+        syls:"ăn ấm ắc ấy quý kỳ mỹ bách bạc huýt tuýp quốc".split(" ") },
+      { h:"8 · Qu, k, gh, ngh", sub:"Qu nay đọc quờ, k đọc ca, gh và ngh đọc gờ kép, ngờ kép thay vì ghờ, nghờ là hai tiếng không có thật.",
+        syls:"quả quê quyển quốc quấn quanh quơ kẹo kiến kì kẻ ghế ghi ghẹ nghé nghỉ nghệ nghiêng".split(" ") }
+    ];
+    function qaWrong(){
+      try{ return JSON.parse(localStorage.getItem(QA_KEY) || "{}") || {}; }catch(e){ return {}; }
+    }
+    function qaSave(w){ try{ localStorage.setItem(QA_KEY, JSON.stringify(w)); }catch(e){} }
+    function qaItems(){
+      var out = [];
+      QA_GROUPS.forEach(function(g){
+        (g.sounds || []).forEach(function(x){ out.push({ g:g, w:x, sound:true }); });
+        (g.syls || []).forEach(function(x){ out.push({ g:g, w:x, sound:false }); });
+      });
+      return out;
+    }
+    function qaSent(it){
+      return it.sound ? spokenSound(it.w) : spokenSpellParts(it.w).join(" · ");
+    }
+    function qaReport(){
+      var w = qaWrong(), lines = [];
+      qaItems().forEach(function(it){
+        var id = (it.sound ? "am:" : "tieng:") + it.w;
+        if(w[id]) lines.push("- " + it.w + (it.sound ? " (âm/vần rời)" : "") +
+          "  |  app gửi: " + qaSent(it) + "  |  " + it.g.h);
+      });
+      var head = "Bé Tập Đánh Vần — tiếng còn đọc sai\n" +
+        "Giọng máy: " + (viVoice ? viVoice.name + " (" + viVoice.lang + ")" : "chưa nhận được giọng tiếng Việt") + "\n" +
+        "Máy/trình duyệt: " + navigator.userAgent + "\n" +
+        "Mức tốc độ đang chọn: " + curSpeed().name + " (tiếng rời " + curSpeed().solo + ", đánh vần " + curSpeed().spell + ")\n" +
+        "Ngày nghe: " + new Date().toLocaleString("vi-VN") + "\n\n";
+      return head + (lines.length ? lines.join("\n") : "(chưa đánh dấu tiếng nào)");
+    }
+    function qaRefresh(){
+      var n = Object.keys(qaWrong()).filter(function(k){ return qaWrong()[k]; }).length;
+      var c = document.getElementById("qaCount");
+      if(c) c.textContent = n ? "Đang có " + n + " dòng được đánh dấu còn sai. Danh sách dưới đây kèm luôn tên giọng máy và chuỗi app đã gửi, để sửa đúng chỗ thay vì đoán."
+        : "Chưa có dòng nào được đánh dấu. Bố mẹ nghe rồi tích vào ô Còn sai ở dòng nào nghe chưa ổn nhé.";
+      var o = document.getElementById("qaOut"); if(o) o.value = qaReport();
+    }
+    function renderQa(){
+      var body = document.getElementById("qaBody");
+      if(!body || body.dataset.done) { qaRefresh(); return; }
+      body.dataset.done = "1";
+      var wrong = qaWrong();
+      QA_GROUPS.forEach(function(g){
+        var h = document.createElement("h2"); h.className = "qa-h"; h.textContent = g.h; body.appendChild(h);
+        var p = document.createElement("p"); p.className = "qa-sub"; p.textContent = g.sub; body.appendChild(p);
+        var items = (g.sounds || []).map(function(x){ return { w:x, sound:true }; })
+          .concat((g.syls || []).map(function(x){ return { w:x, sound:false }; }));
+        items.forEach(function(it){
+          var id = (it.sound ? "am:" : "tieng:") + it.w;
+          var row = document.createElement("div");
+          row.className = "qa-row" + (wrong[id] ? " wrong" : "");
+          row.innerHTML = '<span class="qa-w">' + esc(it.w) + '</span>' +
+            '<span class="qa-sent">app gửi: <b>' + esc(qaSent(it)) + "</b>" +
+            (it.sound ? "" : "<br>bé nhìn: " + esc(spellParts(it.w).join(" – "))) + "</span>";
+          function btn(label, fn){
+            var b = document.createElement("button"); b.className = "qa-btn"; b.textContent = label;
+            b.addEventListener("click", fn); row.appendChild(b);
+          }
+          if(it.sound){
+            btn("🔊 Âm", function(){ speak(spokenSound(it.w), 0.8); });
+          } else {
+            btn("🔊 Tiếng", function(){ speak(it.w); });
+            btn("🗣️ Công thức", function(){ speakChain(spokenSpellParts(it.w), 0.4); });
+            btn("Một hơi", function(){ speak(spokenSpellParts(it.w).join(", ") + ".", 0.9); });
+            if(QA_CONTEXT[it.w]) btn("Trong từ: " + QA_CONTEXT[it.w], function(){ speak(QA_CONTEXT[it.w], 0.85); });
+          }
+          var lab = document.createElement("label"); lab.className = "qa-mark";
+          var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!wrong[id];
+          cb.setAttribute("aria-label", "Tiếng " + it.w + " còn sai");
+          cb.addEventListener("change", function(){
+            var w = qaWrong();
+            if(cb.checked) w[id] = 1; else delete w[id];
+            qaSave(w); row.classList.toggle("wrong", cb.checked); qaRefresh();
+          });
+          lab.appendChild(cb); lab.appendChild(document.createTextNode("Còn sai"));
+          row.appendChild(lab);
+          body.appendChild(row);
+        });
+      });
+      var v = document.getElementById("qaVoice");
+      function showVoice(){
+        if(v) v.innerHTML = viVoice
+          ? "🔊 <b>Giọng đang đọc:</b> " + esc(viVoice.name) + " (" + esc(viVoice.lang) + (viVoice.localService ? ", có sẵn trên máy" : ", cần mạng") + "). Mức tốc độ: " + curSpeed().name + "."
+          : "🔇 Máy chưa nhận được giọng tiếng Việt, nên các nút nghe sẽ không kêu. Bố mẹ xem cách cài giọng trong Góc bố mẹ nhé.";
+      }
+      showVoice(); setTimeout(showVoice, 900);
+      document.getElementById("qaCopy").addEventListener("click", function(){
+        var o = document.getElementById("qaOut"); o.select();
+        var done = function(){ document.getElementById("qaCopy").textContent = "✔ Đã chép"; };
+        if(navigator.clipboard && navigator.clipboard.writeText)
+          navigator.clipboard.writeText(o.value).then(done, function(){ try{ document.execCommand("copy"); done(); }catch(e){} });
+        else { try{ document.execCommand("copy"); done(); }catch(e){} }
+      });
+      document.getElementById("qaDownload").addEventListener("click", function(){
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([qaReport()], { type:"text/plain;charset=utf-8" }));
+        a.download = "tieng-con-sai.txt"; a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      });
+      document.getElementById("qaClear").addEventListener("click", function(){
+        qaSave({}); body.dataset.done = ""; body.innerHTML = ""; renderQa();
+      });
+      qaRefresh();
+    }
+    function openQa(){ renderQa(); showScreen("kiemtra"); }
+    (function wireQa(){
+      /* chạm 5 lần trong 3 giây vào dòng giọng đọc ở Góc bố mẹ */
+      var el = document.getElementById("voiceInfo"), taps = [];
+      if(el) el.addEventListener("click", function(){
+        var now = Date.now();
+        taps = taps.filter(function(t){ return now - t < 3000; }); taps.push(now);
+        if(taps.length >= 5){ taps = []; openQa(); }
+      });
+      try{
+        var q = new URLSearchParams(location.search);
+        if(q.get("kiemtra") === "phat-am" || location.hash === "#kiem-tra-phat-am")
+          setTimeout(openQa, 60);
+      }catch(e){}
+    })();
+
     /* ---------- Khởi tạo ---------- */
     renderLetters();
     renderTableChips();

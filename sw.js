@@ -1,4 +1,4 @@
-const CACHE = 'be-tap-danh-van-gau-mat-3';
+const CACHE = 'be-tap-danh-van-gau-mat-4';
 const ASSETS = ['./', './index.html', './manifest.json', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png', './assets/apple-touch-icon.png', './assets/favicon-32.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
