@@ -44,17 +44,19 @@ Giao diện được dựng lại cho máy tính bảng Huawei và Android, dọ
 
 ## Giọng đọc
 
-App dùng giọng tiếng Việt có sẵn trên máy và không phụ thuộc dịch vụ Google nào. Nếu máy chưa có giọng tiếng Việt, app nói rõ và chỉ đường cho từng loại máy, chứ không đọc bừa bằng giọng tiếng Anh. Trên Huawei, đường thường gặp là **Cài đặt → Tính năng trợ năng → Trợ năng → Chuyển văn bản thành giọng nói**. Nếu tiếng Việt không xuất hiện trong danh sách thì máy hoặc trình duyệt hiện tại chưa có giọng dùng được cho app web; khi đó bố mẹ thử trình duyệt khác hoặc máy Android, và đọc mẫu cho bé trong lúc chờ. Đừng cài APK không rõ nguồn.
+Mọi tiếng, âm, vần, từ, câu và truyện đều có tiếng đóng gói sẵn trong thư mục `audio/` — 9.451 clip trong 77 gói nhỏ. App không tải cả kho lúc mở: bé chạm tới tiếng nào, app mới lấy đúng gói chứa tiếng đó rồi giữ lại trên máy, nên máy Huawei không có giọng tiếng Việt vẫn học đủ, và một bài học chỉ tải thêm chừng một tới vài MB. Truyện trong 34 bài đọc nghe được cả truyện với câu đang đọc sáng lên, tạm dừng, đọc chậm, chạm một câu để nghe lại câu đó và chạm một tiếng để nghe riêng tiếng ấy.
+
+Giọng này là **giọng tổng hợp bằng AI**, sinh bằng [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) v3 Turbo theo Apache License 2.0; xem `LICENSE` và `NOTICE`. Nó không phải bản ghi của một cô giáo. Mỗi clip đều qua vòng kiểm tra tự động về độ dài, số cụm âm và đường cao độ, clip đáng ngờ được sinh lại, nhưng giọng tổng hợp vẫn có thể đọc chưa chuẩn một tiếng nào đó. Chỉ vài câu thay đổi theo lúc học, như câu báo điểm số, mới dùng giọng của máy; máy thiếu giọng tiếng Việt thì app bỏ qua câu ấy thay vì đọc bừa bằng giọng tiếng Anh.
 
 ## Cập nhật repo Be-tap-danh-van mà không đổi địa chỉ
 
 Tiến độ của bé nằm trong trình duyệt theo đúng địa chỉ cũ, nên chỉ cần thay file trong cùng repo là bé giữ nguyên sao, huy hiệu, bài đã học và từ ôn cũ:
 
 1. Mở repo `Be-tap-danh-van` trên GitHub.
-2. Giải nén file ZIP, rồi tải lên và ghi đè `index.html`, `manifest.json`, `sw.js`, `README.md` cùng thư mục `assets/` và `docs/` (Add file → Upload files, kéo cả thư mục vào).
+2. Giải nén file ZIP, rồi tải lên và ghi đè `index.html`, `manifest.json`, `sw.js`, `README.md`, `LICENSE`, `NOTICE` cùng thư mục `assets/`, `docs/` và `audio/` (Add file → Upload files, kéo cả thư mục vào). GitHub chỉ nhận tối đa 100 file mỗi lượt tải trên web mà riêng `audio/` đã có 78 file, nên tải `audio/` một lượt riêng rồi phần còn lại một lượt nữa.
 3. Bấm **Commit changes**. GitHub Pages tự dựng lại sau khoảng một phút, địa chỉ không đổi.
 4. Mở lại app trên máy của bé và tải lại trang một lần. App đã đổi tên bộ nhớ đệm, nên bản mới tự thay bản cũ, còn tiến độ thì không ai chạm tới.
 
 ## Kỹ thuật
 
-Một file `index.html` tự chứa, không tải phông chữ, thư viện hay dịch vụ nào từ mạng, cộng `manifest.json`, `sw.js` và icon trong `assets/`. Cài được vào màn hình chính, mở lại được khi không có mạng, có chế độ tối và tôn trọng cài đặt giảm chuyển động của máy.
+Một file `index.html` tự chứa, không tải phông chữ, thư viện hay dịch vụ nào từ mạng, cộng kho tiếng `audio/`, `manifest.json`, `sw.js` và icon trong `assets/`. Cài được vào màn hình chính; app và mọi gói tiếng đã nghe đều mở lại được khi không có mạng, gói tiếng chưa từng tải thì cần mạng lần đầu. App có chế độ tối, tôn trọng cài đặt giảm chuyển động của máy, không quảng cáo và không gửi dữ liệu đi đâu cả — tiến độ của bé chỉ nằm trên máy.

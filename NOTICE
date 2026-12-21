@@ -1,0 +1,20 @@
+Bé Tập Đánh Vần Tiếng Việt
+
+Giọng đọc đóng gói trong thư mục audio/ là giọng tổng hợp bằng AI.
+Nó được sinh bằng VieNeu-TTS v3 Turbo (giọng dựng sẵn "Ngọc Linh"),
+không phải bản ghi âm của một người thật đọc từng tiếng.
+
+VieNeu-TTS
+Copyright 2025-2026 Pham Nguyen Ngoc Bao
+
+This product includes audio generated with software and models developed by
+Pham Nguyen Ngoc Bao (https://github.com/pnnbao97/VieNeu-TTS).
+
+VieNeu-TTS, trọng số mô hình và các giọng dựng sẵn của nó được phát hành
+theo Apache License 2.0; toàn văn nằm trong file LICENSE đi kèm. Thẻ mô
+hình của tác giả ghi rõ giấy phép này phủ cả giọng dựng sẵn và audio sinh
+ra được dùng trong sản phẩm thương mại.
+
+Phần còn lại của app — nội dung bài học, truyện, mã và hình vẽ Gấu Mật —
+thuộc về tác giả app. App không đóng gói phông chữ nào, nó dùng phông có
+sẵn trên máy; hình trong bài học là emoji hệ thống và hình SVG tự vẽ.

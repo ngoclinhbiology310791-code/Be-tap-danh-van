@@ -141,6 +141,23 @@
         text-align:center; margin-top:18px; font-size:13.5px; font-weight:600; color:var(--ink-soft);
       }
       .authorline a{ color:var(--brand-dark); text-decoration:none; font-weight:700; }
+      .authorline button{ font:inherit; font-weight:700; color:var(--brand-dark); background:none; border:none; cursor:pointer; padding:10px 14px; min-height:44px; }
+      /* Cổng bố mẹ: che liên kết ngoài và nút xóa tiến độ khỏi tay bé */
+      .parentgate{ position:fixed; inset:0; z-index:999; background:rgba(38,50,56,.55);
+        display:flex; align-items:center; justify-content:center; padding:18px; }
+      .parentgate .pg-card{ background:#fff; border-radius:22px; padding:24px 22px; max-width:380px; width:100%;
+        text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.28); }
+      .parentgate .pg-title{ font-size:21px; font-weight:800; margin-bottom:8px; }
+      .parentgate .pg-q{ font-size:17px; font-weight:600; color:var(--ink-soft); line-height:1.5; }
+      .parentgate .pg-sum{ font-size:34px; font-weight:800; margin:14px 0 6px; }
+      .parentgate input{ width:130px; font:inherit; font-size:26px; font-weight:800; text-align:center;
+        padding:10px; border:2.5px solid var(--line); border-radius:14px; }
+      .parentgate .pg-err{ min-height:24px; color:#c0392b; font-weight:700; margin-top:8px; }
+      .parentgate .pg-row{ display:flex; gap:10px; justify-content:center; margin-top:10px; }
+      .parentgate .pg-row button{ font:inherit; font-weight:800; font-size:17px; border:none; cursor:pointer;
+        border-radius:999px; padding:13px 26px; min-height:50px; }
+      .parentgate .pg-ok{ background:var(--brand); color:#fff; }
+      .parentgate .pg-cancel{ background:#eef3f1; color:var(--ink-soft); }
       .bubble{
         flex:1; background:var(--card); border:2px solid var(--line); border-radius:18px;
         padding:12px 16px; box-shadow:var(--shadow);
@@ -1822,7 +1839,13 @@
         border:2.5px solid var(--line,#e3d3b8); font-weight:800; font-size:17px; font-family:inherit; cursor:pointer; }
       .vchip.sel{ background:var(--brand); color:#fff; border-color:var(--brand-dark); }
 
-</style>
+      .poemline.dang-doc{ border-color:var(--brand); background:var(--brand-soft); box-shadow:0 0 0 3px var(--brand-soft); }
+      .story-syl{ cursor:pointer; border-radius:6px; padding:1px 1px; }
+      .story-syl:active,.story-syl.cham{ background:var(--brand); color:#fff; }
+      .story-controls{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:10px; }
+      .story-controls .btn{ min-height:60px; font-size:18px; padding:10px 20px; }
+      .story-controls .btn.sel{ outline:3px solid var(--brand); }
+    </style>
   </head>
   <body>
     <!-- ======= Định nghĩa hình Bạn Gấu (SVG tĩnh, dùng chung toàn app) ======= -->
@@ -1973,11 +1996,11 @@
           <button type="button" class="hero-letter" data-letter="ơ" style="right:23%;top:50%;background:#e8761c" aria-label="Nghe chữ ơ">ơ</button>
         </div>
         <div class="voicewarn" role="alert"><span class="vw-ic">🔇</span><span>
-          <b>Máy này chưa có giọng đọc tiếng Việt</b>
-          App sẽ không đọc bừa bằng giọng tiếng Anh, vì bé sẽ nghe sai âm. Bé vẫn học được bằng hình và chữ; bố mẹ đọc mẫu cho bé nghe, hoặc cài thêm giọng tiếng Việt nhé:
+          <b>Máy này chưa có giọng tiếng Việt của hệ thống</b>
+          Bài học vẫn đọc bình thường, vì mọi tiếng, từ, câu và truyện đã đóng gói sẵn trong app. Chỉ vài câu thay đổi theo lúc học, như câu báo điểm số, mới cần giọng của máy; thiếu giọng đó thì app bỏ qua câu ấy thay vì đọc bừa bằng giọng tiếng Anh. Bố mẹ muốn đủ cả phần đó thì cài thêm giọng tiếng Việt nhé:
           <ol><li><b>Huawei (HarmonyOS/EMUI):</b> Cài đặt → Tính năng trợ năng → Trợ năng → Chuyển văn bản thành giọng nói. Chọn công cụ đọc, rồi chọn tiếng Việt nếu danh sách có. Tên mục có thể khác chút ít theo phiên bản máy.</li><li><b>Android thường:</b> Cài đặt → Trợ năng → Chuyển văn bản thành giọng nói → cài giọng <b>Tiếng Việt</b>.</li>
           <li>iPad: Cài đặt → Trợ năng → Nội dung đọc → Giọng nói → Tiếng Việt.</li></ol>
-          Cài xong, mở lại app là Gấu đọc được ngay. Nếu tiếng Việt không xuất hiện trong danh sách thì máy hoặc trình duyệt hiện tại chưa có giọng dùng được cho app web — nhiều máy Huawei gặp đúng chỗ này. Khi đó bố mẹ thử trình duyệt khác hoặc máy Android, và trong lúc chờ thì đọc mẫu cho bé; đừng cài APK không rõ nguồn.</span></div>
+          Nếu tiếng Việt không xuất hiện trong danh sách — nhiều máy Huawei gặp đúng chỗ này — thì cũng không sao: phần học không mất gì cả. Đừng cài APK không rõ nguồn chỉ để lấy giọng đọc.</span></div>
         <div class="bearrow">
           <div class="bearface" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#bearFace"></use></svg></div>
           <div class="bubble">
@@ -2279,6 +2302,7 @@
           <button class="btn ghost" data-go="badges">🏅 Huy hiệu của bé</button>
         </div>
         <div class="note" id="voiceInfo">🔊 Giọng đọc: app đang tìm giọng tiếng Việt trên máy…</div>
+        <p style="font-weight:500;color:var(--ink-soft);font-size:14px;line-height:1.55;margin:8px 0 0">Giọng đọc đóng gói trong app là <b>giọng tổng hợp bằng AI</b>, không phải bản ghi của một cô giáo. Giọng được sinh bằng VieNeu-TTS (giấy phép Apache-2.0, © 2025–2026 Pham Nguyen Ngoc Bao); toàn văn giấy phép và ghi công nằm trong file LICENSE và NOTICE đi kèm app. Mọi clip đều qua vòng kiểm tra tự động về độ dài, số cụm âm và đường cao độ trước khi đóng gói, nhưng giọng tổng hợp vẫn có thể đọc chưa chuẩn một tiếng nào đó — bố mẹ nghe thấy chỗ nào sai thì mở trang kiểm tra phát âm ở cuối trang này và đánh dấu giúp.</p>
         <h2 class="secttl" style="margin-top:6px">Luật chính tả ngắn gọn</h2>
         <div id="rulesList"></div>
         <h2 class="secttl">Âm – vần khó: cách đọc mẫu</h2>
@@ -2287,12 +2311,12 @@
         <p style="font-weight:500;color:var(--ink-soft);font-size:14px;margin:14px 0 0">Nghe thấy tiếng nào đọc chưa đúng? Bố mẹ chạm 5 lần vào dòng “Giọng đọc” ở trên để mở trang kiểm tra phát âm, nghe thử từng tiếng đáng ngờ rồi xuất danh sách còn sai.</p>
         <button class="resetbtn" id="resetBtn2">Đặt lại tiến độ (cho bố mẹ)</button>
         <div class="voicewarn" role="alert"><span class="vw-ic">🔇</span><span>
-          <b>Máy này chưa có giọng đọc tiếng Việt</b>
-          App sẽ không đọc bừa bằng giọng tiếng Anh, vì bé sẽ nghe sai âm. Bé vẫn học được bằng hình và chữ; bố mẹ đọc mẫu cho bé nghe, hoặc cài thêm giọng tiếng Việt nhé:
+          <b>Máy này chưa có giọng tiếng Việt của hệ thống</b>
+          Bài học vẫn đọc bình thường, vì mọi tiếng, từ, câu và truyện đã đóng gói sẵn trong app. Chỉ vài câu thay đổi theo lúc học, như câu báo điểm số, mới cần giọng của máy; thiếu giọng đó thì app bỏ qua câu ấy thay vì đọc bừa bằng giọng tiếng Anh. Bố mẹ muốn đủ cả phần đó thì cài thêm giọng tiếng Việt nhé:
           <ol><li><b>Huawei (HarmonyOS/EMUI):</b> Cài đặt → Tính năng trợ năng → Trợ năng → Chuyển văn bản thành giọng nói. Chọn công cụ đọc, rồi chọn tiếng Việt nếu danh sách có. Tên mục có thể khác chút ít theo phiên bản máy.</li><li><b>Android thường:</b> Cài đặt → Trợ năng → Chuyển văn bản thành giọng nói → cài giọng <b>Tiếng Việt</b>.</li>
           <li>iPad: Cài đặt → Trợ năng → Nội dung đọc → Giọng nói → Tiếng Việt.</li></ol>
-          Cài xong, mở lại app là Gấu đọc được ngay. Nếu tiếng Việt không xuất hiện trong danh sách thì máy hoặc trình duyệt hiện tại chưa có giọng dùng được cho app web — nhiều máy Huawei gặp đúng chỗ này. Khi đó bố mẹ thử trình duyệt khác hoặc máy Android, và trong lúc chờ thì đọc mẫu cho bé; đừng cài APK không rõ nguồn.</span></div>
-<div class="authorline">Tác giả: <a href="https://t.me/congtuoc317" target="_blank" rel="noopener">Telegram @congtuoc317</a></div>
+          Nếu tiếng Việt không xuất hiện trong danh sách — nhiều máy Huawei gặp đúng chỗ này — thì cũng không sao: phần học không mất gì cả. Đừng cài APK không rõ nguồn chỉ để lấy giọng đọc.</span></div>
+<!-- AUTHOR-CONTACT-START --><div class="authorline" id="authorLine"><button type="button" id="authorBtn">Liên hệ tác giả (dành cho bố mẹ)</button></div><!-- AUTHOR-CONTACT-END -->
       </section>
 
       <!-- ============ KIỂM TRA PHÁT ÂM (ẩn, cho bố mẹ) ============
@@ -2477,69 +2501,232 @@
       var x = String(t).trim();
       return x.length > 0 && x.length <= 7 && !/[\s.,!?;:]/.test(x);
     }
+    var chainId = 0;
+
+    /* ---------- Tiếng đóng gói (giọng tổng hợp VieNeu) là đường chính ----------
+       Kho audio ở audio/manifest.json + các file sprite MP3 tải lười theo
+       nhu cầu: app mở không phải tải cả kho, chạm tiếng nào mới tải đúng
+       gói chứa tiếng đó rồi giữ lại trong bộ nhớ đệm. Đổi giọng sau này chỉ
+       là thay thư mục audio/, không sửa mã. Chuỗi nào không có clip sạch
+       (câu động như điểm số, hoặc clip bị vòng kiểm tra gắn cờ nặng) thì
+       lùi về giọng của máy, không phát một clip biết là đáng ngờ.
+       Giọng đọc đóng gói là giọng tổng hợp bằng AI (VieNeu-TTS, Apache-2.0). */
+    var AUDIO_DIR = "audio/";
+    var audioManifest = null, audioManifestP = null;
+    function loadAudioManifest(){
+      if(audioManifestP) return audioManifestP;
+      audioManifestP = fetch(AUDIO_DIR + "manifest.json")
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(m){ audioManifest = m; return m; })
+        .catch(function(){ audioManifest = null; return null; });
+      return audioManifestP;
+    }
+    loadAudioManifest();
+    var clipRateExtra = 1;
+    var audioCtx = null, audioBuffers = {}, audioBufferOrder = [], audioSource = null;
+    function getAudioCtx(){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      if(!audioCtx) audioCtx = new AC();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+    function stopPackaged(){
+      if(audioSource){ try{ audioSource.onended = null; audioSource.stop(); }catch(e){} audioSource = null; }
+    }
+    function clipFor(text){
+      if(!audioManifest) return null;
+      var t = nfc(String(text)).trim();
+      var c = audioManifest.clips;
+      if(c[t]) return c[t];
+      if(t === "y" && c["i"]) return c["i"];
+      var noP = t.replace(/[.!?…]+$/,"").trim();
+      if(c[noP]) return c[noP];
+      if(c[noP + "."]) return c[noP + "."];
+      if(c[noP + "!"]) return c[noP + "!"];
+      return null;
+    }
+    /* Kế hoạch phát một chuỗi: clip nguyên chuỗi, hoặc tách theo dấu câu
+       khi MỌI mẩu đều có clip ("giáo. Đúng rồi! Bé giỏi quá!"). Còn một mẩu
+       thiếu thì trả null để giọng máy đọc cả câu, tránh hai giọng chen nhau
+       giữa một câu động. */
+    function clipPlan(text){
+      var one = clipFor(text);
+      if(one) return [one];
+      var t = nfc(String(text)).trim();
+      var segs = t.split(/(?<=[.!?])\s+|:\s+/).filter(Boolean);
+      if(segs.length < 2) return null;
+      var plan = [];
+      for(var i = 0; i < segs.length; i++){
+        var c = clipFor(segs[i]);
+        if(!c) return null;
+        plan.push(c);
+      }
+      return plan;
+    }
+    function shardBuffer(idx){
+      var name = audioManifest.shards[idx];
+      if(audioBuffers[name]) return audioBuffers[name];
+      var ctx = getAudioCtx();
+      audioBuffers[name] = fetch(AUDIO_DIR + name)
+        .then(function(r){ if(!r.ok) throw new Error("audio " + r.status); return r.arrayBuffer(); })
+        .then(function(b){ return ctx.decodeAudioData(b); })
+        .catch(function(e){ delete audioBuffers[name]; throw e; });
+      audioBufferOrder.push(name);
+      while(audioBufferOrder.length > 4) delete audioBuffers[audioBufferOrder.shift()];
+      return audioBuffers[name];
+    }
+    /* Giãn/nén thời gian giữ cao độ (WSOLA). playbackRate của WebAudio đổi
+       cả cao độ theo tốc độ, nên đọc chậm bằng playbackRate sẽ trầm hẳn
+       xuống và đọc nhanh thì chói lên — thanh điệu còn hình nhưng giọng
+       không còn là một giọng. Ở đây cắt sóng thành khung 32ms rồi xếp
+       chồng lại ở khoảng cách mới, mỗi khung trượt tìm chỗ khớp sóng nhất
+       với khung trước, nên thời lượng đổi mà cao độ đứng yên. */
+    function stretchSamples(x, sr, rate){
+      var W = Math.round(sr*0.032/4)*4, Hs = W/4, tol = W/2, ov = W-Hs;
+      if(x.length <= W*2) return x;
+      var win = new Float32Array(W);
+      for(var i=0;i<W;i++) win[i] = 0.5-0.5*Math.cos(2*Math.PI*i/(W-1));
+      var outLen = Math.ceil(x.length/rate)+W;
+      var y = new Float32Array(outLen), ws = new Float32Array(outLen);
+      function addFrame(inPos,outPos){
+        for(var i=0;i<W;i++){ var o=outPos+i; if(o>=outLen) break;
+          y[o]+=x[inPos+i]*win[i]; ws[o]+=win[i]; }
+      }
+      addFrame(0,0);
+      var prevIn = 0;
+      for(var outPos=Hs; outPos+W<outLen; outPos+=Hs){
+        var ideal = Math.round(outPos*rate);
+        if(ideal+W >= x.length) break;
+        var lo = Math.max(0, ideal-tol), hi = Math.min(x.length-W, ideal+tol);
+        var tmpl = prevIn+Hs, best = ideal, bestScore = -Infinity;
+        if(tmpl+ov <= x.length){
+          for(var c=lo;c<=hi;c+=4){
+            var sc=0;
+            for(var j=0;j<ov;j+=6) sc += x[c+j]*x[tmpl+j];
+            if(sc>bestScore){ bestScore=sc; best=c; }
+          }
+        } else best = Math.min(ideal, x.length-W);
+        addFrame(best,outPos); prevIn=best;
+      }
+      var n = Math.min(outLen, Math.ceil(x.length/rate));
+      var r = new Float32Array(n);
+      for(var k=0;k<n;k++) r[k] = ws[k]>0.01 ? y[k]/ws[k] : 0;
+      return r;
+    }
+    var stretchCache = {}, stretchOrder = [];
+    function stretchedBuffer(ctx, buf, clip, rate){
+      var key = clip[0]+":"+clip[1]+":"+rate.toFixed(3);
+      if(stretchCache[key]) return stretchCache[key];
+      var sr = buf.sampleRate, ch = buf.getChannelData(0);
+      var a = Math.max(0,Math.floor(clip[1]*sr));
+      var seg = ch.slice(a, Math.min(ch.length, a+Math.ceil(clip[2]*sr)));
+      var y = stretchSamples(seg, sr, rate);
+      var b = ctx.createBuffer(1, Math.max(1,y.length), sr);
+      b.getChannelData(0).set(y);
+      stretchCache[key]=b; stretchOrder.push(key);
+      while(stretchOrder.length>24) delete stretchCache[stretchOrder.shift()];
+      return b;
+    }
+    /* Phát một clip, gọi done(true/false). Tốc độ theo mức bố mẹ chọn,
+       giữ cao độ nên thanh điệu không đổi khi đọc nhanh hay chậm. */
+    function playClip(clip, my, done){
+      var ctx = getAudioCtx();
+      if(!ctx){ done(false); return; }
+      shardBuffer(clip[0]).then(function(buf){
+        if(my !== chainId){ done(false); return; }
+        var src = ctx.createBufferSource();
+        var rate = curSpeed().mult * clipRateExtra;
+        var stretched = Math.abs(rate-1) > 0.01;
+        src.buffer = stretched ? stretchedBuffer(ctx, buf, clip, rate) : buf;
+        var g = ctx.createGain(); g.gain.value = 1;
+        src.connect(g); g.connect(ctx.destination);
+        audioSource = src;
+        var ended = false;
+        function fin(){ if(ended) return; ended = true; if(audioSource === src) audioSource = null; done(true); }
+        src.onended = fin;
+        /* lưới chắn nếu onended không về; đang tạm dừng thì chờ tiếp */
+        (function guard(){ setTimeout(function(){
+          if(ctx.state === "suspended" && audioSource === src) guard(); else fin();
+        }, (clip[2] / (curSpeed().mult * clipRateExtra)) * 1000 + 1500); })();
+        try{ if(stretched) src.start(0); else src.start(0, clip[1], clip[2]); }catch(e){ done(false); }
+      }).catch(function(){ done(false); });
+    }
+    function machineUtterance(text, rate, done){
+      if(voiceBlocked()){ if(done) done(); return; }
+      try{
+        var u = new SpeechSynthesisUtterance(nfc(text));
+        u.lang = "vi-VN";
+        if(viVoice) u.voice = viVoice;
+        u.rate = rate;
+        u.pitch = 1.0; u.volume = 1;
+        var adv = false;
+        function fin(){ if(adv) return; adv = true; if(done) done(); }
+        u.onend = fin; u.onerror = fin;
+        speechSynthesis.speak(u);
+        if(done) setTimeout(fin, 12000);
+      }catch(e){ if(done) done(); }
+    }
+    /* Đọc một mẩu: clip đóng gói trước, giọng máy chỉ khi thiếu clip */
+    function playPart(text, machineRate, my, done){
+      var plan = clipPlan(text);
+      if(!plan){ machineUtterance(text, machineRate, done); return; }
+      var i = 0;
+      (function step(){
+        if(my !== chainId){ done(); return; }
+        if(i >= plan.length){ done(); return; }
+        playClip(plan[i++], my, function(ok){
+          if(!ok && my === chainId){ machineUtterance(text, machineRate, done); return; }
+          if(i < plan.length) setTimeout(step, 140); else done();
+        });
+      })();
+    }
+    /* Ép giọng của máy, chỉ trang kiểm tra phát âm dùng để nghe cạnh nhau */
+    function speakMachineOnly(text, rate){
+      chainId++; stopPackaged();
+      try{ speechSynthesis.cancel(); }catch(e){}
+      machineUtterance(text, rate || curSpeed().solo, null);
+    }
     var speakTimer = null;
     function speak(text, rate){
-      if(voiceBlocked()) return;
-      try{
-        chainId++;
-        clearRowPlayUI(); /* đang nghe theo dòng thì dừng tô sáng + ẩn thanh Dừng */
-        speechSynthesis.cancel();
-        if(speakTimer) clearTimeout(speakTimer);
-        speakTimer = setTimeout(function(){
-          var u = new SpeechSynthesisUtterance(nfc(text));
-          u.lang = "vi-VN";
-          if(viVoice) u.voice = viVoice;
-          /* tốc độ đọc từ / câu / truyện theo mức đã chọn trên màn hình chính
-             (mặc định mức Nhanh = 1.1); riêng MỘT tiếng đứng một mình thì
-             trần là tốc độ solo của mức đó, kể cả khi chỗ gọi xin nhanh hơn */
-          u.rate = rate ? Math.max(0.5, rate * curSpeed().mult) : curSpeed().word;
-          if(isSoloSyllable(text)) u.rate = Math.min(u.rate, curSpeed().solo);
-          u.pitch = 1.0;
-          /* âm lượng ở mức TỐI ĐA (1.0 là mức lớn nhất trình duyệt cho phép):
-             trước đây app không đặt volume nên nhiều máy đọc nhỏ tiếng */
-          u.volume = 1;
-          speechSynthesis.speak(u);
-        }, 60);
-      }catch(e){}
+      clipRateExtra = 1;
+      var my = ++chainId;
+      clearRowPlayUI();
+      stopPackaged();
+      try{ speechSynthesis.cancel(); }catch(e){}
+      if(speakTimer) clearTimeout(speakTimer);
+      getAudioCtx(); /* mở trong cử chỉ chạm, để clip về sau vẫn phát được */
+      var machineRate = rate ? Math.max(0.5, rate * curSpeed().mult) : curSpeed().word;
+      if(isSoloSyllable(text)) machineRate = Math.min(machineRate, curSpeed().solo);
+      loadAudioManifest().then(function(){
+        if(my !== chainId) return;
+        playPart(text, machineRate, my, function(){});
+      });
     }
     /* đọc một chuỗi các mẩu, lần lượt theo tốc độ của mức đã chọn
        (Nhanh 1.1 / Rất nhanh 1.3), giữa các bước có khoảng dừng ngắn */
-    var chainId = 0;
     function speakChain(parts, rate){
-      if(voiceBlocked()) return;
+      clipRateExtra = 1;
       var my = ++chainId;
-      clearRowPlayUI(); /* đang nghe theo dòng thì dừng tô sáng + ẩn thanh Dừng */
+      clearRowPlayUI();
+      stopPackaged();
       try{ speechSynthesis.cancel(); }catch(e){}
-      /* chuỗi đánh vần (rate <= 0.7) đọc ở tốc độ "spell" của mức đã chọn và
-         dừng lâu hơn một chút giữa các bước; chuỗi dài như truyện đọc ở tốc
-         độ từ/câu của mức đó. Cả hai tốc độ đều là rate của mức: 1.1 hoặc 1.3 */
+      getAudioCtx();
       var isStory = !!(rate && rate > 0.7);
       var r = isStory ? Math.max(0.5, rate * curSpeed().mult) : curSpeed().spell;
       var gap = isStory ? curSpeed().storyGap : curSpeed().spellGap;
-      var i = 0;
-      function next(){
-        if(my !== chainId || i >= parts.length) return;
-        var u = new SpeechSynthesisUtterance(nfc(parts[i]));
-        u.lang = "vi-VN";
-        if(viVoice) u.voice = viVoice;
-        /* tiếng chốt của công thức đọc chậm hơn các bước một chút: đó là
-           tiếng bé phải nghe ra thanh, và cũng là chỗ giọng máy hay vội */
-        u.rate = (!isStory && i === parts.length - 1 && isSoloSyllable(parts[i]))
-          ? Math.max(0.5, r * 0.92) : r;
-        u.pitch = 1.0;
-        u.volume = 1; /* tối đa, đồng bộ với speak() */
-        var advanced = false;
-        function adv(){
-          if(advanced) return;
-          advanced = true;
-          i++;
-          if(my === chainId && i < parts.length) setTimeout(next, gap);
-        }
-        u.onend = adv;
-        u.onerror = adv;
-        speechSynthesis.speak(u);
-      }
-      setTimeout(next, 60);
+      loadAudioManifest().then(function(){
+        var i = 0;
+        (function next(){
+          if(my !== chainId || i >= parts.length) return;
+          var machineRate = (!isStory && i === parts.length - 1 && isSoloSyllable(parts[i]))
+            ? Math.max(0.5, r * 0.92) : r;
+          playPart(parts[i], machineRate, my, function(){
+            i++;
+            if(my === chainId && i < parts.length) setTimeout(next, gap);
+          });
+        })();
+      });
     }
     function ting(){
       try{
@@ -4167,7 +4354,7 @@
       });
       var dg = document.getElementById("dvowGrid"); dg.innerHTML = "";
       DVOWELS.forEach(function(v){
-        dg.appendChild(letterCard(v[0], v[1], "ví dụ: " + v[2], v[0] + ". " + v[2].replace(/\s?[^\w\sà-ỹÀ-Ỹ]/gu,"")));
+        dg.appendChild(letterCard(v[0], v[1], "ví dụ: " + v[2], spokenSound(v[0]) + ". " + v[2].replace(/\s?[^\w\sà-ỹÀ-Ỹ]/gu,"")));
       });
       var tg = document.getElementById("toneGrid"); tg.innerHTML = "";
       TONES_DEMO.forEach(function(t){
@@ -4432,12 +4619,12 @@
       if(bar) bar.classList.add("hidden");
     }
     function stopRowPlay(){
-      chainId++;
+      chainId++; stopPackaged();
       try{ speechSynthesis.cancel(); }catch(e){}
       clearRowPlayUI();
     }
     function playRow(mode, rowCells){
-      if(!("speechSynthesis" in window) || !rowCells || !rowCells.length) return;
+      if(!rowCells || !rowCells.length) return;
       var steps = [];
       rowCells.forEach(function(rc){
         if(mode === "spell"){
@@ -4447,6 +4634,7 @@
         }
       });
       var my = ++chainId;
+      stopPackaged(); getAudioCtx();
       try{ speechSynthesis.cancel(); }catch(e){}
       clearRowPlayUI();
       var bar = document.getElementById("rowPlayBar");
@@ -4471,12 +4659,6 @@
         if(i >= steps.length){ finish(); return; }
         var st = steps[i];
         highlight(st.el);
-        var u = new SpeechSynthesisUtterance(nfc(st.text));
-        u.lang = "vi-VN";
-        if(viVoice) u.voice = viVoice;
-        u.rate = r;
-        u.pitch = 1.0;
-        u.volume = 1; /* tối đa, đồng bộ với speak()/speakChain() */
         var advanced = false;
         function adv(){
           if(advanced) return;
@@ -4487,9 +4669,9 @@
             else finish();
           }
         }
-        u.onend = adv;
-        u.onerror = adv;
-        try{ speechSynthesis.speak(u); }catch(e){ adv(); }
+        loadAudioManifest().then(function(){
+          if(my === chainId) playPart(st.text, r, my, adv); else adv();
+        });
       }
       setTimeout(next, 60);
     }
@@ -5785,20 +5967,71 @@
       });
     }
 
-    /* ---------- Đặt lại tiến độ (bấm 2 lần) ---------- */
+    /* ---------- Cổng bố mẹ ----------
+       Liên kết ra ngoài app và nút xóa tiến độ đều nằm sau một phép tính
+       chỉ người lớn làm nhanh được. Không lưu trạng thái mở khóa: mỗi
+       hành động nhạy cảm đều hỏi lại, bé chạm nhầm không mất gì. */
+    function parentGate(actionLabel, onPass){
+      var a = 6 + Math.floor(Math.random()*4), b = 6 + Math.floor(Math.random()*4);
+      var wrap = document.createElement("div");
+      wrap.className = "parentgate"; wrap.setAttribute("role","dialog");
+      wrap.setAttribute("aria-modal","true"); wrap.setAttribute("aria-label","Cổng bố mẹ");
+      wrap.innerHTML = '<div class="pg-card"><div class="pg-title">🔒 Dành cho bố mẹ</div>' +
+        '<div class="pg-q">Để ' + actionLabel + ', bố mẹ trả lời giúp Gấu phép tính này nhé:</div>' +
+        '<div class="pg-sum">' + a + ' × ' + b + ' = ?</div>' +
+        '<input type="number" inputmode="numeric" aria-label="Đáp án" />' +
+        '<div class="pg-err" role="alert"></div>' +
+        '<div class="pg-row"><button type="button" class="pg-cancel">Hủy</button>' +
+        '<button type="button" class="pg-ok">Mở</button></div></div>';
+      document.body.appendChild(wrap);
+      var input = wrap.querySelector("input"), err = wrap.querySelector(".pg-err");
+      function close(){ wrap.remove(); document.removeEventListener("keydown", onKey); }
+      function onKey(e){ if(e.key === "Escape") close(); }
+      document.addEventListener("keydown", onKey);
+      wrap.addEventListener("click", function(e){ if(e.target === wrap) close(); });
+      wrap.querySelector(".pg-cancel").addEventListener("click", close);
+      function submit(){
+        if(parseInt(input.value, 10) === a*b){ close(); onPass(); }
+        else {
+          a = 6 + Math.floor(Math.random()*4); b = 6 + Math.floor(Math.random()*4);
+          wrap.querySelector(".pg-sum").textContent = a + " × " + b + " = ?";
+          input.value = ""; err.textContent = "Chưa đúng rồi, bố mẹ thử phép mới nhé.";
+          input.focus();
+        }
+      }
+      wrap.querySelector(".pg-ok").addEventListener("click", submit);
+      input.addEventListener("keydown", function(e){ if(e.key === "Enter") submit(); });
+      setTimeout(function(){ input.focus(); }, 60);
+    }
+    /* AUTHOR-CONTACT-START */
+    (function wireAuthorContact(){
+      var btn = document.getElementById("authorBtn");
+      if(!btn) return;
+      btn.addEventListener("click", function(){
+        parentGate("xem liên hệ của tác giả", function(){
+          document.getElementById("authorLine").innerHTML =
+            'Tác giả: <a href="https://t.me/congtuoc317" target="_blank" rel="noopener">Telegram @congtuoc317</a>';
+        });
+      });
+    })();
+    /* AUTHOR-CONTACT-END */
+
+    /* ---------- Đặt lại tiến độ (cổng bố mẹ, rồi bấm xác nhận) ---------- */
     function wireReset(id){
       var btn = document.getElementById(id);
       if(!btn) return;
       var armed = false, timer = null;
       btn.addEventListener("click", function(){
         if(!armed){
+          parentGate("đặt lại tiến độ của bé", function(){
           armed = true;
           btn.classList.add("armed");
           btn.textContent = "Bấm lần nữa để xóa hết tiến độ!";
           timer = setTimeout(function(){
             armed = false; btn.classList.remove("armed");
             btn.textContent = "Đặt lại tiến độ (cho bố mẹ)";
-          }, 3500);
+          }, 10000);
+          });
         } else {
           clearTimeout(timer);
           progress = { lessons:{}, matchRounds:0, reading:{}, practiceStars:0, blendStars:0,
@@ -6154,13 +6387,13 @@
         try{ pickVoice(); }catch(e){}
         if(viVoice){ document.querySelectorAll(".voicewarn").forEach(function(e){ e.classList.remove("show"); });
           var vi = document.getElementById("voiceInfo");
-          if(vi) vi.innerHTML = "🔊 <b>Giọng đọc đang dùng:</b> " + esc(viVoice.name) + " (" + esc(viVoice.lang) + (viVoice.localService ? ", có sẵn trên máy nên đọc được cả khi không có mạng" : ", giọng này cần mạng") + ").";
+          if(vi) vi.innerHTML = "🔊 <b>Giọng đọc:</b> tiếng đóng gói sẵn trong app (giọng tổng hợp bằng AI) là đường chính, không cần mạng. Giọng của máy chỉ dự phòng cho câu động: " + esc(viVoice.name) + " (" + esc(viVoice.lang) + (viVoice.localService ? ", có sẵn trên máy nên đọc được cả khi không có mạng" : ", giọng này cần mạng") + ").";
           clearInterval(t); return; }
         var vs = ("speechSynthesis" in window) ? (speechSynthesis.getVoices() || []) : [];
         if(vs.length || n >= 5){
           if(!viVoice){ showVoiceWarn();
             var vi2 = document.getElementById("voiceInfo");
-            if(vi2) vi2.innerHTML = "🔇 <b>Máy chưa có giọng tiếng Việt</b> nên app không đọc, để bé khỏi nghe sai âm bằng giọng tiếng Anh. Bố mẹ xem cách cài giọng ở khung vàng trên trang chủ nhé.";
+            if(vi2) vi2.innerHTML = "🔊 <b>Giọng đọc:</b> tiếng đóng gói sẵn trong app (giọng tổng hợp bằng AI) đọc mọi bài học, không cần mạng. Máy này chưa có giọng tiếng Việt nên vài câu động như điểm số sẽ im lặng thay vì đọc sai bằng giọng tiếng Anh.";
           }
           if(n >= 20) clearInterval(t);
         }
@@ -6901,7 +7134,7 @@ var CHU_HOA = [
   { hoa: "K", thuong: "k", ten: "ca",  muc: "giong", viDu: "kẹo",   emoji: "🍬" },
   { hoa: "P", thuong: "p", ten: "pờ",  muc: "giong", viDu: "pin",   emoji: "🔋" },
   { hoa: "Z", thuong: "z", ten: "dét", muc: "giong", khach: true, viDu: "", emoji: "",
-    ghiChu: "Z không thuộc bảng chữ cái tiếng Việt. Tôi để sẵn ở đây nhưng giao diện KHÔNG nên hiện trong trò nối chính; chỉ dùng nếu Linh muốn một ô \"chữ khách\" cho bé đỡ thắc mắc khi thấy trên bàn phím. Xóa dòng này cũng không ảnh hưởng gì khác." },
+    ghiChu: "Z không thuộc bảng chữ cái tiếng Việt. Tôi để sẵn ở đây nhưng giao diện KHÔNG nên hiện trong trò nối chính; chỉ dùng nếu muốn một ô \"chữ khách\" cho bé đỡ thắc mắc khi thấy trên bàn phím. Xóa dòng này cũng không ảnh hưởng gì khác." },
 
   /* --- khác hẳn: trọng tâm thật của trò --- */
   { hoa: "A", thuong: "a", ten: "a",   muc: "khac", viDu: "ao cá", emoji: "🐟" },
@@ -7127,8 +7360,8 @@ var NGAT_HOI = [
    l/n, s/x, g/gh, ng/ngh, tr/ch, r/d/gi... thanh hỏi/ngã". Lớp 1 chỉ
    đòi đọc được các chữ ấy và viết hoa đầu câu, tên riêng.
 
-   Hệ quả cho app: với Siro 7 tuổi đây là phần đúng tuổi và đáng chấm
-   nhẹ nhàng. Với Bul 4 tuổi thì KHÔNG chấm gì cả — bé nhỏ chỉ nên
+   Hệ quả cho app: với bé 7 tuổi đây là phần đúng tuổi và đáng chấm
+   nhẹ nhàng. Với bé 4 tuổi thì KHÔNG chấm gì cả — bé nhỏ chỉ nên
    chơi mức "nhìn chữ" (từ in đầy đủ, bé xếp theo chữ cái đầu nhìn
    thấy được), coi như nhận mặt chữ. Mỗi bộ mang truongLop: 2 và
    choBeNho để giao diện tự biết.
@@ -7461,7 +7694,7 @@ var CHU_SO_GHI_CHU = "Chạm vào từng bạn trong vườn để đếm cùng 
    Cách tích hợp: thay storyTitle/story của đúng bài đọc n tương ứng
    trong READING, giữ nguyên focus, pics, words, sents và thứ tự bài.
    Câu hỏi đọc hiểu của 6 bài này (02-doc-hieu.js) đã viết theo BẢN
-   MỚI và mang cờ canTruyenMoi: true — nếu Linh không nhận bản viết
+   MỚI và mang cờ canTruyenMoi: true — nếu không nhận bản viết
    lại nào thì phải bỏ luôn bộ câu hỏi của bài đó, đừng giữ nửa nọ
    nửa kia.
 
@@ -7586,7 +7819,7 @@ var THO_NOI_DAI = [
       "Sáng ra, lợn con", /* "sáng" là vần ang, bài 12 chưa dạy — xem ghi chú dưới */
       "Lon ton ra sân"
     ],
-    ghiChu: "Dòng 4 có \"sáng/sân\" vượt vốn bài 12 (ang ở bài 19-20, sân là ân thì đã có). Nếu Linh muốn giữ kỷ luật vốn âm tuyệt đối của 28 bài chính thì dùng banSachVoAm dưới đây; tôi để cả hai vì bản có \"sáng ra\" đọc tự nhiên hơn hẳn và thơ là phần nghe Gấu đọc, không phải phần bé tự đánh vần.",
+    ghiChu: "Dòng 4 có \"sáng/sân\" vượt vốn bài 12 (ang ở bài 19-20, sân là ân thì đã có). Nếu muốn giữ kỷ luật vốn âm tuyệt đối của 28 bài chính thì dùng banSachVoAm dưới đây; tôi để cả hai vì bản có \"sáng ra\" đọc tự nhiên hơn hẳn và thơ là phần nghe Gấu đọc, không phải phần bé tự đánh vần.",
     banSachVoAm: [
       "Chín chú lợn con",
       "Ăn đã no tròn",
@@ -8456,7 +8689,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
        BẢNG ĐÁNH VẦN — đủ sáu thanh, tách rõ hai loại tiếng.
 
        Lượt trước giấu mọi tiếng không có từ thật sau ô gạch chéo, và
-       Linh bắt được hậu quả ngay: bảng g chỉ còn gà, gò, gõ, gỗ, gỡ,
+       Hậu quả thấy được ngay: bảng g chỉ còn gà, gò, gõ, gỗ, gỡ,
        gụ. Bảng đánh vần sinh ra để bé luyện đủ sáu thanh theo hàng,
        nên một bảng thủng lỗ chỗ làm mất đúng nhịp luyện đó cùng cảm
        giác hệ thống của thanh điệu. Chuyện "niếng" và "khướn" khác
@@ -9513,17 +9746,76 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
         var cards = box.querySelectorAll(".sentcard");
         R.sents.forEach(function(s,i){ cards[i].appendChild(speakerBtn(s, 0.9)); });
       } else if(readingTab === "story"){
+        /* Sách nói sống ngay trong bài học: mỗi câu một clip đóng gói nên
+           mốc câu là thật, không phải đoán. Đọc tới đâu câu sáng tới đó,
+           chạm câu nghe lại câu, chạm một tiếng nghe tiếng đó rời. */
         box.innerHTML = '<div class="story-layout"><div class="story-side">' + gauPoseHTML("doc-sach") +
-          '<div class="btnrow" style="justify-content:center"><button class="btn alt" id="storyAllBtn">🔊 Nghe cả truyện</button>' +
-          '<button class="btn" id="storyToDH">💡 Trả lời câu hỏi ›</button></div></div>' +
+          '<div class="story-controls"><button class="btn alt" id="storyAllBtn">▶️ Nghe cả truyện</button>' +
+          '<button class="btn" id="storyPauseBtn" disabled>⏸️ Tạm dừng</button>' +
+          '<button class="btn" id="storySlowBtn">🐢 Đọc chậm</button>' +
+          '<button class="btn" id="storyToDH">💡 Trả lời câu hỏi ›</button></div>' +
+          '<p class="small" style="text-align:center;font-weight:700">Chạm vào một câu để nghe lại câu đó. Chạm vào tiếng nào khó, Gấu đọc riêng tiếng đó.</p></div>' +
           '<div><h3 class="secttl" style="margin-top:0">📖 ' + esc(R.storyTitle || "Truyện ngắn") + "</h3>" +
-          '<div class="story-lines">' + R.story.map(function(l){
-            return '<div class="poemline"><span class="pl">' + esc(l) + "</span></div>";
+          '<div class="story-lines">' + R.story.map(function(l,i){
+            var syls = l.split(/(\s+)/).map(function(tok){
+              var w = tok.replace(/^[“"'(]+|[”"').,!?;:…]+$/g,"");
+              if(!w || /^\s+$/.test(tok)) return esc(tok);
+              return '<span class="story-syl" data-syl="' + esc(w.toLowerCase()) + '">' + esc(tok) + "</span>";
+            }).join("");
+            return '<div class="poemline" data-line="' + i + '" role="button" tabindex="0"><span class="pl">' + syls + "</span></div>";
           }).join("") + "</div></div></div>";
         var lines = box.querySelectorAll(".poemline");
-        R.story.forEach(function(l,i){ lines[i].appendChild(speakerBtn(l, 0.9)); });
-        document.getElementById("storyAllBtn").addEventListener("click", function(){ speakChain(R.story.slice(), 0.85); });
-        document.getElementById("storyToDH").addEventListener("click", function(){ readingTab = "dh"; dhState = null; renderReadingBody(); });
+        var storySlow = false, storyPlaying = false, storyPaused = false;
+        var pauseBtn = document.getElementById("storyPauseBtn");
+        var slowBtn = document.getElementById("storySlowBtn");
+        function storyHighlight(i){
+          lines.forEach(function(el,j){ el.classList.toggle("dang-doc", j === i); });
+          if(i >= 0 && lines[i]) lines[i].scrollIntoView({block:"nearest", behavior:"smooth"});
+        }
+        function storyEnd(){ storyPlaying = false; storyPaused = false; pauseBtn.disabled = true;
+          pauseBtn.textContent = "⏸️ Tạm dừng"; storyHighlight(-1); clipRateExtra = 1; }
+        function playStoryFrom(start){
+          var my = ++chainId; stopPackaged();
+          try{ speechSynthesis.cancel(); }catch(e){}
+          var ctx = getAudioCtx(); if(ctx && ctx.state === "suspended") ctx.resume();
+          clipRateExtra = storySlow ? 0.82 : 1;
+          storyPlaying = true; storyPaused = false;
+          pauseBtn.disabled = false; pauseBtn.textContent = "⏸️ Tạm dừng";
+          loadAudioManifest().then(function(){
+            var i = start;
+            (function next(){
+              if(my !== chainId) return;
+              if(i >= R.story.length){ storyEnd(); return; }
+              storyHighlight(i);
+              playPart(R.story[i], curSpeed().word * (storySlow ? 0.82 : 1), my, function(){
+                i++;
+                if(my === chainId) setTimeout(next, storySlow ? 650 : 380);
+              });
+            })();
+          });
+        }
+        document.getElementById("storyAllBtn").addEventListener("click", function(){ playStoryFrom(0); });
+        pauseBtn.addEventListener("click", function(){
+          var ctx = getAudioCtx(); if(!ctx || !storyPlaying) return;
+          if(storyPaused){ ctx.resume(); storyPaused = false; pauseBtn.textContent = "⏸️ Tạm dừng"; }
+          else { ctx.suspend(); storyPaused = true; pauseBtn.textContent = "▶️ Nghe tiếp"; }
+        });
+        slowBtn.addEventListener("click", function(){
+          storySlow = !storySlow; slowBtn.classList.toggle("sel", storySlow);
+          slowBtn.textContent = storySlow ? "🐢 Đang đọc chậm" : "🐢 Đọc chậm";
+        });
+        lines.forEach(function(el,i){
+          el.addEventListener("click", function(){ playStoryFrom(i); });
+          el.querySelectorAll(".story-syl").forEach(function(sp){
+            sp.addEventListener("click", function(ev){
+              ev.stopPropagation();
+              sp.classList.add("cham"); setTimeout(function(){ sp.classList.remove("cham"); }, 900);
+              var ctx = getAudioCtx(); if(ctx && ctx.state === "suspended") ctx.resume();
+              storyEnd(); speak(sp.getAttribute("data-syl"));
+            });
+          });
+        });
+        document.getElementById("storyToDH").addEventListener("click", function(){ storyEnd(); readingTab = "dh"; dhState = null; renderReadingBody(); });
       } else {
         renderDocHieu(box, R);
       }
@@ -10427,9 +10719,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
             b.addEventListener("click", fn); row.appendChild(b);
           }
           if(it.sound){
-            btn("🔊 Âm", function(){ speak(spokenSound(it.w), 0.8); });
+            btn("🔊 Âm (đóng gói)", function(){ speak(spokenSound(it.w), 0.8); });
+            btn("📱 Giọng máy", function(){ speakMachineOnly(spokenSound(it.w), 0.8); });
           } else {
-            btn("🔊 Tiếng", function(){ speak(it.w); });
+            btn("🔊 Tiếng (đóng gói)", function(){ speak(it.w); });
+            btn("📱 Giọng máy", function(){ speakMachineOnly(it.w); });
             btn("🗣️ Công thức", function(){ speakChain(spokenSpellParts(it.w), 0.4); });
             btn("Một hơi", function(){ speak(spokenSpellParts(it.w).join(", ") + ".", 0.9); });
             if(QA_CONTEXT[it.w]) btn("Trong từ: " + QA_CONTEXT[it.w], function(){ speak(QA_CONTEXT[it.w], 0.85); });
@@ -10447,11 +10741,33 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
           body.appendChild(row);
         });
       });
+      /* Clip còn cờ sau vòng sinh lại, đọc thẳng từ danh mục kho tiếng
+         nên trang này không bao giờ lệch với kho thật đang đóng gói. */
+      loadAudioManifest().then(function(m){
+        if(!m) return;
+        var rows = Object.keys(m.loai || {}).map(function(t){ return [t, "đã loại khỏi kho, app lùi giọng máy: " + m.loai[t].join("; ")]; })
+          .concat(Object.keys(m.co || {}).map(function(t){ return [t, "còn cờ nhẹ: " + m.co[t].join("; ")]; }))
+          .concat([["họe","lỗi phiên âm đã biết, chưa đóng gói"],["ngóe","lỗi phiên âm đã biết, chưa đóng gói"],["nhóe","lỗi phiên âm đã biết, chưa đóng gói"]]);
+        var h = document.createElement("h2"); h.className = "qa-h";
+        h.textContent = "Clip còn cờ và tiếng chưa đóng gói"; body.appendChild(h);
+        var p2 = document.createElement("p"); p2.className = "qa-sub";
+        p2.textContent = "Vòng kiểm tra tự động đã sinh lại mọi clip có cờ tới tám lần nữa; đây là phần còn lại. Tiếng chưa đóng gói sẽ do giọng của máy đọc.";
+        body.appendChild(p2);
+        rows.forEach(function(r){
+          var row = document.createElement("div"); row.className = "qa-row qa-flag";
+          row.innerHTML = '<span class="qa-w">' + esc(r[0]) + '</span><span class="qa-sent">' + esc(r[1]) + "</span>";
+          var b = document.createElement("button"); b.className = "qa-btn"; b.textContent = "🔊 Nghe";
+          b.addEventListener("click", function(){ speak(r[0]); }); row.appendChild(b);
+          var b2 = document.createElement("button"); b2.className = "qa-btn"; b2.textContent = "📱 Giọng máy";
+          b2.addEventListener("click", function(){ speakMachineOnly(r[0]); }); row.appendChild(b2);
+          body.appendChild(row);
+        });
+      });
       var v = document.getElementById("qaVoice");
       function showVoice(){
         if(v) v.innerHTML = viVoice
           ? "🔊 <b>Giọng đang đọc:</b> " + esc(viVoice.name) + " (" + esc(viVoice.lang) + (viVoice.localService ? ", có sẵn trên máy" : ", cần mạng") + "). Mức tốc độ: " + curSpeed().name + "."
-          : "🔇 Máy chưa nhận được giọng tiếng Việt, nên các nút nghe sẽ không kêu. Bố mẹ xem cách cài giọng trong Góc bố mẹ nhé.";
+          : "🔊 Tiếng đóng gói trong app vẫn đọc bình thường; máy này chưa có giọng tiếng Việt nên riêng nút Giọng máy sẽ không kêu.";
       }
       showVoice(); setTimeout(showVoice, 900);
       document.getElementById("qaCopy").addEventListener("click", function(){
