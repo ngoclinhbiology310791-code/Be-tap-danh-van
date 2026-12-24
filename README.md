@@ -16,7 +16,7 @@ App học đánh vần cho bé, chạy thẳng trên trình duyệt và dùng đ
 Bản trước sinh tiếng bằng cách ghép máy móc âm đầu với vần rồi tự thêm dấu sắc, nên bé có thể gặp những tiếng không có từ nào như "niếng" hay "khướn", kèm hình mượn của từ khác. Bản này bỏ hẳn cơ chế đó.
 
 - **Ghép vần** chỉ dùng 1.267 tổ hợp âm đầu + vần đã chọn tay trên 123 vần theo thứ tự bài học. Âm đầu nào không ghép được tiếng thật với vần đang chọn thì không xuất hiện. Luật c/k/qu, g/gh, ng/ngh và gi đã áp sẵn, nên c, g, gh, gi, k, ngh, qu trở lại đúng chỗ của chúng.
-- **Thanh là bước bé tự chọn** và hiện rõ trong công thức: `c + a = ca`, rồi `ca + thanh sắc = cá`. Thanh ngang được nói rõ là không thêm dấu. Chỉ thanh nào thật sự có từ mới hiện ra.
+- **Thanh là bước bé tự chọn** và hiện rõ trong công thức: `cờ – a – ca`, rồi `ca + thanh sắc = cá`. Thanh ngang ghi rõ tiếng giữ nguyên. Chỉ thanh nào thật sự có từ mới hiện ra.
 - **Hình thưởng là của chính từ ví dụ** của tổ hợp đó. Nếu bé chọn một thanh khác thanh trong từ ví dụ, thẻ hình ghi rõ tiếng nào cùng tổ hợp mới có từ ấy.
 - **Bảng đánh vần và bảng vần hiện đủ các thanh mà vần cho phép**, vì bảng sinh ra để bé luyện thanh theo hàng. Từ thật đậm và có màu; tiếng còn lại là **tiếng luyện đọc** xám nhạt, viền đứt, kèm chú giải bằng lời của bé ngay trên bảng. Bé chạm ô xám vẫn nghe và đánh vần từng bước được, nhưng app nói rõ tiếng đó không có nghĩa. Vần kết thúc c, ch, p, t vẫn chỉ có hai cột sắc và nặng, và app không sinh tổ hợp âm đầu + vần mới: bảng vần chỉ có hàng cho âm đầu đã ghép được từ thật với vần đó, nên "niếng" vẫn không xuất hiện.
 - Danh sách tiếng thật nay có 4.159 tiếng. Lượt soát tối 19/12 bổ sung 1.080 tiếng từng bị loại vì "chưa quen thuộc cho bé" dù là từ thật như *bệ cửa, học bạ, do đó, bú mẹ, kiểm tra, truyện tranh*; mỗi tiếng bổ sung đều kèm một từ ví dụ trong dữ liệu. Tiếng thật nhưng không hợp tuổi ở dạng tiếng luyện đọc. Kiểm tra, hộp ôn, đọc hiểu và hình thưởng ghép vần vẫn chỉ dùng từ thật.
@@ -44,7 +44,7 @@ Giao diện được dựng lại cho máy tính bảng Huawei và Android, dọ
 
 ## Giọng đọc
 
-Mọi tiếng, âm, vần, từ, câu và truyện đều có tiếng đóng gói sẵn trong thư mục `audio/` — 9.451 clip trong 77 gói nhỏ. App không tải cả kho lúc mở: bé chạm tới tiếng nào, app mới lấy đúng gói chứa tiếng đó rồi giữ lại trên máy, nên máy Huawei không có giọng tiếng Việt vẫn học đủ, và một bài học chỉ tải thêm chừng một tới vài MB. Truyện trong 34 bài đọc nghe được cả truyện với câu đang đọc sáng lên, tạm dừng, đọc chậm, chạm một câu để nghe lại câu đó và chạm một tiếng để nghe riêng tiếng ấy.
+Mọi tiếng, âm, vần, từ, câu và truyện đều có tiếng đóng gói sẵn trong thư mục `audio/` — 9.453 clip trong 79 gói nhỏ. App không tải cả kho lúc mở: bé chạm tới tiếng nào, app mới lấy đúng gói chứa tiếng đó rồi giữ lại trên máy, nên máy Huawei không có giọng tiếng Việt vẫn học đủ, và một bài học chỉ tải thêm chừng một tới vài MB. Truyện trong 34 bài đọc nghe được cả truyện với câu đang đọc sáng lên, tạm dừng, đọc chậm, chạm một câu để nghe lại câu đó và chạm một tiếng để nghe riêng tiếng ấy.
 
 Giọng này là **giọng tổng hợp bằng AI**, sinh bằng [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) v3 Turbo theo Apache License 2.0; xem `LICENSE` và `NOTICE`. Nó không phải bản ghi của một cô giáo. Mỗi clip đều qua vòng kiểm tra tự động về độ dài, số cụm âm và đường cao độ, clip đáng ngờ được sinh lại, nhưng giọng tổng hợp vẫn có thể đọc chưa chuẩn một tiếng nào đó. Chỉ vài câu thay đổi theo lúc học, như câu báo điểm số, mới dùng giọng của máy; máy thiếu giọng tiếng Việt thì app bỏ qua câu ấy thay vì đọc bừa bằng giọng tiếng Anh.
 
@@ -77,3 +77,8 @@ Một file `index.html` tự chứa, không tải phông chữ, thư viện hay 
   - Thu gọn thanh tốc độ đọc & chế độ đọc thành 1 thanh nút bấm nhanh 1 chạm.
   - Thanh chân trang chỉ còn *Góc bố mẹ · Đặt lại tiến độ*; đã bỏ hẳn nút/hướng dẫn Cài App theo yêu cầu 24/12. Thanh tốc độ/chế độ đọc thu nhỏ gọn một hàng. Kho clip giọng Ngọc Linh đóng gói giữ nguyên dùng lại, không sinh lại.
   - Nâng cache giao diện lên `be-tap-danh-van-gau-mat-9` (giữ nguyên `AUDIO_CACHE` để không phải tải lại kho MP3).
+
+## Sửa công thức đánh vần và mảnh ê/ô (24/12/2026)
+
+- Công thức hiện cách đọc như cô giáo: `dờ – ê – dê`, rồi `thanh ngang: dê giữ nguyên`; thanh khác ghi `dê + thanh sắc = dế`. Không còn ghi "không thêm dấu" (ê/ô/ơ/ă/â đã có dấu mũ/dấu móc sẵn).
+- Mảnh rời ê và ô khi đánh vần bị nghe thành i và khó nghe: sinh lại 30 clip mảnh ê/ô (ê, ế, ề, êm, ên, ênh, êu, uê, uênh, ếch, ếp, ết, ệch, ệp, ệt, ô, ố, ồ, ổ, ộ, ôi, ôm, ôn, ông, ốc, ộp, ốt, ộc, ột, ốp) bằng phiên âm tường minh, chọn bản formant đúng tâm nguyên âm nhất (ê 405/2472 Hz, ô 410/864 Hz) vào gói `audio/g78-sua-e-o.mp3`. Số đo không thay tai nghe: cần nghe duyệt lại ê so i/e và ô so o/ơ trên máy thật trước khi cho bé học tiếp phần này.

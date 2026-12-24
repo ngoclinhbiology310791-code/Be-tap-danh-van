@@ -4313,8 +4313,8 @@
           b.classList.add("sel");
           blendCur = applyTone(o + blendRhyme, 1);
           blendSetStage(blendCur,
-            '<span class="c-init">' + esc(o) + '</span> + <span class="c-rhyme">' + esc(blendRhyme) +
-            '</span> = ' + esc(blendCur));
+            '<span class="c-init">' + esc(spokenInitName(o)) + '</span> – <span class="c-rhyme">' + esc(spokenRhyme(blendRhyme)) +
+            '</span> – ' + esc(blendCur));
           animateBlend(o, blendRhyme, blendCur);
           speakSpell(blendCur);
           ting();
@@ -4375,8 +4375,8 @@
         noteAnswer(true);
         addBlendStar(); ting(); setTimeout(fanfare, 160);
         blendSetStage(qz.targetSyl,
-          '<span class="c-init">' + esc(o) + '</span> + <span class="c-rhyme">' + esc(blendRhyme) +
-          '</span> = ' + esc(qz.targetSyl));
+          '<span class="c-init">' + esc(spokenInitName(o)) + '</span> – <span class="c-rhyme">' + esc(spokenRhyme(blendRhyme)) +
+          '</span> – ' + esc(qz.targetSyl));
         animateBlend(o, blendRhyme, qz.targetSyl);
         fb.className = "feedback good";
         fb.textContent = "Đúng rồi! Tiếng “" + qz.targetSyl + "” — Bé được 1 sao ⭐";
@@ -4498,15 +4498,16 @@
       if(closed){
         /* một bước duy nhất: âm đầu + vần đã mang thanh sắc/nặng */
         var sayR = applyTone(a.rhyme, a.tone || 1);
-        step1Formula = (a.init ? '<span class="c-init">' + esc(a.init) + '</span> + ' : "") +
-          '<span class="c-rhyme">' + esc(sayR) + '</span> = <b>' + esc(a.full) + '</b>';
+        step1Formula = (a.init ? '<span class="c-init">' + esc(spokenInitName(a.init)) + '</span> – ' : "") +
+          '<span class="c-rhyme">' + esc(spokenRhyme(sayR)) + '</span> – <b>' + esc(a.full) + '</b>';
         step1Speak = spokenSpellParts(syl); step2Speak = [a.full];
         html += '<div class="stepbox"><span class="lbl">Ghép âm đầu + vần</span><span class="formula">' + step1Formula + '</span></div>';
         html += '<div class="stepbox"><span class="lbl">Nhớ nhé</span><span class="formula" style="font-size:17px;line-height:1.45">' + CLOSED_NOTE + '</span></div>';
       } else {
         if(a.init){
-          step1Formula = '<span class="c-init">' + esc(a.init) + '</span> + <span class="c-rhyme">' + esc(a.rhyme) +
-                         '</span> = ' + esc(a.plain);
+          step1Formula = '<span class="c-init">' + esc(spokenInitName(a.init)) + '</span> – <span class="c-rhyme">' +
+                         esc(spokenRhyme(/[aeiouyăâêôơư]/.test(a.rhyme) ? a.rhyme : "i" + a.rhyme)) +
+                         '</span> – ' + esc(a.plain);
           step1Speak = [spokenInitName(a.init), spokenRhyme(/[aeiouyăâêôơư]/.test(a.rhyme) ? a.rhyme : "i" + a.rhyme), a.plain];
         } else {
           var rp = rhymeParts(a.rhyme);
@@ -4522,9 +4523,9 @@
                   '<span class="formula">' + esc(a.plain) + ' + <span class="c-tone">thanh ' + TONE_NAMES[a.tone] + '</span> = ' + fullHTML + '</span></div>';
           step2Speak = [a.plain, TONE_NAMES[a.tone], a.full];
         } else {
-          html += '<div class="stepbox"><span class="lbl">Bước 2 · Thanh ngang</span><span class="formula">' + esc(a.plain) +
-                  ' không thêm dấu — đọc là <b>' + esc(a.full) + '</b></span></div>';
-          step2Speak = [a.plain];
+          html += '<div class="stepbox"><span class="lbl">Bước 2 · Thanh ngang</span><span class="formula">' +
+                  '<b>' + esc(a.full) + '</b> giữ nguyên</span></div>';
+          step2Speak = ["ngang", a.full];
         }
       }
       html += '<div class="btnrow">' +
@@ -4935,9 +4936,10 @@
       var pr = document.getElementById("pracPrompt");
       var ph = '<span>🧩 Ghép đúng tiếng mẫu:</span><span class="bigsyl">' + esc(t.syl) + '</span>';
       if(prac2.built){
-        ph += '<span class="formula">Bé ghép: <span class="c-init">' + esc(prac2.selCons) + '</span> + <span class="c-rhyme">' +
-              esc(prac2.selVowel) + '</span>' + (prac2.selTone ? ' + <span class="c-tone">' + TONE_NAMES[prac2.selTone] + '</span>' : "") +
-              ' = ' + esc(prac2.built) + '</span>';
+        ph += '<span class="formula">Bé ghép: <span class="c-init">' + esc(spokenInitName(prac2.selCons)) + '</span> – <span class="c-rhyme">' +
+              esc(spokenRhyme(prac2.selVowel)) + '</span> – ' + esc(prac2.built) +
+              (prac2.selTone ? ' + <span class="c-tone">thanh ' + TONE_NAMES[prac2.selTone] + '</span>' : ' · <span class="c-tone">thanh ngang</span> giữ nguyên') +
+              '</span>';
       }
       pr.innerHTML = ph;
       var fb = document.getElementById("pracFeedback");
@@ -5238,7 +5240,7 @@
       }
       var a = analyze(L.ana);
       var initTxt = a.init ? "âm <b class='c-init'>" + esc(a.init) + "</b> đứng trước" : "tiếng bắt đầu ngay bằng vần (không có âm đầu)";
-      var toneTxt = a.tone ? "thêm <b class='c-tone'>thanh " + TONE_NAMES[a.tone] + "</b>" : "không thêm dấu thanh (thanh ngang)";
+      var toneTxt = a.tone ? "thêm <b class='c-tone'>thanh " + TONE_NAMES[a.tone] + "</b>" : "thanh <b class='c-tone'>ngang</b>, tiếng giữ nguyên";
       h += '<div class="gamebox"><h3>🔍 Phân tích tiếng “' + esc(L.ana) + '”</h3>' +
            '<div class="anabox">' +
            '<div class="anapart init"><div class="ap-l">Âm đầu</div><div class="ap-v">' + (esc(a.init) || "—") + "</div></div>" +
@@ -9036,20 +9038,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
       return hit ? hit.thanh : analyze(syl).tone;
     }
     function comboFormulaHTML(t, tone, syl){
-      /* Thanh hiện rõ thành một bước riêng; thanh ngang nói rõ không dấu.
-         Vần đóng đã mang thanh ngay từ lúc ghép nên công thức một bước,
-         đúng như cách app vẫn đánh vần bạc. */
+      /* Công thức hiện CÁCH ĐỌC như cô giáo đánh vần: tên âm đầu đọc
+         thành tiếng (d đọc "dờ", gi đọc "di", qu đọc "quờ"), rồi vần,
+         rồi tiếng ghép: dờ – ê – dê. Mặt chữ âm đầu/vần vẫn thấy ở
+         hàng chọn hai bên. Thanh là bước riêng: thanh ngang thì tiếng
+         giữ nguyên — không ghi "không thêm dấu" vì ê/ô/ơ/ă/â đã có dấu
+         mũ/dấu móc sẵn, ghi vậy bé hiểu sai. Vần đóng đã mang thanh
+         ngay từ lúc ghép nên công thức một bước. */
+      var vanNoi = (t.amDau === "qu" && t.van.charAt(0) === "u") ? t.van.slice(1) : t.van;
       if(isClosedRhyme(t.van)){
-        return '<div class="formula-lines"><span class="c-init">' + esc(t.amDau) + '</span> + <span class="c-rhyme">' +
-          esc(applyTone(t.van, tone || 1)) + '</span> <span class="eq">=</span> <b>' + esc(syl) + "</b>" +
+        return '<div class="formula-lines"><span class="c-init">' + esc(spokenInitName(t.amDau)) + '</span> – <span class="c-rhyme">' +
+          esc(spokenRhyme(applyTone(t.van, tone || 1))) + '</span> – <b>' + esc(syl) + "</b>" +
           '<div class="fl2">vần ' + esc(t.van) + " chỉ đọc với thanh <span class=\"c-tone\">" + TONE_NAMES[tone] + "</span> hoặc " +
           (tone === 1 ? "nặng" : "sắc") + "</div></div>";
       }
-      var l1 = '<span class="c-init">' + esc(t.amDau) + '</span> + <span class="c-rhyme">' + esc(t.van) +
-        '</span> <span class="eq">=</span> ' + esc(t.goc);
+      var l1 = '<span class="c-init">' + esc(spokenInitName(t.amDau)) + '</span> – <span class="c-rhyme">' + esc(spokenRhyme(vanNoi)) +
+        '</span> – ' + esc(t.goc);
       var l2 = tone
         ? esc(t.goc) + ' + <span class="c-tone">thanh ' + TONE_NAMES[tone] + '</span> <span class="eq">=</span> <b>' + esc(syl) + "</b>"
-        : esc(t.goc) + ' <span class="c-tone">không thêm dấu</span> <span class="eq">=</span> <b>' + esc(syl) + "</b> (thanh ngang)";
+        : '<span class="c-tone">thanh ngang</span>: <b>' + esc(syl) + "</b> giữ nguyên";
       return '<div class="formula-lines">' + l1 + '<div class="fl2">' + l2 + "</div></div>";
     }
     function speakCombo(t, tone, syl){
@@ -9599,7 +9606,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { gauSVG: 
       }
       h += "</div><div>";
       var a = analyze(L.ana);
-      var toneTxt = a.tone ? "thêm <b class='c-tone'>thanh " + TONE_NAMES[a.tone] + "</b>" : "không thêm dấu (thanh ngang)";
+      var toneTxt = a.tone ? "thêm <b class='c-tone'>thanh " + TONE_NAMES[a.tone] + "</b>" : "thanh <b class='c-tone'>ngang</b>, tiếng giữ nguyên";
       h += '<div class="gamebox"><h3>🔍 Phân tích tiếng “' + esc(L.ana) + '”</h3><div class="anabox">' +
         '<div class="anapart init"><div class="ap-l">Âm đầu</div><div class="ap-v">' + (esc(a.init) || "—") + "</div></div>" +
         '<div class="anapart rhyme"><div class="ap-l">Vần</div><div class="ap-v">' + esc(a.rhyme) + "</div></div>" +

@@ -1,4 +1,4 @@
-const CACHE = 'be-tap-danh-van-gau-mat-10';
+const CACHE = 'be-tap-danh-van-gau-mat-11';
 /* Kho tiếng đóng gói có bộ nhớ đệm riêng và KHÔNG bị xóa khi app lên bản
    mới: gói MP3 nào bé đã nghe thì ở lại trên máy, nên cập nhật app không
    bắt nhà tải lại cả kho giọng qua mạng. Chỉ đổi số ở đây khi chính kho
