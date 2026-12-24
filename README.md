@@ -60,3 +60,20 @@ Tiến độ của bé nằm trong trình duyệt theo đúng địa chỉ cũ, 
 ## Kỹ thuật
 
 Một file `index.html` tự chứa, không tải phông chữ, thư viện hay dịch vụ nào từ mạng, cộng kho tiếng `audio/`, `manifest.json`, `sw.js` và icon trong `assets/`. Cài được vào màn hình chính; app và mọi gói tiếng đã nghe đều mở lại được khi không có mạng, gói tiếng chưa từng tải thì cần mạng lần đầu. App có chế độ tối, tôn trọng cài đặt giảm chuyển động của máy, không quảng cáo và không gửi dữ liệu đi đâu cả — tiến độ của bé chỉ nằm trên máy.
+
+
+---
+
+## Bản nâng cấp giao diện gọn đẹp & tối ưu phát âm (24/12/2026)
+
+- **Tối ưu phát âm tiếng Việt:**
+  - Giữ tốc độ chuẩn 1.0x cho các tiếng đơn / clip ngắn (< 1,15 giây) để bảo toàn tuyệt đối thanh điệu và âm đầu/cuối, loại bỏ hoàn toàn hiện tượng méo tiếng do WSOLA.
+  - Nâng cấp thuật toán giãn tốc độ cho câu/truyện dài bằng tương quan chuẩn hóa + làm mượt mép âm thanh (fade-in/out 5–8ms) để triệt tiêu tiếng "tách" giữa các clip.
+  - Tăng bộ đệm RAM lên 12 gói âm thanh giúp bấm nghe mượt và tức thì hơn.
+- **Sửa triệt để chế độ tối (Dark Mode) & đồng bộ giao diện:**
+  - Thay toàn bộ nền trắng cứng (`#fff`) ở các màn hình mới (*Chữ hoa & dấu câu, Cặp dễ lẫn, Chữ số, Hộp ôn, Cổng bố mẹ, Kiểm tra phát âm*) sang biến màu động.
+  - Đồng bộ `theme-color` (`#2c8a5a`) giữa `index.html` và `manifest.json`.
+- **Trang chủ gọn gàng, nổi 3D Vườn Tre:**
+  - Thu gọn thanh tốc độ đọc & chế độ đọc thành 1 thanh nút bấm nhanh 1 chạm.
+  - Thanh chân trang chỉ còn *Góc bố mẹ · Đặt lại tiến độ*; đã bỏ hẳn nút/hướng dẫn Cài App theo yêu cầu 24/12. Thanh tốc độ/chế độ đọc thu nhỏ gọn một hàng. Kho clip giọng Ngọc Linh đóng gói giữ nguyên dùng lại, không sinh lại.
+  - Nâng cache giao diện lên `be-tap-danh-van-gau-mat-9` (giữ nguyên `AUDIO_CACHE` để không phải tải lại kho MP3).

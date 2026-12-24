@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
     <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#e8641c" />
+    <meta name="theme-color" content="#2c8a5a" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -145,7 +145,7 @@
       /* Cổng bố mẹ: che liên kết ngoài và nút xóa tiến độ khỏi tay bé */
       .parentgate{ position:fixed; inset:0; z-index:999; background:rgba(38,50,56,.55);
         display:flex; align-items:center; justify-content:center; padding:18px; }
-      .parentgate .pg-card{ background:#fff; border-radius:22px; padding:24px 22px; max-width:380px; width:100%;
+      .parentgate .pg-card{ background:var(--card); color:var(--ink); border-radius:22px; padding:24px 22px; max-width:380px; width:100%;
         text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.28); }
       .parentgate .pg-title{ font-size:21px; font-weight:800; margin-bottom:8px; }
       .parentgate .pg-q{ font-size:17px; font-weight:600; color:var(--ink-soft); line-height:1.5; }
@@ -157,7 +157,7 @@
       .parentgate .pg-row button{ font:inherit; font-weight:800; font-size:17px; border:none; cursor:pointer;
         border-radius:999px; padding:13px 26px; min-height:50px; }
       .parentgate .pg-ok{ background:var(--brand); color:#fff; }
-      .parentgate .pg-cancel{ background:#eef3f1; color:var(--ink-soft); }
+      .parentgate .pg-cancel{ background:var(--card2); color:var(--ink-soft); }
       .bubble{
         flex:1; background:var(--card); border:2px solid var(--line); border-radius:18px;
         padding:12px 16px; box-shadow:var(--shadow);
@@ -1716,36 +1716,36 @@
       .case-match{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
       .case-col{ display:grid; gap:10px; }
       .case-card{ min-height:72px; font-size:44px; font-weight:800; border:3px solid var(--line,#e3d3b8);
-        background:#fff; border-radius:18px; cursor:pointer; font-family:inherit; display:flex;
+        background:var(--card); color:var(--ink); border-radius:18px; cursor:pointer; font-family:inherit; display:flex;
         align-items:center; justify-content:center; gap:12px; line-height:1.25; padding:4px 10px; }
-      .case-card.sel{ border-color:var(--brand); background:#fff3e6; }
-      .case-card.done{ border-color:var(--green); background:#eaf7ec; opacity:.85; }
-      .case-card.wrong{ border-color:var(--red); background:#fdecec; }
+      .case-card.sel{ border-color:var(--brand); background:var(--brand-soft); }
+      .case-card.done{ border-color:var(--green); background:var(--green-soft); opacity:.85; }
+      .case-card.wrong{ border-color:var(--red); background:var(--red-soft); }
       .cc-ex{ font-size:19px; font-weight:700; }
       .mark-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-      .mark-card{ background:#fff; border:2px solid var(--line,#e3d3b8); border-radius:20px; padding:16px 20px;
+      .mark-card{ background:var(--card); border:2px solid var(--line,#e3d3b8); border-radius:20px; padding:16px 20px;
         display:grid; grid-template-columns:auto 1fr; column-gap:18px; align-items:center; }
       .mark-card .mk{ grid-row:span 4; font-size:84px; font-weight:800; color:var(--brand); line-height:1; }
       .mark-card .mn{ font-size:23px; font-weight:800; }
       .mark-card .mw{ font-weight:700; color:var(--ink-soft); }
       .mark-card p{ margin:6px 0; font-weight:600; }
       .mark-card .mex{ font-size:20px; font-weight:800; display:flex; gap:10px; align-items:center; }
-      .fix-sent{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:#fff;
+      .fix-sent{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--card);
         border:2px solid var(--line,#e3d3b8); border-radius:20px; padding:20px; min-height:96px; }
-      .fix-word{ font-size:32px; font-weight:800; font-family:inherit; background:#fff8ec;
-        border:2px dashed #d9bd8a; border-radius:14px; padding:8px 14px; cursor:pointer; min-height:60px; }
-      .fix-word.fixed{ border:2px solid var(--green); background:#eaf7ec; }
-      .fix-word.wrong{ border-color:var(--red); background:#fdecec; }
+      .fix-word{ font-size:32px; font-weight:800; font-family:inherit; background:var(--card2); color:var(--ink);
+        border:2px dashed var(--line); border-radius:14px; padding:8px 14px; cursor:pointer; min-height:60px; }
+      .fix-word.fixed{ border:2px solid var(--green); background:var(--green-soft); }
+      .fix-word.wrong{ border-color:var(--red); background:var(--red-soft); }
       .fix-end{ font-size:36px; font-weight:800; color:var(--ink-soft); }
       .fix-end.fixed{ color:var(--green); }
       .mark-pick{ display:flex; gap:14px; margin-top:14px; }
       .mark-btn{ width:84px; height:84px; font-size:52px; font-weight:800; font-family:inherit;
-        border:3px solid var(--line,#e3d3b8); background:#fff; border-radius:20px; cursor:pointer; line-height:1; }
-      .mark-btn.wrong{ border-color:var(--red); background:#fdecec; opacity:.6; }
-      .breath-card{ background:#fff; border:2px solid var(--line,#e3d3b8); border-radius:20px; padding:16px 18px; }
+        border:3px solid var(--line,#e3d3b8); background:var(--card); color:var(--ink); border-radius:20px; cursor:pointer; line-height:1; }
+      .mark-btn.wrong{ border-color:var(--red); background:var(--red-soft); opacity:.6; }
+      .breath-card{ background:var(--card); border:2px solid var(--line,#e3d3b8); border-radius:20px; padding:16px 18px; }
       .breath-cum{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-      .cum{ font-size:22px; font-weight:800; font-family:inherit; background:#eef7ef;
-        border:2px solid #bcdcc2; border-radius:14px; padding:10px 14px; cursor:pointer; min-height:52px; }
+      .cum{ font-size:22px; font-weight:800; font-family:inherit; background:var(--green-soft); color:var(--ink);
+        border:2px solid var(--green); border-radius:14px; padding:10px 14px; cursor:pointer; min-height:52px; }
       .breath-pause{ font-size:26px; color:var(--ink-soft); }
       .breath-card p{ font-weight:600; color:var(--ink-soft); }
       .pair-pic{ font-size:84px; line-height:1.15; }
@@ -1754,21 +1754,21 @@
       .pair-hint{ font-weight:700; color:var(--ink-soft); font-size:18px; margin:8px 0 4px; }
       .basket-row{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
       .basket{ min-height:104px; font-size:44px; font-weight:800; font-family:inherit; cursor:pointer;
-        background:#fff8ec; border:3px dashed #d9bd8a; border-radius:22px; display:flex;
+        background:var(--card2); color:var(--ink); border:3px dashed var(--line); border-radius:22px; display:flex;
         align-items:center; justify-content:center; gap:14px; }
       .basket .b-ico{ font-size:52px; }
-      .basket.right{ border:3px solid var(--green); background:#eaf7ec; }
-      .basket.wrong{ border-color:var(--red); background:#fdecec; opacity:.6; }
-      .num-card{ background:#fff; border:2px solid var(--line,#e3d3b8); border-radius:20px; padding:14px 10px;
+      .basket.right{ border:3px solid var(--green); background:var(--green-soft); }
+      .basket.wrong{ border-color:var(--red); background:var(--red-soft); opacity:.6; }
+      .num-card{ background:var(--card); color:var(--ink); border:2px solid var(--line,#e3d3b8); border-radius:20px; padding:14px 10px;
         cursor:pointer; font-family:inherit; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:150px; }
       .n-big{ font-size:64px; font-weight:800; color:var(--brand); line-height:1.1; }
       .n-chu{ font-size:21px; font-weight:800; }
       .n-pics{ font-size:20px; line-height:1.3; }
       .num-card.pop{ animation:gauPop .4s; }
       @keyframes gauPop{ 40%{ transform:scale(1.07); } }
-      .garden{ display:flex; flex-wrap:wrap; gap:12px; background:linear-gradient(#e8f6e9,#d7efda);
-        border:2px solid #bcdcc2; border-radius:22px; padding:20px; min-height:170px; align-content:center; }
-      .garden-item{ position:relative; width:88px; height:88px; font-size:56px; background:#fff;
+      .garden{ display:flex; flex-wrap:wrap; gap:12px; background:linear-gradient(180deg,var(--sky2),var(--card2));
+        border:2px solid var(--line); border-radius:22px; padding:20px; min-height:170px; align-content:center; }
+      .garden-item{ position:relative; width:88px; height:88px; font-size:56px; background:var(--card);
         border:3px solid transparent; border-radius:20px; cursor:pointer; line-height:1; }
       .garden-item.counted{ border-color:var(--green); }
       .count-tag{ position:absolute; top:-10px; right:-8px; background:var(--green); color:#fff;
@@ -1776,11 +1776,11 @@
         display:flex; align-items:center; justify-content:center; }
       .num-pick{ display:flex; gap:14px; margin-top:14px; }
       .num-btn{ width:92px; height:92px; font-size:48px; font-weight:800; font-family:inherit;
-        border:3px solid var(--line,#e3d3b8); background:#fff; border-radius:20px; cursor:pointer; }
-      .num-btn.right{ border-color:var(--green); background:#eaf7ec; }
-      .num-btn.wrong{ border-color:var(--red); background:#fdecec; opacity:.6; }
-      .panelbox{ background:#fff; border:2px solid var(--line,#e3d3b8); border-radius:22px; padding:18px 20px; }
-      .reviewrow{ display:flex; gap:12px; align-items:center; background:#fff;
+        border:3px solid var(--line,#e3d3b8); background:var(--card); color:var(--ink); border-radius:20px; cursor:pointer; }
+      .num-btn.right{ border-color:var(--green); background:var(--green-soft); }
+      .num-btn.wrong{ border-color:var(--red); background:var(--red-soft); opacity:.6; }
+      .panelbox{ background:var(--card); border:2px solid var(--line,#e3d3b8); border-radius:22px; padding:18px 20px; }
+      .reviewrow{ display:flex; gap:12px; align-items:center; background:var(--card);
         border:2px solid var(--line,#e3d3b8); border-radius:18px; padding:10px 14px; margin-bottom:10px; }
       .rw-pic{ font-size:40px; }
       .rw-main{ flex:1; display:flex; flex-direction:column; }
@@ -1835,7 +1835,7 @@
         .learn-grid{ grid-template-columns:repeat(3,1fr); }
       }
       .vchips{ display:grid; gap:8px; }
-      .vchip{ min-height:56px; text-align:left; padding:8px 14px; border-radius:16px; background:#fff;
+      .vchip{ min-height:56px; text-align:left; padding:8px 14px; border-radius:16px; background:var(--card); color:var(--ink);
         border:2.5px solid var(--line,#e3d3b8); font-weight:800; font-size:17px; font-family:inherit; cursor:pointer; }
       .vchip.sel{ background:var(--brand); color:#fff; border-color:var(--brand-dark); }
 
@@ -1845,6 +1845,86 @@
       .story-controls{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:10px; }
       .story-controls .btn{ min-height:60px; font-size:18px; padding:10px 20px; }
       .story-controls .btn.sel{ outline:3px solid var(--brand); }
+    
+      /* ============================================================
+         BẢN NÂNG CẤP GIAO DIỆN GỌN ĐẸP 3D + DARK MODE CHUẨN (v2)
+         ============================================================ */
+      .quickbar-v2{
+        display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
+        background:var(--card); border:2.5px solid var(--line); border-radius:18px;
+        padding:6px 8px; box-shadow:0 4px 0 rgba(160,90,20,.14), 0 8px 18px rgba(160,90,20,.08);
+      }
+      .qb-group{ display:flex; align-items:center; gap:6px; flex:1 1 auto; }
+      .qb-lbl{ font-size:16px; padding:0 2px; }
+      .qb-pill{
+        flex:1 1 auto; min-height:36px; padding:4px 8px; border-radius:12px;
+        border:2px solid var(--line); border-bottom:4px solid var(--line);
+        background:var(--card2); color:var(--ink); font-weight:800; font-size:13.5px;
+        transition:transform .1s ease, background .15s ease;
+        white-space:nowrap;
+      }
+      .qb-pill:active{ transform:translateY(2px); border-bottom-width:2px; }
+      .qb-pill.sel{
+        background:linear-gradient(180deg, var(--brand), var(--brand-dark));
+        color:#fff; border-color:var(--brand-dark);
+        box-shadow:0 3px 10px rgba(232,100,28,.28);
+      }
+      .roadmap-hero-btn{
+        margin:0 0 10px !important;
+        background:linear-gradient(135deg, var(--teal-soft), var(--card) 58%) !important;
+        border-color:var(--teal) !important;
+      }
+      /* 3D nổi mượt cho thẻ menu và nút bấm */
+      .menu-v2 .menucard, .todaycard, .roadmap-hero-btn{
+        border-bottom-width:5px !important;
+        box-shadow:0 8px 18px rgba(140,80,20,.12), inset 0 2px 0 rgba(255,255,255,.55);
+        transition:transform .12s ease, box-shadow .12s ease;
+      }
+      .menu-v2 .menucard:active, .todaycard:active, .roadmap-hero-btn:active{
+        transform:translateY(3px) scale(.99);
+        border-bottom-width:2px !important;
+      }
+      .btn, .chip, .lettercard, .lessoncard, .subtab{
+        border-bottom-width:4px;
+        transition:transform .1s ease;
+      }
+      .btn:active, .chip:active, .lettercard:active, .lessoncard:active, .subtab:active{
+        transform:translateY(2px);
+      }
+      .parent-dock{
+        display:grid; grid-template-columns:1.6fr 1fr; gap:8px; margin-top:12px;
+      }
+      .dock-btn{
+        min-height:48px; border-radius:14px; padding:8px 10px;
+        font-weight:800; font-size:14.5px; border:2px solid var(--line);
+        border-bottom:4px solid var(--line); background:var(--card); color:var(--ink);
+        box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; gap:6px;
+        transition:transform .1s ease;
+      }
+      .dock-btn:active{ transform:translateY(2px); border-bottom-width:2px; }
+      .dock-parents{ border-color:var(--teal); background:var(--teal-soft); color:var(--ink); }
+      .dock-install{ border-color:#c98a00; background:linear-gradient(180deg,#ffd85e,#f5a623); color:#4a2f00; }
+      .dock-reset{ color:var(--ink-soft); }
+      .dock-reset.armed{ background:var(--red); color:#fff; border-color:var(--red); }
+
+      @media (prefers-color-scheme: dark){
+        .quickbar-v2{ box-shadow:0 4px 0 rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.25); }
+        .menu-v2 .menucard, .todaycard, .roadmap-hero-btn{
+          box-shadow:0 8px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+        }
+        .dock-install{ background:linear-gradient(180deg,#d99a18,#b57808); color:#fff; border-color:#8a5a04; }
+      }
+      @media (max-width:639px){
+        .home-title h1{ font-size:21px; }
+        .quickbar-v2{ padding:7px 8px; gap:6px; }
+        .qb-pill{ min-height:42px; font-size:13px; padding:5px 6px; }
+        .parent-dock{ grid-template-columns:1fr 1fr; }
+        .dock-parents{ grid-column:1 / -1; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .qb-pill, .menu-v2 .menucard, .todaycard, .roadmap-hero-btn, .dock-btn{ transition:none; }
+      }
+
     </style>
   </head>
   <body>
@@ -1907,7 +1987,8 @@
 
       <!-- ================= HOME ================= -->
       <section class="screen active" id="scr-home">
-        <div class="garden-hero">
+        <div class="home-top">
+          <div class="garden-hero">
           <svg viewBox="0 0 720 300" role="img" aria-label="Bạn Gấu ôm sách trong vườn tre nắng ấm">
             <defs>
               <g id="bambooStalk">
@@ -1995,12 +2076,38 @@
           <button type="button" class="hero-letter" data-letter="ê" style="right:15%;top:14%;background:#2e9e4f" aria-label="Nghe chữ ê">ê</button>
           <button type="button" class="hero-letter" data-letter="ơ" style="right:23%;top:50%;background:#e8761c" aria-label="Nghe chữ ơ">ơ</button>
         </div>
-        <div class="voicewarn" role="alert"><span class="vw-ic">🔇</span><span>
+          <div class="home-side">
+            <div class="home-title">
+              <h1>🎋 Bé Tập Đánh Vần</h1>
+              <div class="starbox">⭐ <span id="homeStars">0</span></div>
+            </div>
+            <div class="streakbar" id="streakBar">
+              <span class="streak-txt"><span id="streakText">🌱 Hôm nay học 1 bài để bắt đầu chuỗi ngày học nhé!</span><span class="streak-sub" id="streakSub"></span></span>
+              <button type="button" class="badgebtn" id="homeBadgesBtn">🏅 Huy hiệu ›</button>
+            </div>
+            <div class="quickbar-v2" aria-label="Cài đặt nhanh">
+              <div class="qb-group" role="group" aria-label="Tốc độ đọc">
+                <span class="qb-lbl">🔊</span>
+                <button type="button" class="qb-pill" data-spd="0">🐢 Chậm</button>
+                <button type="button" class="qb-pill" data-spd="1">⚡ Nhanh</button>
+                <button type="button" class="qb-pill" data-spd="2">🚀 Rất nhanh</button>
+                <input type="range" id="speedRange" min="0" max="2" step="1" value="1" class="hidden" aria-hidden="true" />
+                <span id="speedName" class="hidden">Nhanh</span>
+              </div>
+              <div class="qb-group" role="group" aria-label="Chế độ đọc">
+                <button type="button" class="qb-pill modebtn sel" id="modeSpellBtn">🔤 Đánh vần</button>
+                <button type="button" class="qb-pill modebtn" id="modeReadBtn">📖 Đọc luôn</button>
+                <span id="modeHint" class="hidden"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="voicewarn" role="alert"><span class="vw-ic">🔇</span><details style="flex:1"><summary style="cursor:pointer;font-weight:800">Bài học vẫn đọc bằng giọng đóng gói sẵn trong app — chạm để xem thêm</summary><span>
           <b>Máy này chưa có giọng tiếng Việt của hệ thống</b>
           Bài học vẫn đọc bình thường, vì mọi tiếng, từ, câu và truyện đã đóng gói sẵn trong app. Chỉ vài câu thay đổi theo lúc học, như câu báo điểm số, mới cần giọng của máy; thiếu giọng đó thì app bỏ qua câu ấy thay vì đọc bừa bằng giọng tiếng Anh. Bố mẹ muốn đủ cả phần đó thì cài thêm giọng tiếng Việt nhé:
           <ol><li><b>Huawei (HarmonyOS/EMUI):</b> Cài đặt → Tính năng trợ năng → Trợ năng → Chuyển văn bản thành giọng nói. Chọn công cụ đọc, rồi chọn tiếng Việt nếu danh sách có. Tên mục có thể khác chút ít theo phiên bản máy.</li><li><b>Android thường:</b> Cài đặt → Trợ năng → Chuyển văn bản thành giọng nói → cài giọng <b>Tiếng Việt</b>.</li>
           <li>iPad: Cài đặt → Trợ năng → Nội dung đọc → Giọng nói → Tiếng Việt.</li></ol>
-          Nếu tiếng Việt không xuất hiện trong danh sách — nhiều máy Huawei gặp đúng chỗ này — thì cũng không sao: phần học không mất gì cả. Đừng cài APK không rõ nguồn chỉ để lấy giọng đọc.</span></div>
+          Nếu tiếng Việt không xuất hiện trong danh sách — nhiều máy Huawei gặp đúng chỗ này — thì cũng không sao: phần học không mất gì cả. Đừng cài APK không rõ nguồn chỉ để lấy giọng đọc.</span></details></div>
         <div class="bearrow">
           <div class="bearface" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#bearFace"></use></svg></div>
           <div class="bubble">
@@ -2008,100 +2115,70 @@
             <span class="small">Chạm vào từng phần để học. Nghe Gấu đọc rồi đọc theo nào!</span>
           </div>
         </div>
-        <div class="topbar" style="padding-top:0">
-          <div class="ttl">Hôm nay bé học gì?</div>
-          <div class="starbox">⭐ <span id="homeStars">0</span></div>
-        </div>
-        <div class="streakbar" id="streakBar">
-          <span class="streak-txt"><span id="streakText">🌱 Hôm nay học 1 bài để bắt đầu chuỗi ngày học nhé!</span><span class="streak-sub" id="streakSub"></span></span>
-          <button type="button" class="badgebtn" id="homeBadgesBtn">🏅 Huy hiệu ›</button>
-        </div>
-        <div class="speedcard">
-          <div class="speedhead">
-            <span class="speedttl">🔊 Tốc độ đọc</span>
-            <span class="speedname" id="speedName">Nhanh</span>
-          </div>
-          <input type="range" class="speedrange" id="speedRange" min="0" max="2" step="1" value="1" aria-label="Chỉnh tốc độ đọc" />
-          <div class="speedlabels">
-            <span>Chậm</span><span>Nhanh</span><span>Rất nhanh</span>
-          </div>
-          <div class="modewrap">
-            <div class="modehead">
-              <span class="speedttl">📖 Chế độ đọc</span>
-            </div>
-            <div class="modeseg" role="group" aria-label="Chế độ đọc">
-              <button type="button" class="modebtn sel" id="modeSpellBtn">🔤 Đánh vần</button>
-              <button type="button" class="modebtn" id="modeReadBtn">📖 Đọc luôn</button>
-            </div>
-            <p class="modehint" id="modeHint">Chạm vào một tiếng là Gấu đánh vần từng bước: bờ – a – ba, ba – huyền – bà.</p>
-          </div>
-        </div>
-        <button class="menucard wide" data-go="roadmap" style="margin-bottom:14px">
+
+        <button class="todaycard" id="todayCard"></button>
+
+        <button class="menucard wide roadmap-hero-btn" data-go="roadmap">
           <span class="ic ic-c">🗺️</span>
           <span><span class="t">Lộ trình của bé</span><span class="d" id="roadmapDesc" style="display:block">Bản đồ 34 bài: chưa học · đang học · học xong · thuộc</span></span>
           <span class="arr">›</span>
         </button>
-        <button class="todaycard" id="todayCard"></button>
-        <div class="menu">
+
+        <div class="menu menu-v2">
           <button class="menucard" data-go="letters">
             <span class="ic ic-a">🔤</span>
-            <span><span class="t">1. Học chữ cái</span><span class="d" style="display:block">29 chữ cái, 11 chữ ghép và 6 thanh</span></span>
-            <span class="arr">›</span>
+            <span><span class="t">1. Học chữ cái</span><span class="d" style="display:block">29 chữ, 11 chữ ghép, 6 thanh</span></span>
           </button>
           <button class="menucard" data-go="table">
             <span class="ic ic-b">🧩</span>
-            <span><span class="t">2. Bảng đánh vần</span><span class="d" style="display:block">Ghép âm đầu với vần và thanh</span></span>
-            <span class="arr">›</span>
+            <span><span class="t">2. Bảng đánh vần</span><span class="d" style="display:block">Ghép âm đầu, vần và thanh</span></span>
           </button>
           <button class="menucard" data-go="rhymes">
             <span class="ic ic-c">🎶</span>
-            <span><span class="t">3. Bảng vần</span><span class="d" style="display:block">Các vần -n, -m, -t, -p, -c, -ch, -ng, -i kiểu sơ đồ</span></span>
-            <span class="arr">›</span>
+            <span><span class="t">3. Bảng vần</span><span class="d" style="display:block">Các nhóm vần kiểu sơ đồ</span></span>
           </button>
           <button class="menucard" data-go="blend">
             <span class="ic ic-d">🔗</span>
-            <span><span class="t">4. Ghép vần</span><span class="d" style="display:block">Chỉ ghép được tiếng thật — bé tự chọn thanh</span></span>
-            <span class="arr">›</span>
+            <span><span class="t">4. Ghép vần</span><span class="d" style="display:block">Ghép tiếng thật &amp; chọn thanh</span></span>
           </button>
           <button class="menucard" data-go="lessons">
             <span class="ic ic-e">📚</span>
-            <span><span class="t">5. 28 bài học</span><span class="d" style="display:block">Học vần, đánh vần, đọc từ và câu</span></span>
-            <span class="arr">›</span>
+            <span><span class="t">5. 28 bài học</span><span class="d" style="display:block">Học vần, đánh vần, đọc câu</span></span>
           </button>
           <button class="menucard" data-go="reading">
             <span class="ic ic-a">📖</span>
-            <span><span class="t">6. Luyện đọc</span><span class="d" style="display:block">34 bài đọc, mỗi truyện có 3 câu đọc hiểu</span></span>
-            <span class="arr">›</span>
+            <span><span class="t">6. Luyện đọc</span><span class="d" style="display:block">34 truyện ngắn &amp; đọc hiểu</span></span>
           </button>
           <button class="menucard" data-go="match">
             <span class="ic ic-d">🖼️</span>
-            <span><span class="t">7. Nối từ với hình</span><span class="d" style="display:block">120 từ — chạm từ rồi chạm hình đúng</span></span>
-            <span class="arr">›</span>
+            <span><span class="t">7. Nối từ &amp; hình</span><span class="d" style="display:block">120 từ chạm hình siêu vui</span></span>
           </button>
           <button class="menucard" data-go="review">
             <span class="ic ic-b">🔁</span>
-            <span><span class="t">Hộp ôn của bé</span><span class="d" id="reviewDesc" style="display:block">Từ bé hay sai sẽ tự gom vào đây</span></span>
-            <span class="arr">›</span>
+            <span><span class="t">Hộp ôn của bé</span><span class="d" id="reviewDesc" style="display:block">Từ hay sai tự gom vào đây</span></span>
+          </button>
+          <button class="menucard" data-go="case">
+            <span class="ic ic-c">🅰️</span>
+            <span><span class="t">Chữ hoa &amp; dấu</span><span class="d" style="display:block">Nối A–a, sửa câu, ngắt hơi</span></span>
+          </button>
+          <button class="menucard" data-go="pairs">
+            <span class="ic ic-d">🧺</span>
+            <span><span class="t">Cặp dễ lẫn</span><span class="d" style="display:block">ch/tr, s/x, l/n, hỏi/ngã</span></span>
+          </button>
+          <button class="menucard" data-go="numbers">
+            <span class="ic ic-e">🔢</span>
+            <span><span class="t">Chữ số 0–9</span><span class="d" style="display:block">Đếm trong vườn cùng Gấu</span></span>
           </button>
           <button class="menucard" data-go="report">
             <span class="ic ic-c">📊</span>
-            <span><span class="t">Báo cáo cho bố mẹ</span><span class="d" id="reportDesc" style="display:block">Sao, bài đã xong và âm – vần còn yếu</span></span>
-            <span class="arr">›</span>
-          </button>
-          
-          <button class="menucard" data-go="case"><span class="ic ic-c">🅰️</span><span><span class="t">Chữ hoa &amp; dấu câu</span><span class="d" style="display:block">Nối A–a, sửa câu cho Gấu, ngắt hơi</span></span></button>
-          <button class="menucard" data-go="pairs"><span class="ic ic-d">🧺</span><span><span class="t">Cặp dễ lẫn</span><span class="d" style="display:block">ch/tr, s/x, hỏi/ngã — cho bé lớn</span></span></button>
-          <button class="menucard" data-go="numbers"><span class="ic ic-e">🔢</span><span><span class="t">Chữ số</span><span class="d" style="display:block">Đếm trong vườn cùng Gấu, 0–9</span></span></button>
-<button class="menucard" data-go="parents">
-            <span class="ic ic-e">👨‍👩‍👧</span>
-            <span><span class="t">8. Góc bố mẹ</span><span class="d" style="display:block">Luật chính tả và cách đọc các âm – vần khó</span></span>
-            <span class="arr">›</span>
+            <span><span class="t">Báo cáo học tập</span><span class="d" id="reportDesc" style="display:block">Sao, tiến độ &amp; âm còn yếu</span></span>
           </button>
         </div>
-        <div class="note">💡 <b>Lời nhắn cho bố mẹ:</b> app dùng giọng tiếng Việt có sẵn trên máy của bé và luôn đọc ở âm lượng to nhất. Nếu vẫn nghe nhỏ, bố mẹ tăng âm lượng của máy (nút âm lượng ở cạnh điện thoại) nhé. Nếu giọng máy đọc chưa rõ, bố mẹ đọc mẫu chậm rãi cho bé nghe rồi cho bé đọc theo nhé.</div>
-        <button class="installbtn" id="installBtn">📲 Cài App Vào Máy</button>
-        <div class="installhelp hidden" id="installHelp"></div>
-        <button class="resetbtn" id="resetBtn">Đặt lại tiến độ (cho bố mẹ)</button>
+
+        <div class="parent-dock">
+          <button class="dock-btn dock-parents" data-go="parents">👨‍👩‍👧 Góc bố mẹ &amp; Luật chính tả</button>
+          <button class="dock-btn dock-reset" id="resetBtn">🗑️ Đặt lại tiến độ</button>
+        </div>
       </section>
 
       <!-- ================= LETTERS ================= -->
@@ -2310,12 +2387,12 @@
         <div id="hardList"></div>
         <p style="font-weight:500;color:var(--ink-soft);font-size:14px;margin:14px 0 0">Nghe thấy tiếng nào đọc chưa đúng? Bố mẹ chạm 5 lần vào dòng “Giọng đọc” ở trên để mở trang kiểm tra phát âm, nghe thử từng tiếng đáng ngờ rồi xuất danh sách còn sai.</p>
         <button class="resetbtn" id="resetBtn2">Đặt lại tiến độ (cho bố mẹ)</button>
-        <div class="voicewarn" role="alert"><span class="vw-ic">🔇</span><span>
+        <div class="voicewarn" role="alert"><span class="vw-ic">🔇</span><details style="flex:1"><summary style="cursor:pointer;font-weight:800">Bài học vẫn đọc bằng giọng đóng gói sẵn trong app — chạm để xem thêm</summary><span>
           <b>Máy này chưa có giọng tiếng Việt của hệ thống</b>
           Bài học vẫn đọc bình thường, vì mọi tiếng, từ, câu và truyện đã đóng gói sẵn trong app. Chỉ vài câu thay đổi theo lúc học, như câu báo điểm số, mới cần giọng của máy; thiếu giọng đó thì app bỏ qua câu ấy thay vì đọc bừa bằng giọng tiếng Anh. Bố mẹ muốn đủ cả phần đó thì cài thêm giọng tiếng Việt nhé:
           <ol><li><b>Huawei (HarmonyOS/EMUI):</b> Cài đặt → Tính năng trợ năng → Trợ năng → Chuyển văn bản thành giọng nói. Chọn công cụ đọc, rồi chọn tiếng Việt nếu danh sách có. Tên mục có thể khác chút ít theo phiên bản máy.</li><li><b>Android thường:</b> Cài đặt → Trợ năng → Chuyển văn bản thành giọng nói → cài giọng <b>Tiếng Việt</b>.</li>
           <li>iPad: Cài đặt → Trợ năng → Nội dung đọc → Giọng nói → Tiếng Việt.</li></ol>
-          Nếu tiếng Việt không xuất hiện trong danh sách — nhiều máy Huawei gặp đúng chỗ này — thì cũng không sao: phần học không mất gì cả. Đừng cài APK không rõ nguồn chỉ để lấy giọng đọc.</span></div>
+          Nếu tiếng Việt không xuất hiện trong danh sách — nhiều máy Huawei gặp đúng chỗ này — thì cũng không sao: phần học không mất gì cả. Đừng cài APK không rõ nguồn chỉ để lấy giọng đọc.</span></details></div>
 <!-- AUTHOR-CONTACT-START --><div class="authorline" id="authorLine"><button type="button" id="authorBtn">Liên hệ tác giả (dành cho bố mẹ)</button></div><!-- AUTHOR-CONTACT-END -->
       </section>
 
@@ -2333,11 +2410,11 @@
           #scr-kiemtra .qa-sub{font-weight:500;color:var(--ink-soft);margin:0 0 10px;line-height:1.5}
           #scr-kiemtra .qa-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;
             border:1.5px solid var(--line,#ddd);border-radius:14px;margin-bottom:8px;background:var(--card,#fff)}
-          #scr-kiemtra .qa-row.wrong{border-color:#d9534f;background:#fff3f2}
+          #scr-kiemtra .qa-row.wrong{border-color:var(--red);background:var(--red-soft)}
           #scr-kiemtra .qa-w{font-size:26px;font-weight:800;min-width:92px}
           #scr-kiemtra .qa-sent{flex:1 1 220px;font-size:14px;font-weight:500;color:var(--ink-soft);line-height:1.45}
           #scr-kiemtra .qa-sent b{color:inherit}
-          #scr-kiemtra .qa-btn{border:1.5px solid var(--line,#ccc);background:#fff;border-radius:999px;
+          #scr-kiemtra .qa-btn{border:1.5px solid var(--line,#ccc);background:var(--card);color:var(--ink);border-radius:999px;
             padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
           #scr-kiemtra .qa-btn:active{transform:scale(.97)}
           #scr-kiemtra .qa-mark{display:flex;align-items:center;gap:6px;font-weight:700;min-height:44px;cursor:pointer}
@@ -2430,6 +2507,9 @@
       if(lbl) lbl.textContent = SPEED_LEVELS[speedLevel].name;
       var rng = document.getElementById("speedRange");
       if(rng && Number(rng.value) !== speedLevel) rng.value = speedLevel;
+      document.querySelectorAll("[data-spd]").forEach(function(b){
+        b.classList.toggle("sel", parseInt(b.getAttribute("data-spd"), 10) === speedLevel);
+      });
     }
     (function initSpeedUI(){
       var rng = document.getElementById("speedRange");
@@ -2440,6 +2520,14 @@
           speak("Tốc độ " + SPEED_LEVELS[speedLevel].name.toLowerCase() + ". Bạn Gấu đọc mẫu đây!");
         });
       }
+      document.querySelectorAll("[data-spd]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var v = parseInt(b.getAttribute("data-spd"), 10);
+          setSpeedLevel(v);
+          ting();
+          speak("Tốc độ " + SPEED_LEVELS[speedLevel].name.toLowerCase() + ". Bạn Gấu đọc mẫu đây!");
+        });
+      });
     })();
 
     /* ---------- Chế độ đọc: "Đánh vần" (mặc định, như cũ) / "Đọc luôn" ----------
@@ -2573,7 +2661,7 @@
         .then(function(b){ return ctx.decodeAudioData(b); })
         .catch(function(e){ delete audioBuffers[name]; throw e; });
       audioBufferOrder.push(name);
-      while(audioBufferOrder.length > 4) delete audioBuffers[audioBufferOrder.shift()];
+      while(audioBufferOrder.length > 12) delete audioBuffers[audioBufferOrder.shift()];
       return audioBuffers[name];
     }
     /* Giãn/nén thời gian giữ cao độ (WSOLA). playbackRate của WebAudio đổi
@@ -2602,9 +2690,13 @@
         var tmpl = prevIn+Hs, best = ideal, bestScore = -Infinity;
         if(tmpl+ov <= x.length){
           for(var c=lo;c<=hi;c+=4){
-            var sc=0;
-            for(var j=0;j<ov;j+=6) sc += x[c+j]*x[tmpl+j];
-            if(sc>bestScore){ bestScore=sc; best=c; }
+            var sc=0, e1=1e-7, e2=1e-7;
+            for(var j=0;j<ov;j+=6){
+              var a=x[c+j], b=x[tmpl+j];
+              sc += a*b; e1 += a*a; e2 += b*b;
+            }
+            var nsc = sc / Math.sqrt(e1 * e2);
+            if(nsc>bestScore){ bestScore=nsc; best=c; }
           }
         } else best = Math.min(ideal, x.length-W);
         addFrame(best,outPos); prevIn=best;
@@ -2630,25 +2722,42 @@
     }
     /* Phát một clip, gọi done(true/false). Tốc độ theo mức bố mẹ chọn,
        giữ cao độ nên thanh điệu không đổi khi đọc nhanh hay chậm. */
+    /* Tối ưu phát âm v2:
+       - Với tiếng đơn / clip ngắn (< 1.15s): luôn phát tốc độ gốc 1.0x để giữ nguyên
+         thanh điệu và phụ âm đầu/cuối, không bị méo tiếng do WSOLA.
+       - Với câu/truyện dài (>= 1.15s): áp dụng tốc độ chuẩn hóa [0.80..1.18] với
+         tương quan chuẩn hóa để giữ cao độ tự nhiên.
+       - Thêm envelope fade-in 5ms / fade-out 8ms để triệt tiêu tiếng "tách" ở mép clip. */
     function playClip(clip, my, done){
       var ctx = getAudioCtx();
       if(!ctx){ done(false); return; }
       shardBuffer(clip[0]).then(function(buf){
         if(my !== chainId){ done(false); return; }
         var src = ctx.createBufferSource();
-        var rate = curSpeed().mult * clipRateExtra;
-        var stretched = Math.abs(rate-1) > 0.01;
-        src.buffer = stretched ? stretchedBuffer(ctx, buf, clip, rate) : buf;
-        var g = ctx.createGain(); g.gain.value = 1;
+        var rawRate = curSpeed().mult * clipRateExtra;
+        var isShort = clip[2] < 1.15;
+        var effRate = isShort ? 1 : Math.max(0.78, Math.min(1.22, rawRate));
+        var stretched = !isShort && Math.abs(effRate - 1) > 0.02;
+        src.buffer = stretched ? stretchedBuffer(ctx, buf, clip, effRate) : buf;
+        var playDur = stretched ? src.buffer.duration : clip[2];
+        var g = ctx.createGain();
+        var now = ctx.currentTime;
+        var fadeIn = Math.min(0.005, playDur * 0.1);
+        var fadeOut = Math.min(0.008, playDur * 0.15);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(1.0, now + fadeIn);
+        if(playDur > fadeIn + fadeOut + 0.01){
+          g.gain.setValueAtTime(1.0, now + playDur - fadeOut);
+          g.gain.linearRampToValueAtTime(0.001, now + playDur);
+        }
         src.connect(g); g.connect(ctx.destination);
         audioSource = src;
         var ended = false;
         function fin(){ if(ended) return; ended = true; if(audioSource === src) audioSource = null; done(true); }
         src.onended = fin;
-        /* lưới chắn nếu onended không về; đang tạm dừng thì chờ tiếp */
         (function guard(){ setTimeout(function(){
           if(ctx.state === "suspended" && audioSource === src) guard(); else fin();
-        }, (clip[2] / (curSpeed().mult * clipRateExtra)) * 1000 + 1500); })();
+        }, playDur * 1000 + 1400); })();
         try{ if(stretched) src.start(0); else src.start(0, clip[1], clip[2]); }catch(e){ done(false); }
       }).catch(function(){ done(false); });
     }
@@ -6050,72 +6159,6 @@
       });
     }
 
-    /* ---------- Cài app vào máy (PWA) ---------- */
-    var deferredInstall = null;
-    var installBtn = document.getElementById("installBtn");
-    var installHelp = document.getElementById("installHelp");
-    function isStandaloneApp(){
-      try{
-        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
-          || window.navigator.standalone === true;
-      }catch(e){ return false; }
-    }
-    function isIOSDevice(){
-      var ua = navigator.userAgent || "";
-      return /iphone|ipad|ipod/i.test(ua)
-        || (/macintosh/i.test(ua) && "ontouchend" in document);
-    }
-    function showInstallHelp(){
-      if(!installHelp) return;
-      if(isIOSDevice()){
-        installHelp.innerHTML = "<b>Cài app trên iPhone / iPad:</b><ol>" +
-          "<li>Mở app bằng trình duyệt <b>Safari</b>.</li>" +
-          "<li>Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên hướng lên) ở thanh dưới cùng.</li>" +
-          "<li>Cuộn xuống và chọn <b>“Thêm vào Màn hình chính”</b>.</li>" +
-          "<li>Bấm <b>“Thêm”</b> — biểu tượng app sẽ hiện ngoài màn hình chính.</li></ol>";
-      } else {
-        installHelp.innerHTML = "<b>Cài app trên điện thoại Android:</b><ol>" +
-          "<li>Mở app bằng trình duyệt <b>Chrome</b> qua đường link app đã được lưu trữ trên web.</li>" +
-          "<li>Bấm nút <b>⋮</b> (ba chấm) ở góc phải trên của Chrome.</li>" +
-          "<li>Chọn <b>“Cài đặt ứng dụng”</b> hoặc <b>“Thêm vào màn hình chính”</b> rồi bấm <b>Cài đặt</b>.</li></ol>" +
-          "Nếu chưa thấy mục cài đặt, bố mẹ để app mở trong Chrome vài giây rồi thử lại nhé.";
-      }
-      installHelp.classList.remove("hidden");
-    }
-    if(installBtn){
-      if(isStandaloneApp()) installBtn.textContent = "✅ App đã được cài trên máy";
-      installBtn.addEventListener("click", function(){
-        if(isStandaloneApp()){
-          installBtn.textContent = "✅ App đã được cài trên máy";
-          return;
-        }
-        if(deferredInstall){
-          /* Android Chrome đủ điều kiện: hiện khung cài đặt thật của trình duyệt.
-             Nếu trình duyệt chặn khung này (ví dụ app đang chạy trong khung nhúng),
-             tự chuyển sang hướng dẫn từng bước trong trang để nút không bao giờ "chết". */
-          var promptShown = false;
-          try{
-            var promptResult = deferredInstall.prompt();
-            promptShown = true;
-            if(promptResult && promptResult.catch) promptResult.catch(function(){ showInstallHelp(); });
-          }catch(err){ promptShown = false; }
-          if(!promptShown) showInstallHelp();
-          deferredInstall.userChoice.then(function(){ deferredInstall = null; }).catch(function(){});
-        } else {
-          /* Chưa đủ điều kiện cài (hoặc iPhone): hiện hướng dẫn từng bước thay vì im lặng */
-          showInstallHelp();
-        }
-      });
-    }
-    window.addEventListener("beforeinstallprompt", function(e){
-      e.preventDefault();
-      deferredInstall = e;
-    });
-    window.addEventListener("appinstalled", function(){
-      deferredInstall = null;
-      if(installBtn) installBtn.textContent = "✅ App đã được cài trên máy";
-      if(installHelp) installHelp.classList.add("hidden");
-    });
     /* Đăng ký service worker: chỉ cache vỏ app (trang chính, manifest, icon).
        Tiến độ học của bé nằm trong localStorage, service worker không chạm tới. */
     if("serviceWorker" in navigator){
